@@ -3,9 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Monobiss Hundeshop</title>
+<title>Monobiss · Hundesnacks aus nur einer Zutat</title>
 <meta name="claude:search" content="Ein zweisprachiger Onlineshop (Deutsch und Englisch) für luftgetrocknete Snacks aus einer Zutat für Hunde mit Futterallergien. Besucher filtern Produkte, wählen Einmalkauf oder Abo und legen sie in den Warenkorb. Ein Snack-Finder-Quiz empfiehlt passende Produkte, eine Merkliste speichert Favoriten, und ein Gestalten-Bereich ändert Markenname, Farben und Schrift per Klick. Sonnengelbe Flächen, ein drehbarer 3D-Snackbeutel mit schwebenden Snacks im Kopfbereich, Shopvorlage im Stil eines Direct-to-Consumer-Shops.">
 <link href="assets/fonts/fonts.css" rel="stylesheet">
+<meta name="description" content="Monobiss: luftgetrocknete Hundesnacks aus nur einer Zutat für Hunde mit Futterallergien und empfindlichem Magen. 11 Sorten von Hase bis Lachs, ohne Getreide, aus der EU.">
+<link rel="canonical" href="https://monobiss.de/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#ffd23f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Monobiss">
+<meta property="og:title" content="Monobiss · Hundesnacks aus nur einer Zutat">
+<meta property="og:description" content="Luftgetrocknet, eine Proteinquelle pro Beutel, ohne Getreide. Start im Jänner 2027, jetzt 10 % für die Warteliste sichern.">
+<meta property="og:image" content="https://monobiss.de/og-image.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="de_AT"><meta property="og:locale:alternate" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"Monobiss","url":"https://monobiss.de/","logo":"https://monobiss.de/assets/logo-mark.svg","parentOrganization":{"@type":"Organization","name":"DKS Enterprise GmbH","address":{"@type":"PostalAddress","streetAddress":"Schwendergasse 33","postalCode":"1150","addressLocality":"Wien","addressCountry":"AT"}}},{"@type":"WebSite","name":"Monobiss","url":"https://monobiss.de/","inLanguage":["de","en"]}]}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+
 <style>
 :root{color-scheme:light dark;
 --main:#ffd23f;--accent:#2346d8;--onmain:#1d1a16;
@@ -93,6 +109,8 @@ nav .wrap{flex-wrap:nowrap}.navb{white-space:nowrap}
 .price{font-family:var(--hfont);font-size:24px;font-weight:600}
 .price s{font-size:15px;color:var(--mute);margin-left:6px;font-family:var(--bfont)}
 .ctry{display:flex;gap:6px;margin-bottom:8px}.ctry button{flex:1;min-height:36px;border-radius:999px;border:2px solid var(--line);background:transparent;color:inherit;font-weight:700}.ctry button[aria-pressed=true]{background:var(--onmain);color:var(--main);border-color:var(--onmain)}
+.consent{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin-top:10px;max-width:40em}.consent input{margin-top:3px}
+html:not(.design) #design{display:none}
 .mono1{margin:0;min-height:44px;display:flex;align-items:center;font-size:13px;font-weight:700;color:var(--accent)}
 .mode{display:flex;border:2px solid var(--line);border-radius:999px;overflow:hidden}
 .mode button{flex:1;min-height:40px;border:0;background:transparent;color:var(--ink);font-weight:700;font-size:14px}
@@ -197,7 +215,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 
 <nav aria-label="Hauptnavigation">
   <div class="wrap">
-    <a class="logo" href="#top" id="logo"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><g fill="currentColor"><ellipse cx="20" cy="26" rx="9" ry="8"/><ellipse cx="9" cy="15" rx="4" ry="5"/><ellipse cx="16" cy="8" rx="4" ry="5"/><ellipse cx="24" cy="8" rx="4" ry="5"/><ellipse cx="31" cy="15" rx="4" ry="5"/></g></svg><span data-brand>Monobiss</span></a>
+    <a class="logo" href="#top" id="logo"><img src="assets/logo-mark.svg" width="34" height="34" alt=""><span data-brand>Monobiss</span></a>
     <button class="navb" id="burger" aria-expanded="false" aria-controls="navLinks"><span aria-hidden="true">☰&nbsp;</span><span data-t="navMenu">Menü</span></button>
     <div class="links" id="navLinks"><a href="#shop" data-t="navShop">Shop</a><a href="#abo" data-t="navAbo">Abo</a><a href="#story" data-t="navStory">Über uns</a><a href="#finder" data-t="navQuiz">Snack-Finder</a><a href="#faq">FAQ</a></div>
     <button class="navb" id="lang" aria-label="Sprache wechseln">EN</button>
@@ -282,7 +300,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 <section class="band" id="shop">
   <div class="wrap">
     <div class="head">
-      <div><h2 data-t="shopTitle">Unser Sortiment</h2><p class="small" data-t="sample">Beispielsortiment mit Beispielpreisen.</p></div>
+      <div><h2 data-t="shopTitle">Unser Sortiment</h2><p class="small" data-t="sample">Alle Sorten aus nur einer Proteinquelle, in der EU hergestellt.</p></div>
       <div class="filters" id="filters"></div>
     </div>
     <div class="grid" id="grid"></div>
@@ -325,14 +343,16 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
   </div>
 </section>
 
-<section class="band news">
+<section class="band news" id="news">
   <div class="wrap">
-    <h2 data-t="newsTitle">10 % auf deine erste Bestellung</h2>
-    <p data-t="newsLead">Melde dich für Tipps rund um Hunde mit Allergien an.</p>
+    <h2 data-t="newsTitle">Start im Jänner: 10 % für die Warteliste</h2>
+    <p data-t="newsLead">Trag dich ein, dann sagen wir dir als Erstes Bescheid und schicken dir 10 % auf deine erste Bestellung.</p>
     <form id="newsForm">
       <input id="newsMail" type="email" required autocomplete="email" placeholder="E-Mail-Adresse" aria-label="E-Mail-Adresse">
+      <input type="text" name="website" id="newsHp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
       <button class="btn acc" type="submit" data-t="newsBtn">Anmelden</button>
     </form>
+    <label class="consent"><input type="checkbox" id="newsOk" required> <span data-t="newsConsent">Ich möchte zum Start und mit meinem 10-%-Code per E-Mail benachrichtigt werden. Abmeldung jederzeit möglich, siehe Datenschutz.</span></label>
     <p class="small" id="newsMsg"></p>
   </div>
 </section>
@@ -359,7 +379,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
     <div id="ship"></div>
     <div class="tot"><span data-t="total">Summe</span><span id="total">0,00 €</span></div>
     <button class="btn acc" id="checkout" data-t="checkout">Zur Kasse</button>
-    <p class="note" id="coNote" hidden data-t="coNote">Das ist die Vorschau. Im echten Shop führt dieser Knopf zur Kasse mit PayPal, Klarna und Karte.</p>
+    <p class="note" id="coNote" hidden><span data-t="coNote">Monobiss startet im Jänner 2027. Trag dich in die Warteliste ein und sichere dir 10 % auf deine erste Bestellung.</span> <a href="#news" id="coLink" data-t="coLink">Zur Warteliste</a></p>
   </div>
 </aside>
 
@@ -384,6 +404,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 
 <div class="toast" id="toast" role="status"></div>
 
+<script>if(/[?&]design\b/.test(location.search)||localStorage.getItem("mb-design"))document.documentElement.classList.add("design"),localStorage.setItem("mb-design","1")</script>
 <script src="assets/legal.js"></script>
 <script>
 {
@@ -452,18 +473,18 @@ const TEXT = {
   en:{navShop:"Shop",navAbo:"Subscribe",navStory:"About",navDesign:"Customize",navCart:"Cart",
     heroTitle:"Single-ingredient treats for dogs with sensitive tummies",heroLead:"Air-dried, one protein per pouch, no grain and no sugar. So you know exactly what your dog tolerates.",
     heroCta:"Shop now",heroCta2:"Find the right treat",chk1:"Made in the EU",chk2:"Ships in 1 to 2 days",chk3:"Cancel anytime",
-    s1:"Free shipping from €49 (AT)",s2:"10% off set subscriptions",s3:"30-day returns",shopTitle:"Our range",sample:"Sample range with sample prices.",
+    s1:"Free shipping from €49 (AT)",s2:"10% off set subscriptions",s3:"30-day returns",shopTitle:"Our range",sample:"Every flavour from a single protein, made in the EU.",
     aboTitle:"Never run out of treats again",aboLead:"Choose “Subscribe” on any set and save 10%. We deliver automatically on your schedule.",
     st1:"Pick products",st1t:"Treats your dog tolerates.",st2:"Set your rhythm",st2t:"Every 2, 4 or 6 weeks, change anytime.",st3:"Sit back",st3t:"Deliveries arrive automatically, cancel in one click.",
     storyTitle:"Fewer ingredients, more clarity",storyP1:"Many dogs react to grain, chicken or beef. That is why each of our treats has exactly one animal protein and a short ingredient list you can read in ten seconds.",
     storyP2:"So you can test for sensitivities step by step, together with your vet.",f1:"protein per treat",f2:"grain and sugar",f3:"made",
-    faqTitle:"Frequently asked questions",newsTitle:"10% off your first order",newsLead:"Sign up for tips on dogs with allergies.",newsBtn:"Sign up",
+    faqTitle:"Frequently asked questions",newsTitle:"Launching in January: 10% for the waitlist",newsLead:"Sign up and we'll tell you first and send you 10% off your first order.",newsBtn:"Join",newsConsent:"I'd like to be emailed at launch with my 10% code. Unsubscribe any time, see privacy policy.",newsErr:"That didn't work. Please check your email address and tick the box.",
     footBy:"A brand of DKS Enterprise.",footShop:"Shop",footLegal:"Legal",l1:"Imprint",l2:"Terms",l3:"Right of withdrawal",l4:"Privacy",l5:"Shipping and payment",footPay:"Payment",
-    total:"Total",checkout:"Checkout",coNote:"This is the preview. In the live shop this button leads to checkout with PayPal, Klarna and card.",
+    total:"Total",checkout:"Checkout",coNote:"Monobiss launches in January 2027. Join the waitlist and get 10% off your first order.",coLink:"Join the waitlist",
     dName:"Brand name",dColor:"Colour scheme",dFont:"Font",dHero:"Header picture",show:"Show",hide:"Hide",dCopy:"Copy settings",dReset:"Reset",
     dNote:"Changes apply instantly and are saved in this browser. Products, prices and texts are at the top of this page's script.",
     navQuiz:"Treat finder",quizTitle:"Which treat suits your dog?",quizLead:"Three quick questions, then we show you the right products.",wishTitle:"Wishlist",once:"Once",abo:"Subscribe",add:"Add",empty:"Your cart is empty.",added:"Added to cart",aboHint:"Cheaper in a set, also as a subscription −10%",navMenu:"Menu",ticker:"100% one ingredient ✦ Allergy friendly ✦ Air-dried ✦ Grain-free ✦ No sugar ✦ Free shipping from €49 in Austria ✦ ",introSub:"one ingredient · one bite",copied:"Settings copied",
-    freeLeft:x=>`${x} until free shipping`,freeOk:"Free shipping unlocked",ship:"Shipping",newsOk:"Thanks! In the live shop you would now get a confirmation email.",mail:"Email address",wishEmpty:"Tap the heart on a product to save it here.",recTitle:"Our picks for your dog",addAll:"Add all to cart",again:"Start over",also:"Goes well with it",back:"Back"}
+    freeLeft:x=>`${x} until free shipping`,freeOk:"Free shipping unlocked",ship:"Shipping",newsOk:"You're on the list! We'll email you at launch.",mail:"Email address",wishEmpty:"Tap the heart on a product to save it here.",recTitle:"Our picks for your dog",addAll:"Add all to cart",again:"Start over",also:"Goes well with it",back:"Back"}
 };
 const PALETTES = [
   {name:"Sonne", main:"#ffd23f", accent:"#2346d8", on:"#1d1a16"},
@@ -481,7 +502,7 @@ const store = {get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(
 const DE = {};
 document.querySelectorAll("[data-t]").forEach(el => DE[el.dataset.t] = el.textContent);
 Object.assign(DE,{aboHint:"Im Set günstiger, auch als Abo −10 %",once:"Einmalig",abo:"Abo",add:"In den Korb",empty:"Dein Warenkorb ist leer.",added:"Im Warenkorb",copied:"Einstellungen kopiert",
-  freeLeft:x=>`Noch ${x} bis zum Gratisversand`,freeOk:"Gratisversand freigeschaltet",ship:"Versand",newsOk:"Danke! Im echten Shop kommt jetzt eine Bestätigungs-E-Mail.",mail:"E-Mail-Adresse",wishEmpty:"Tippe auf das Herz bei einem Produkt, um es hier zu merken.",recTitle:"Unsere Empfehlung für deinen Hund",addAll:"Alle in den Korb",again:"Neu starten",also:"Passt gut dazu",back:"Zurück"});
+  freeLeft:x=>`Noch ${x} bis zum Gratisversand`,freeOk:"Gratisversand freigeschaltet",ship:"Versand",newsOk:"Du stehst auf der Liste! Wir melden uns zum Start.",newsErr:"Das hat nicht geklappt. Bitte E-Mail prüfen und Häkchen setzen.",mail:"E-Mail-Adresse",wishEmpty:"Tippe auf das Herz bei einem Produkt, um es hier zu merken.",recTitle:"Unsere Empfehlung für deinen Hund",addAll:"Alle in den Korb",again:"Neu starten",also:"Passt gut dazu",back:"Zurück"});
 
 let lang = store.get("mb-lang","de");
 let cat = "all";
@@ -609,7 +630,7 @@ function applyLook(){
   r.setProperty("--main",p.main); r.setProperty("--accent",p.accent); r.setProperty("--onmain",p.on);
   r.setProperty("--hfont",`"${look.font}",system-ui,sans-serif`);
   document.querySelectorAll("[data-brand]").forEach(el => el.textContent = look.name || "Monobiss");
-  document.title = (look.name || "Monobiss") + (lang==="en"?" dog shop":" Hundeshop");
+  document.title = (look.name || "Monobiss") + (lang==="en"?" · Single-ingredient dog treats":" · Hundesnacks aus nur einer Zutat");
   $("#stage").style.display = look.hero ? "" : "none";
   renderGrid();
   dispatchEvent(new Event("mb:update"));
@@ -655,7 +676,13 @@ $("#dCopy").onclick = async () => {
   const txt = `Marke: ${look.name}\nHauptfarbe: ${p.main}\nAkzentfarbe: ${p.accent}\nTextfarbe auf Hauptfarbe: ${p.on}\nÜberschriften-Schrift: ${look.font}\nKopfbild: ${look.hero?"ja":"nein"}`;
   try{ await navigator.clipboard.writeText(txt); toast(T("copied")); }catch(err){ toast(txt.split("\n")[1]); }
 };
-$("#newsForm").onsubmit = e => { e.preventDefault(); $("#newsMsg").textContent = T("newsOk"); e.target.reset(); };
+$("#newsForm").onsubmit = async e => { e.preventDefault(); const btn=e.target.querySelector("button"), msg=$("#newsMsg");
+  if(!$("#newsOk").checked){ msg.textContent=T("newsErr"); $("#newsOk").focus(); return; }
+  btn.disabled=true;
+  try{ const r=await fetch("/api/waitlist",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:$("#newsMail").value,consent:true,lang,country,website:$("#newsHp").value})});
+    if(!r.ok) throw 0; msg.textContent=T("newsOk"); e.target.reset(); $("#newsOk").checked=false; }
+  catch(_){ msg.textContent=T("newsErr"); } finally{ btn.disabled=false; } };
+$("#coLink").addEventListener("click", () => close());
 
 addEventListener("claude:export", e => e.detail.setRows("#grid", SHOP.products.map(p => ({Produkt:p.de.n, Product:p.en.n, Details:p.de.m, Preis:money(p.price)}))));
 
