@@ -248,7 +248,7 @@ def flavour_pages():
             desc = (f"{f['name']}: Hundesnack aus 100 % {d['p']}, luftgetrocknet, ohne Getreide und Zucker. Eine Proteinquelle, ideal für Allergiker. 80 g für 8,90 €."
                     if L == "de" else f"{f['name']}: dog treat made of 100% {d['p']}, air-dried, no grain or sugar. One protein, ideal for sensitive dogs. 80 g for €8.90.")
             others = [o for o in F if o["id"] != f["id"]]
-            more = "".join(f'<a href="{fpath(L,o["id"])}"><img src="/assets/beutel/{o["id"]}.webp" alt="{e(o["name"])}" loading="lazy" width="160" height="150">{e(o["name"])}<small>100 {"%" if L=="de" else "%"} {e(o[L]["p"])}</small></a>' for o in others)
+            more = "".join(f'<a href="{fpath(L,o["id"])}"><img src="/assets/beutel/{o["id"]}.webp" alt="{e(o["name"])}" loading="lazy" width="160" height="150">{e(o["name"])}<small>{"100 %" if L=="de" else "100%"} {e(o[L]["p"])}</small></a>' for o in others)
             comp = f"100 % {d['p']}, luftgetrocknet." if L == "de" else f"100% {d['p']}, air-dried."
             body = f"""<header class="hero"><div class="wrap grid2">
 <div><div class="crumb"><a href="{home(L)}">Monobiss</a> › <a href="{'/sorten/' if L=='de' else '/en/flavours/'}">{u['flav']}</a> › {e(f['name'])}</div>
@@ -273,7 +273,7 @@ def flavour_pages():
             write(path, page(L, path, alt, title, desc, body, ld, f"/assets/beutel/{f['id']}.webp"))
         # Übersicht
         path = "/sorten/" if L == "de" else "/en/flavours/"; alt = "/en/flavours/" if L == "de" else "/sorten/"
-        more = "".join(f'<a href="{fpath(L,o["id"])}"><img src="/assets/beutel/{o["id"]}.webp" alt="{e(o["name"])}" loading="lazy" width="160" height="150">{e(o["name"])}<small>100 % {e(o[L]["p"])} · {u["price"]}</small></a>' for o in F)
+        more = "".join(f'<a href="{fpath(L,o["id"])}"><img src="/assets/beutel/{o["id"]}.webp" alt="{e(o["name"])}" loading="lazy" width="160" height="150">{e(o["name"])}<small>{"100 %" if L=="de" else "100%"} {e(o[L]["p"])} · {u["price"]}</small></a>' for o in F)
         body = f"""<header class="hero"><div class="wrap narrow"><h1>{e(u['flavT'])}</h1><p>{e(u['flavD'])}</p><a class="btn" href="{home(L)}#shop">{u['shopnow']}</a></div></header>
 <section><div class="wrap"><div class="more">{more}</div><p class="note" style="margin-top:22px">{u['vet']}</p></div></section>"""
         ld = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": SITE + fpath(L, o["id"]), "name": o["name"]} for i, o in enumerate(F)]}
