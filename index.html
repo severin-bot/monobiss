@@ -81,7 +81,8 @@ nav .wrap{display:flex;align-items:center;gap:14px;min-height:66px;padding-inlin
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:20px}
 .prod{background:var(--card);border:2px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
 .prod .pic{background:var(--soft);aspect-ratio:4/3;display:grid;place-items:center;position:relative}
-.prod .pic svg{width:62%;height:auto}
+.prod .pic svg{height:88%;width:auto;max-width:92%;filter:drop-shadow(0 10px 14px rgba(0,0,0,.08));transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.prod:hover .pic svg{transform:translateY(-6px) rotate(-2deg) scale(1.04)}
 .tag{position:absolute;left:12px;top:12px;background:var(--accent);color:#fff;font-size:13px;font-weight:800;padding:4px 10px;border-radius:999px}
 .prod .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
 .prod .meta{font-size:14px;color:var(--mute);margin:0}
@@ -103,7 +104,7 @@ nav .wrap{display:flex;align-items:center;gap:14px;min-height:66px;padding-inlin
 .qopts button:hover{border-color:var(--accent)}
 .recs{display:grid;gap:10px;margin:10px 0 16px}
 .rec{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;border:2px solid var(--line);border-radius:16px;padding:8px 12px}
-.rec .th{background:var(--soft);border-radius:12px;aspect-ratio:1;display:grid;place-items:center}.rec .th svg{width:80%}
+.rec .th{background:var(--soft);border-radius:12px;aspect-ratio:1;display:grid;place-items:center}.rec .th svg{height:86%;width:auto;max-width:92%}
 .heart{position:absolute;right:10px;top:10px;min-width:44px;min-height:44px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-size:22px;line-height:1}
 .heart[aria-pressed=true]{color:#e5586b}
 .upsell{margin-top:18px}.upsell h3{font-size:17px}
@@ -147,7 +148,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 .df{padding:16px 20px;border-top:2px solid var(--line);display:grid;gap:10px}
 .line{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 .line .th{background:var(--soft);border-radius:12px;aspect-ratio:1;display:grid;place-items:center}
-.line .th svg{width:80%}
+.line .th svg{height:86%;width:auto;max-width:92%}
 .qty{display:flex;align-items:center;gap:4px;margin-top:4px}
 .qty button{min-width:36px;min-height:36px;border-radius:50%;border:2px solid var(--line);background:transparent;color:var(--ink);font-weight:800}
 .bar{height:10px;border-radius:999px;background:var(--line);overflow:hidden}
@@ -166,7 +167,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 /* Intro + Ticker + Flug */
 #intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--main);color:var(--onmain);transition:clip-path .6s cubic-bezier(.7,0,.2,1);clip-path:inset(0 0 0 0);cursor:pointer}
 #intro.out{clip-path:inset(0 0 100% 0)}
-#intro .in-word{position:relative;display:inline-block;font:700 clamp(56px,13vw,150px)/1 var(--hf,"Fredoka"),system-ui,sans-serif;letter-spacing:-.02em;animation:inPop .7s cubic-bezier(.3,1.6,.5,1) both}
+#intro .in-word{position:relative;display:inline-block;font:700 clamp(56px,13vw,150px)/1 var(--hfont),system-ui,sans-serif;letter-spacing:-.02em;animation:inPop .7s cubic-bezier(.3,1.6,.5,1) both}
 #intro .in-word b{color:var(--accent)}
 #intro .in-bite{position:absolute;right:-.2em;top:.02em;width:.5em;height:.5em;border-radius:50%;background:var(--main);transform:scale(0);animation:inBite .28s .75s cubic-bezier(.3,1.8,.5,1) forwards}
 #intro .in-sub{display:block;margin-top:18px;text-align:center;font-weight:800;letter-spacing:.2em;text-transform:uppercase;font-size:14px;opacity:0;animation:inFade .4s .95s forwards}
@@ -383,7 +384,7 @@ const SHOP = {
      de:{n:"MonoKeiler", m:"80 g · 100 % Wildschwein, luftgetrocknet"}, en:{n:"MonoKeiler", m:"80 g · 100% wild boar, air-dried"}},
     {id:"ente", cat:"snacks", price:7.90, color:"#3d7a6b", label:"#d6ebe4", shape:"bag",
      de:{n:"MonoEnte", m:"80 g · 100 % Ente, luftgetrocknet"}, en:{n:"MonoEnte", m:"80 g · 100% duck, air-dried"}},
-    {id:"lamm", cat:"snacks", price:7.90, color:"#a7a29a", label:"#f1efe9", shape:"bag",
+    {id:"lamm", cat:"snacks", price:7.90, color:"#7f786d", label:"#f1efe9", shape:"bag",
      de:{n:"MonoLamm", m:"80 g · 100 % Lamm, luftgetrocknet"}, en:{n:"MonoLamm", m:"80 g · 100% lamb, air-dried"}},
     {id:"lachs", cat:"snacks", price:7.90, color:"#e07a5f", label:"#fbe3da", shape:"bag",
      de:{n:"MonoLachs", m:"80 g · 100 % Lachs, luftgetrocknet"}, en:{n:"MonoLachs", m:"80 g · 100% salmon, air-dried"}},
@@ -464,14 +465,41 @@ const money = v => new Intl.NumberFormat(lang==="en"?"en-IE":"de-DE",{style:"cur
 const find = id => SHOP.products.find(p => p.id===id);
 const unit = (p,m) => m==="abo" ? Math.round(p.price*(1-SHOP.aboDiscount)*100)/100 : p.price;
 
-function art(p){
-  const c = p.color;
-  if(p.shape==="tin") return `<svg viewBox="0 0 120 100"><ellipse cx="60" cy="88" rx="44" ry="6" fill="#000" opacity=".12"/><rect x="18" y="38" width="84" height="46" rx="10" fill="${c}"/><rect x="14" y="28" width="92" height="18" rx="8" fill="#1d1a16"/><rect x="30" y="54" width="60" height="16" rx="4" fill="#fff" opacity=".9"/></svg>`;
-  if(p.shape==="bottle") return `<svg viewBox="0 0 120 100"><ellipse cx="60" cy="94" rx="30" ry="5" fill="#000" opacity=".12"/><rect x="50" y="4" width="20" height="14" rx="3" fill="#1d1a16"/><rect x="36" y="16" width="48" height="78" rx="14" fill="${c}"/><rect x="44" y="40" width="32" height="30" rx="5" fill="#fff" opacity=".9"/><rect x="40" y="22" width="6" height="64" rx="3" fill="#fff" opacity=".25"/></svg>`;
-  if(p.shape==="box") return `<svg viewBox="0 0 120 100"><ellipse cx="60" cy="92" rx="50" ry="6" fill="#000" opacity=".12"/><path d="M14 36 L60 22 L106 36 L106 84 L60 96 L14 84 Z" fill="${c}"/><path d="M60 36 L106 36 L106 84 L60 96 Z" fill="#000" opacity=".12"/><path d="M14 36 L60 22 L106 36 L60 48 Z" fill="#fff" opacity=".35"/><rect x="54" y="30" width="12" height="66" fill="#2346d8"/></svg>`;
-  return `<svg viewBox="0 0 120 100"><ellipse cx="60" cy="94" rx="40" ry="5" fill="#000" opacity=".12"/><path d="M26 18 L94 18 L100 92 L20 92 Z" fill="${c}"/><rect x="24" y="10" width="72" height="12" rx="3" fill="${c}"/><rect x="24" y="10" width="72" height="12" rx="3" fill="#000" opacity=".2"/><rect x="36" y="42" width="48" height="30" rx="6" fill="#fff" opacity=".9"/><path d="M80 22 L90 22 L96 88 L86 88 Z" fill="#fff" opacity=".18"/></svg>`;
+// Verpackungsdesign: Standbodenbeutel (Kraft) mit Sorten-Etikett
+function pouch(p, L, k){
+  const t = p[L], name = esc(t.n.replace(/^Mono/,"")), src = esc((t.m.split("·")[1]||"").split(",")[0].trim()), brand = esc(look.name || "Monobiss");
+  const g = "pg"+k;
+  return `<defs><linearGradient id="${g}" x1="0" x2="1"><stop offset="0" stop-color="#a97f52"/><stop offset=".18" stop-color="#d2ab7a"/><stop offset=".55" stop-color="#c89f6e"/><stop offset="1" stop-color="#9c7347"/></linearGradient></defs>
+  <ellipse cx="100" cy="228" rx="78" ry="7" fill="#000" opacity=".13"/>
+  <path d="M30 34 L170 34 Q177 130 173 222 Q100 231 27 222 Q23 130 30 34Z" fill="url(#${g})"/>
+  <path d="M29 208 Q100 218 171 208" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="2"/>
+  <rect x="26" y="12" width="148" height="28" rx="4" fill="#b88d5d"/>
+  <path d="M26 20 h148 M26 24 h148 M26 28 h148" stroke="#000" stroke-opacity=".08"/>
+  <ellipse cx="100" cy="22" rx="11" ry="4" fill="#000" opacity=".25"/>
+  <path d="M26 34 l6 3 -6 3z M174 34 l-6 3 6 3z" fill="#7d5a36"/>
+  <path d="M30 50 h140" stroke="#000" stroke-opacity=".18" stroke-dasharray="3 3"/>
+  <rect x="42" y="60" width="116" height="146" rx="12" fill="${p.label||"#f6efe2"}"/>
+  <text x="100" y="82" text-anchor="middle" font-family="var(--hfont)" font-weight="600" font-size="18" fill="#1d1a16">${brand}</text>
+  <g fill="${p.color}"><ellipse cx="100" cy="100" rx="6" ry="5"/><circle cx="92" cy="93" r="2.6"/><circle cx="97" cy="89" r="2.6"/><circle cx="103" cy="89" r="2.6"/><circle cx="108" cy="93" r="2.6"/></g>
+  <text x="100" y="121" text-anchor="middle" font-family="var(--hfont)" font-weight="600" font-size="12" fill="#1d1a16" letter-spacing="1">mono</text>
+  <text x="100" y="147" text-anchor="middle" font-family="var(--hfont)" font-weight="700" font-size="29" fill="${p.color}">${name}</text>
+  <text x="100" y="163" text-anchor="middle" font-family="var(--bfont)" font-weight="800" font-size="10.5" fill="#1d1a16">${src}</text>
+  <text x="100" y="177" text-anchor="middle" font-family="var(--bfont)" font-weight="700" font-size="8" fill="#5d574c">${L==="en"?"80 g · one protein":"80 g · eine Proteinquelle"}</text>
+  <rect x="47" y="184" width="106" height="16" rx="6" fill="var(--main)"/>
+  <text x="100" y="195" text-anchor="middle" font-family="var(--bfont)" font-weight="800" font-size="6.6" fill="var(--onmain)">${L==="en"?"air-dried · no grain":"luftgetrocknet · ohne Getreide"}</text>
+  <path d="M38 40 Q34 130 37 214" stroke="#fff" stroke-opacity=".22" stroke-width="6" fill="none" stroke-linecap="round"/>`;
 }
-
+function art(p){
+  if(p.shape==="box"){
+    const [a,b,c] = ["kaninchen","hirsch","wildschwein"].map(find);
+    return `<svg viewBox="0 0 330 250" role="img" aria-label="${esc(p[lang].n)}">
+      <g transform="translate(10 22) rotate(-9 100 120) scale(.86)">${pouch(a,lang,p.id+"a")}</g>
+      <g transform="translate(150 22) rotate(9 100 120) scale(.86)">${pouch(c,lang,p.id+"c")}</g>
+      <g transform="translate(75 8) scale(.94)">${pouch(b,lang,p.id+"b")}</g>
+      <g transform="translate(290 205) rotate(14)"><circle r="30" fill="var(--accent)"/><text text-anchor="middle" y="-2" font-family="var(--hfont)" font-weight="700" font-size="17" fill="#fff">3er</text><text text-anchor="middle" y="15" font-family="var(--bfont)" font-weight="800" font-size="10" fill="#fff">SET</text></g></svg>`;
+  }
+  return `<svg viewBox="0 0 200 240" role="img" aria-label="${esc(p[lang].n)}">${pouch(p,lang,p.id+Math.random().toString(36).slice(2,6))}</svg>`;
+}
 function renderFilters(){
   $("#filters").innerHTML = Object.entries(SHOP.cats).map(([k,v]) =>
     `<button class="chip" data-cat="${k}" aria-pressed="${k===cat}">${esc(v[lang])}</button>`).join("");
@@ -551,6 +579,7 @@ function applyLook(){
   document.querySelectorAll("[data-brand]").forEach(el => el.textContent = look.name || "Monobiss");
   document.title = (look.name || "Monobiss") + (lang==="en"?" dog shop":" Hundeshop");
   $("#stage").style.display = look.hero ? "" : "none";
+  renderGrid();
   dispatchEvent(new Event("mb:update"));
   $("#dName").value = look.name; $("#dFont").value = look.font;
   $("#heroOn").setAttribute("aria-pressed",look.hero); $("#heroOff").setAttribute("aria-pressed",!look.hero);
