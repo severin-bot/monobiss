@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://monobiss.de/sitemap.xml
+Sitemap: https://monobiss.at/sitemap.xml
