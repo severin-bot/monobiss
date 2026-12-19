@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Monobiss Hundeshop</title>
-<meta name="claude:search" content="Ein zweisprachiger Onlineshop (Deutsch und Englisch) für Snacks und Pflege für Hunde mit Futterallergien. Besucher filtern Produkte, wählen Einmalkauf oder Abo und legen sie in den Warenkorb. Ein Snack-Finder-Quiz empfiehlt passende Produkte, eine Merkliste speichert Favoriten, und ein Gestalten-Bereich ändert Markenname, Farben und Schrift per Klick. Sonnengelbe Flächen, gezeichneter Hund, Shopvorlage im Stil eines Direct-to-Consumer-Shops.">
+<meta name="claude:search" content="Ein zweisprachiger Onlineshop (Deutsch und Englisch) für luftgetrocknete Snacks aus einer Zutat für Hunde mit Futterallergien. Besucher filtern Produkte, wählen Einmalkauf oder Abo und legen sie in den Warenkorb. Ein Snack-Finder-Quiz empfiehlt passende Produkte, eine Merkliste speichert Favoriten, und ein Gestalten-Bereich ändert Markenname, Farben und Schrift per Klick. Sonnengelbe Flächen, ein drehbarer 3D-Snackbeutel mit schwebenden Snacks im Kopfbereich, Shopvorlage im Stil eines Direct-to-Consumer-Shops.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:wght@400;600;700;800&family=DM+Serif+Display&family=Outfit:wght@500;700&display=swap" rel="stylesheet">
@@ -53,6 +53,19 @@ nav .wrap{display:flex;align-items:center;gap:14px;min-height:66px;padding-inlin
 .checks li::before{content:"✓ ";color:var(--accent)}
 .hero svg{display:block;width:100%;height:auto}
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .txt{padding-bottom:0}}
+
+.stage{position:relative;aspect-ratio:1.1/1;width:100%}
+.stage::before{content:"";position:absolute;inset:6% 8% 14%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 22%,transparent),transparent)}
+.stage #heroArt{position:absolute;inset:0;width:100%;height:100%}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:none;cursor:grab;touch-action:pan-y}
+.stage.gl canvas{display:block}.stage.gl #heroArt{display:none}
+.flav{position:absolute;left:0;right:0;bottom:14px;display:none;flex-wrap:wrap;justify-content:center;gap:8px;padding:0 10px}
+.stage.gl .flav{display:flex}
+.flav button{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--onmain);background:color-mix(in srgb,var(--main) 70%,#fff);color:var(--onmain);font-weight:800}
+.flav button[aria-pressed=true]{background:var(--onmain);color:var(--main)}
+.flav .buy{background:var(--accent);border-color:var(--accent);color:#fff}
+.prod{transition:transform .25s ease,box-shadow .25s ease;transform-style:preserve-3d;will-change:transform}
+.prod:hover{box-shadow:0 18px 40px rgba(0,0,0,.14)}
 
 /* strip */
 .strip{background:var(--onmain);color:var(--main);padding-block:14px}
@@ -167,8 +180,8 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 <header class="hero band" id="top">
   <div class="wrap">
     <div class="txt">
-      <h1 data-t="heroTitle">Snacks und Pflege für Hunde mit empfindlichem Magen</h1>
-      <p class="lead" data-t="heroLead">Eine Proteinquelle pro Snack, ohne Getreide, ohne Zucker. Damit du genau weißt, was dein Hund verträgt.</p>
+      <h1 data-t="heroTitle">Snacks aus nur einer Zutat, für Hunde mit empfindlichem Magen</h1>
+      <p class="lead" data-t="heroLead">Luftgetrocknet, eine Proteinquelle pro Beutel, ohne Getreide und ohne Zucker. Damit du genau weißt, was dein Hund verträgt.</p>
       <div class="cta">
         <a class="btn" href="#shop" data-t="heroCta">Jetzt entdecken</a>
         <a class="btn ghost" href="#finder" data-t="heroCta2">Passenden Snack finden</a>
@@ -177,6 +190,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
         <li data-t="chk1">Hergestellt in der EU</li><li data-t="chk2">Versand in 1 bis 2 Tagen</li><li data-t="chk3">Abo jederzeit kündbar</li>
       </ul>
     </div>
+    <div class="stage" id="stage">
     <svg viewBox="0 0 560 440" role="img" aria-label="Gezeichneter Hund mit Kauknochen" id="heroArt">
       <ellipse cx="290" cy="425" rx="230" ry="18" fill="#000" opacity=".12"/>
       <circle cx="300" cy="230" r="200" fill="var(--accent)" opacity=".16"/>
@@ -215,6 +229,9 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
       <g fill="var(--onmain)" opacity=".18"><circle cx="70" cy="90" r="14"/><circle cx="52" cy="66" r="7"/><circle cx="70" cy="58" r="7"/><circle cx="88" cy="66" r="7"/>
       <circle cx="500" cy="60" r="12"/><circle cx="485" cy="40" r="6"/><circle cx="500" cy="33" r="6"/><circle cx="515" cy="40" r="6"/></g>
     </svg>
+      <canvas id="hero3d" role="img" aria-label="3D-Ansicht eines Monobiss-Beutels mit schwebenden Snacks"></canvas>
+      <div class="flav" id="flav"></div>
+    </div>
   </div>
 </header>
 
@@ -246,7 +263,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
     <h2 data-t="aboTitle">Nie wieder ohne Leckerli dastehen</h2>
     <p data-t="aboLead">Wähle bei jedem Produkt „Abo“ und spare 10 %. Wir liefern automatisch, du bestimmst den Rhythmus.</p>
     <div class="steps">
-      <div class="step"><b>1</b><h3 data-t="st1">Produkte wählen</h3><p data-t="st1t">Snacks und Pflege, die dein Hund verträgt.</p></div>
+      <div class="step"><b>1</b><h3 data-t="st1">Produkte wählen</h3><p data-t="st1t">Snacks, die dein Hund verträgt.</p></div>
       <div class="step"><b>2</b><h3 data-t="st2">Rhythmus festlegen</h3><p data-t="st2t">Alle 2, 4 oder 6 Wochen, jederzeit änderbar.</p></div>
       <div class="step"><b>3</b><h3 data-t="st3">Entspannt zurücklehnen</h3><p data-t="st3t">Lieferung kommt automatisch, kündbar mit einem Klick.</p></div>
     </div>
@@ -292,7 +309,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 <footer class="band">
   <div class="wrap cols">
     <div><h3 data-brand>Monobiss</h3><p data-t="footBy">Eine Marke der DKS Enterprise.</p></div>
-    <div><h3 data-t="footShop">Shop</h3><ul><li><a href="#shop">Snacks</a></li><li><a href="#shop" data-t="care">Pflege</a></li><li><a href="#abo">Abo</a></li></ul></div>
+    <div><h3 data-t="footShop">Shop</h3><ul><li><a href="#shop">Snacks</a></li><li><a href="#finder" data-t="navQuiz">Snack-Finder</a></li><li><a href="#abo">Abo</a></li></ul></div>
     <div><h3 data-t="footLegal">Rechtliches</h3><ul><li data-t="l1">Impressum</li><li data-t="l2">AGB</li><li data-t="l3">Widerrufsbelehrung</li><li data-t="l4">Datenschutz</li><li data-t="l5">Versand und Zahlung</li></ul></div>
     <div><h3 data-t="footPay">Zahlarten</h3><p>PayPal, Klarna, Visa, Mastercard, Apple Pay</p></div>
   </div>
@@ -338,35 +355,35 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 const SHOP = {
   freeShip: 39, shipCost: 4.90, aboDiscount: 0.10,
   products: [
-    {id:"pferd", cat:"snacks", price:8.90, color:"#c9783a", shape:"bag", tag:{de:"Bestseller-Kandidat",en:"Top pick"},
-     de:{n:"Pferd pur Kaustreifen", m:"150 g · 100 % Pferdefleisch"}, en:{n:"Pure horse chew strips", m:"150 g · 100% horse meat"}},
-    {id:"insekt", cat:"snacks", price:9.90, color:"#5b8f3a", shape:"bag", tag:{de:"Neu",en:"New"},
-     de:{n:"Insekten-Trainingsbites", m:"200 g · Insektenprotein, ideal für Allergiker"}, en:{n:"Insect training bites", m:"200 g · insect protein, great for allergies"}},
-    {id:"lachs", cat:"snacks", price:7.90, color:"#e07a5f", shape:"bag",
-     de:{n:"Lachs-Kartoffel Herzen", m:"200 g · Lachs und Kartoffel"}, en:{n:"Salmon and potato hearts", m:"200 g · salmon and potato"}},
-    {id:"ohren", cat:"snacks", price:11.90, color:"#9c6b4a", shape:"bag",
-     de:{n:"Kaninchenohren mit Fell", m:"10 Stück · natürlich getrocknet"}, en:{n:"Rabbit ears with fur", m:"10 pieces · naturally dried"}},
-    {id:"balsam", cat:"care", price:12.90, color:"#2346d8", shape:"tin",
-     de:{n:"Pfotenbalsam", m:"50 ml · mit Bienenwachs und Sheabutter"}, en:{n:"Paw balm", m:"50 ml · with beeswax and shea butter"}},
-    {id:"shampoo", cat:"care", price:14.90, color:"#3aa0a8", shape:"bottle",
-     de:{n:"Sensitiv-Shampoo", m:"250 ml · parfümfrei, mild"}, en:{n:"Sensitive shampoo", m:"250 ml · fragrance-free, mild"}},
-    {id:"box", cat:"bundle", price:24.90, was:29.90, color:"#ffd23f", shape:"box", tag:{de:"Spar-Set",en:"Bundle"},
-     de:{n:"Probierbox für Allergiker", m:"6 Sorten zum Austesten"}, en:{n:"Allergy taster box", m:"6 kinds to try"}}
+    {id:"kaninchen", cat:"snacks", price:7.90, color:"#b98b6e", label:"#f2e3d3", shape:"bag", tag:{de:"Allergiker-Favorit",en:"Allergy favourite"},
+     de:{n:"Kaninchen pur", m:"80 g · 100 % Kaninchen, luftgetrocknet"}, en:{n:"Pure rabbit", m:"80 g · 100% rabbit, air-dried"}},
+    {id:"hirsch", cat:"snacks", price:7.90, color:"#7a4b2a", label:"#e9d2b4", shape:"bag", tag:{de:"Wild",en:"Game"},
+     de:{n:"Hirsch pur", m:"80 g · 100 % Hirsch, luftgetrocknet"}, en:{n:"Pure wild deer", m:"80 g · 100% deer, air-dried"}},
+    {id:"wildschwein", cat:"snacks", price:7.90, color:"#5a3b2b", label:"#e5cdb8", shape:"bag",
+     de:{n:"Wildschwein pur", m:"80 g · 100 % Wildschwein, luftgetrocknet"}, en:{n:"Pure wild boar", m:"80 g · 100% wild boar, air-dried"}},
+    {id:"ente", cat:"snacks", price:7.90, color:"#3d7a6b", label:"#d6ebe4", shape:"bag",
+     de:{n:"Ente pur", m:"80 g · 100 % Ente, luftgetrocknet"}, en:{n:"Pure duck", m:"80 g · 100% duck, air-dried"}},
+    {id:"lamm", cat:"snacks", price:7.90, color:"#a7a29a", label:"#f1efe9", shape:"bag",
+     de:{n:"Lamm pur", m:"80 g · 100 % Lamm, luftgetrocknet"}, en:{n:"Pure lamb", m:"80 g · 100% lamb, air-dried"}},
+    {id:"lachs", cat:"snacks", price:7.90, color:"#e07a5f", label:"#fbe3da", shape:"bag",
+     de:{n:"Lachs pur", m:"80 g · 100 % Lachs, luftgetrocknet"}, en:{n:"Pure salmon", m:"80 g · 100% salmon, air-dried"}},
+    {id:"set", cat:"bundle", price:21.90, was:23.70, color:"#ffd23f", shape:"box", tag:{de:"Spar-Set",en:"Bundle"},
+     de:{n:"Allergiker-Set: Kaninchen, Hirsch, Wildschwein", m:"3 × 80 g · zum Austesten"}, en:{n:"Allergy set: rabbit, deer, wild boar", m:"3 × 80 g · to try out"}}
   ],
-  cats: {all:{de:"Alle",en:"All"}, snacks:{de:"Snacks",en:"Treats"}, care:{de:"Pflege",en:"Care"}, bundle:{de:"Sets",en:"Bundles"}},
+  cats: {all:{de:"Alle",en:"All"}, snacks:{de:"Snacks",en:"Treats"}, game:{de:"Wild",en:"Game"}, bundle:{de:"Sets",en:"Bundles"}},
   quiz: [
-    {de:"Was soll der Snack können?",en:"What is the treat for?",a:[
-      {de:"Belohnen beim Training",en:"Training rewards",p:["insekt","lachs"]},
-      {de:"Lange kauen",en:"Long chewing",p:["pferd","ohren"]},
-      {de:"Erst mal ausprobieren",en:"Just trying things out",p:["box"]}]},
     {de:"Was verträgt dein Hund nicht?",en:"What can't your dog tolerate?",a:[
-      {de:"Huhn oder Rind",en:"Chicken or beef",p:["pferd","insekt","lachs"]},
-      {de:"Fisch",en:"Fish",p:["pferd","ohren","insekt"]},
-      {de:"Weiß ich noch nicht",en:"Not sure yet",p:["box"]}]},
-    {de:"Braucht dein Hund auch Pflege?",en:"Does your dog need care too?",a:[
-      {de:"Rissige Pfoten",en:"Cracked paws",p:["balsam"]},
-      {de:"Empfindliche Haut",en:"Sensitive skin",p:["shampoo"]},
-      {de:"Nein, nur Snacks",en:"No, just treats",p:[]}]}
+      {de:"Huhn oder Rind",en:"Chicken or beef",p:["kaninchen","hirsch","wildschwein"]},
+      {de:"Fisch",en:"Fish",p:["kaninchen","ente","lamm"]},
+      {de:"Weiß ich noch nicht",en:"Not sure yet",p:["set"]}]},
+    {de:"Was mag er am liebsten?",en:"What does your dog love most?",a:[
+      {de:"Wild",en:"Game",p:["hirsch","wildschwein"]},
+      {de:"Geflügel",en:"Poultry",p:["ente"]},
+      {de:"Fisch",en:"Fish",p:["lachs"]},
+      {de:"Mild: Lamm oder Kaninchen",en:"Mild: lamb or rabbit",p:["lamm","kaninchen"]}]},
+    {de:"Wie oft gibt es Leckerli?",en:"How often does your dog get treats?",a:[
+      {de:"Täglich, beim Training",en:"Daily, for training",p:["set"]},
+      {de:"Ab und zu",en:"Now and then",p:[]}]}
   ],
   faq: [
     {de:["Für welche Hunde sind die Snacks gedacht?","Für alle Hunde, besonders für Hunde mit Futterunverträglichkeiten. Jeder Snack hat nur eine tierische Proteinquelle."],
@@ -381,15 +398,15 @@ const SHOP = {
 };
 const TEXT = {
   en:{navShop:"Shop",navAbo:"Subscribe",navStory:"About",navDesign:"Customize",navCart:"Cart",
-    heroTitle:"Treats and care for dogs with sensitive tummies",heroLead:"One protein per treat, no grain, no sugar. So you know exactly what your dog tolerates.",
+    heroTitle:"Single-ingredient treats for dogs with sensitive tummies",heroLead:"Air-dried, one protein per pouch, no grain and no sugar. So you know exactly what your dog tolerates.",
     heroCta:"Shop now",heroCta2:"Find the right treat",chk1:"Made in the EU",chk2:"Ships in 1 to 2 days",chk3:"Cancel anytime",
     s1:"Free shipping from €39",s2:"10% off with subscription",s3:"30-day returns",shopTitle:"Our range",sample:"Sample range with sample prices.",
     aboTitle:"Never run out of treats again",aboLead:"Choose “Subscribe” on any product and save 10%. We deliver automatically on your schedule.",
-    st1:"Pick products",st1t:"Treats and care your dog tolerates.",st2:"Set your rhythm",st2t:"Every 2, 4 or 6 weeks, change anytime.",st3:"Sit back",st3t:"Deliveries arrive automatically, cancel in one click.",
+    st1:"Pick products",st1t:"Treats your dog tolerates.",st2:"Set your rhythm",st2t:"Every 2, 4 or 6 weeks, change anytime.",st3:"Sit back",st3t:"Deliveries arrive automatically, cancel in one click.",
     storyTitle:"Fewer ingredients, more clarity",storyP1:"Many dogs react to grain, chicken or beef. That is why each of our treats has exactly one animal protein and a short ingredient list you can read in ten seconds.",
     storyP2:"So you can test for sensitivities step by step, together with your vet.",f1:"protein per treat",f2:"grain and sugar",f3:"made",
     faqTitle:"Frequently asked questions",newsTitle:"10% off your first order",newsLead:"Sign up for tips on dogs with allergies.",newsBtn:"Sign up",
-    footBy:"A brand of DKS Enterprise.",footShop:"Shop",care:"Care",footLegal:"Legal",l1:"Imprint",l2:"Terms",l3:"Right of withdrawal",l4:"Privacy",l5:"Shipping and payment",footPay:"Payment",
+    footBy:"A brand of DKS Enterprise.",footShop:"Shop",footLegal:"Legal",l1:"Imprint",l2:"Terms",l3:"Right of withdrawal",l4:"Privacy",l5:"Shipping and payment",footPay:"Payment",
     total:"Total",checkout:"Checkout",coNote:"This is the preview. In the live shop this button leads to checkout with PayPal, Klarna and card.",
     dName:"Brand name",dColor:"Colour scheme",dFont:"Font",dHero:"Header picture",show:"Show",hide:"Hide",dCopy:"Copy settings",dReset:"Reset",
     dNote:"Changes apply instantly and are saved in this browser. Products, prices and texts are at the top of this page's script.",
@@ -440,7 +457,7 @@ function renderFilters(){
     `<button class="chip" data-cat="${k}" aria-pressed="${k===cat}">${esc(v[lang])}</button>`).join("");
 }
 function renderGrid(){
-  const list = SHOP.products.filter(p => cat==="all" || p.cat===cat);
+  const list = SHOP.products.filter(p => cat==="all" || p.cat===cat || (cat==="game" && ["hirsch","wildschwein"].includes(p.id)));
   $("#grid").innerHTML = list.map(p => {
     const m = modes[p.id] || "once", t = p[lang];
     return `<article class="prod">
@@ -505,6 +522,7 @@ function applyLang(){
   $("#newsMail").placeholder = T("mail");
   store.set("mb-lang",lang);
   renderFilters(); renderGrid(); renderFaq(); renderCart(); renderQuiz(); renderWish();
+  dispatchEvent(new Event("mb:update"));
 }
 function applyLook(){
   const p = PALETTES[look.pal] || PALETTES[0], r = document.documentElement.style;
@@ -512,7 +530,8 @@ function applyLook(){
   r.setProperty("--hfont",`"${look.font}",system-ui,sans-serif`);
   document.querySelectorAll("[data-brand]").forEach(el => el.textContent = look.name || "Monobiss");
   document.title = (look.name || "Monobiss") + (lang==="en"?" dog shop":" Hundeshop");
-  $("#heroArt").style.display = look.hero ? "" : "none";
+  $("#stage").style.display = look.hero ? "" : "none";
+  dispatchEvent(new Event("mb:update"));
   $("#dName").value = look.name; $("#dFont").value = look.font;
   $("#heroOn").setAttribute("aria-pressed",look.hero); $("#heroOff").setAttribute("aria-pressed",!look.hero);
   $("#dColors").innerHTML = PALETTES.map((q,i) => `<button data-pal="${i}" aria-pressed="${i===look.pal}" title="${q.name}" aria-label="${q.name}" style="background:linear-gradient(135deg,${q.main} 55%,${q.accent} 55%)"></button>`).join("");
@@ -558,7 +577,138 @@ $("#newsForm").onsubmit = e => { e.preventDefault(); $("#newsMsg").textContent =
 
 addEventListener("claude:export", e => e.detail.setRows("#grid", SHOP.products.map(p => ({Produkt:p.de.n, Product:p.en.n, Details:p.de.m, Preis:money(p.price)}))));
 
+window.MB = { get lang(){return lang}, get look(){return look}, SHOP, PALETTES, T,
+  add(id){ const l=cart.find(x=>x.id===id&&x.m==="once"); l?l.q++:cart.push({id,m:"once",q:1}); renderCart(); toast(T("added")); } };
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches && matchMedia("(hover: hover)").matches){
+  $("#grid").addEventListener("pointermove", e => { const c=e.target.closest(".prod"); if(!c) return; const r=c.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+    c.style.transform=`perspective(900px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-4px)`; });
+  $("#grid").addEventListener("pointerout", e => { const c=e.target.closest(".prod"); if(c && !c.contains(e.relatedTarget)) c.style.transform=""; });
+}
 applyLang(); applyLook();
+}
+</script>
+<script type="module">
+import * as THREE from "./assets/vendor/three.module.min.js";
+{
+const stage = document.getElementById("stage"), canvas = document.getElementById("hero3d"), flav = document.getElementById("flav");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const MB = window.MB;
+const FLAVS = ["kaninchen","hirsch","wildschwein","lachs"];
+let renderer;
+try { renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true}); } catch(e) { renderer = null; }
+if(renderer && MB){
+  stage.classList.add("gl");
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(30, 1, .1, 100);
+  camera.position.set(0, .5, 9); camera.lookAt(0, .1, 0);
+
+  scene.add(new THREE.HemisphereLight(0xfff6e0, 0x7a5a36, 1.3));
+  const key = new THREE.DirectionalLight(0xffffff, 2.4); key.position.set(4, 6, 5); key.castShadow = true;
+  key.shadow.mapSize.set(1024, 1024); Object.assign(key.shadow.camera, {left:-5,right:5,top:5,bottom:-5}); scene.add(key);
+  const rim = new THREE.DirectionalLight(0x2346d8, 1.6); rim.position.set(-5, 3, -4); scene.add(rim);
+
+  // pouch
+  const W = 2.2, H = 3, R = .3, sh = new THREE.Shape();
+  sh.moveTo(-W/2+R, -H/2); sh.lineTo(W/2-R, -H/2); sh.quadraticCurveTo(W/2, -H/2, W/2, -H/2+R);
+  sh.lineTo(W/2, H/2); sh.lineTo(-W/2, H/2); sh.lineTo(-W/2, -H/2+R); sh.quadraticCurveTo(-W/2, -H/2, -W/2+R, -H/2);
+  const geo = new THREE.ExtrudeGeometry(sh, {depth:.3, bevelEnabled:true, bevelThickness:.28, bevelSize:.1, bevelSegments:10, curveSegments:14});
+  geo.center(); geo.computeBoundingBox();
+  const kraft = new THREE.MeshStandardMaterial({color:0xc89f6e, roughness:.88});
+  const pouch = new THREE.Group();
+  const body = new THREE.Mesh(geo, kraft); body.castShadow = true; pouch.add(body);
+  const seal = new THREE.Mesh(new THREE.BoxGeometry(W+.12, .3, .16), new THREE.MeshStandardMaterial({color:0xa67c4f, roughness:.8}));
+  seal.position.y = H/2 + .1; seal.castShadow = true; pouch.add(seal);
+  const zf = geo.boundingBox.max.z + .004;
+  const lc = document.createElement("canvas"); lc.width = 600; lc.height = 760;
+  const tex = new THREE.CanvasTexture(lc); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  const label = new THREE.Mesh(new THREE.PlaneGeometry(1.86, 2.36), new THREE.MeshStandardMaterial({map:tex, roughness:.55}));
+  label.position.set(0, -.12, zf); pouch.add(label);
+  const back = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 1.1), new THREE.MeshStandardMaterial({color:0xf6efe2, roughness:.6}));
+  back.position.set(0, -.5, -zf); back.rotation.y = Math.PI; pouch.add(back);
+  scene.add(pouch);
+
+  // treats
+  const bits = [], bitGeo = new THREE.DodecahedronGeometry(.17, 0);
+  const bitMat = new THREE.MeshStandardMaterial({color:0x8a5a35, roughness:.75, flatShading:true});
+  for(let i=0;i<16;i++){
+    const m = new THREE.Mesh(bitGeo, bitMat); m.castShadow = true;
+    m.scale.set(1 + Math.random()*.9, .55 + Math.random()*.3, .8 + Math.random()*.5);
+    m.userData = {r: 2.1 + Math.random()*.9, a: i/16*Math.PI*2, s: .25 + Math.random()*.25, y: -1.2 + Math.random()*2.6, b: Math.random()*6, spin: .5 + Math.random()};
+    bits.push(m); scene.add(m);
+  }
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({opacity:.18}));
+  ground.rotation.x = -Math.PI/2; ground.position.y = -2.15; ground.receiveShadow = true; scene.add(ground);
+
+  let cur = "kaninchen";
+  const prod = id => MB.SHOP.products.find(p => p.id === id);
+  function rr(c,x,y,w,h,r){ c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
+  function drawLabel(){
+    const p = prod(cur), c = lc.getContext("2d"), L = MB.lang, pal = MB.PALETTES[MB.look.pal] || MB.PALETTES[0];
+    const hf = `"${MB.look.font}", system-ui, sans-serif`;
+    c.clearRect(0,0,600,760); rr(c,0,0,600,760,40); c.fillStyle = p.label || "#f6efe2"; c.fill();
+    c.fillStyle = "#1d1a16"; c.textAlign = "center";
+    c.font = `600 78px ${hf}`; c.fillText(MB.look.name || "Monobiss", 300, 130);
+    c.fillStyle = p.color; [[300,215,22],[262,190,11],[285,172,11],[315,172,11],[338,190,11]].forEach(([x,y,r]) => { c.beginPath(); c.arc(x,y,r,0,7); c.fill(); });
+    c.fillStyle = p.color; c.font = `700 96px ${hf}`;
+    const name = p[L].n.replace(/ pur$/,"").replace(/^Pure /,"");
+    c.fillText(name.length > 10 ? name.slice(0,1).toUpperCase()+name.slice(1) : name, 300, 380, 540);
+    c.fillStyle = "#1d1a16"; c.font = `600 54px ${hf}`; c.fillText(L === "en" ? "pure" : "pur", 300, 450);
+    c.font = `700 36px "Nunito Sans", system-ui, sans-serif`; c.fillStyle = "#5d574c";
+    c.fillText(L === "en" ? "80 g · one protein" : "80 g · eine Proteinquelle", 300, 530);
+    rr(c,40,600,520,110,30); c.fillStyle = pal.main; c.fill();
+    c.fillStyle = pal.on; c.font = `800 38px "Nunito Sans", system-ui, sans-serif`;
+    c.fillText(L === "en" ? "air-dried · no grain" : "luftgetrocknet · ohne Getreide", 300, 668, 500);
+    tex.needsUpdate = true;
+    bitMat.color.set(p.color).offsetHSL(0, -.1, -.08);
+  }
+  function chips(){
+    flav.innerHTML = FLAVS.map(id => `<button data-f="${id}" aria-pressed="${id===cur}">${prod(id)[MB.lang].n.replace(/ pur$/,"").replace(/^Pure /,"")}</button>`).join("") +
+      `<button class="buy" data-buy="1">${MB.T("add")}</button>`;
+  }
+  let spin = 0, spinTarget = 0, swapAt = null;
+  flav.addEventListener("click", e => {
+    const b = e.target.closest("button"); if(!b) return;
+    if(b.dataset.buy){ MB.add(cur); spinTarget += Math.PI*2; return; }
+    if(b.dataset.f === cur) return;
+    cur = b.dataset.f; spinTarget += Math.PI*2; swapAt = spin + Math.PI*.5; chips();
+  });
+  canvas.addEventListener("click", () => { spinTarget += Math.PI*2; });
+  const ptr = {x:0, y:0, tx:0, ty:0};
+  stage.addEventListener("pointermove", e => { const r = stage.getBoundingClientRect(); ptr.tx = (e.clientX-r.left)/r.width*2-1; ptr.ty = (e.clientY-r.top)/r.height*2-1; });
+  stage.addEventListener("pointerleave", () => { ptr.tx = ptr.ty = 0; });
+  addEventListener("mb:update", () => { chips(); drawLabel(); });
+  document.fonts?.ready.then(drawLabel);
+
+  function size(){ const w = stage.clientWidth, h = stage.clientHeight; if(!w||!h) return; renderer.setSize(w, h, false); camera.aspect = w/h;
+    camera.position.z = w/h < .9 ? 11 : 9; camera.updateProjectionMatrix(); }
+  const ro = new ResizeObserver(size); ro.observe(stage);
+  let visible = true;
+  const io = new IntersectionObserver(es => { visible = es[0].isIntersecting; }); io.observe(stage);
+
+  const clock = new THREE.Clock(); let t = 0;
+  function frame(){
+    requestAnimationFrame(frame);
+    if(!visible || stage.offsetParent === null) return;
+    const dt = Math.min(clock.getDelta(), .05); t += reduce ? 0 : dt;
+    ptr.x += (ptr.tx - ptr.x) * .06; ptr.y += (ptr.ty - ptr.y) * .06;
+    spin += (spinTarget - spin) * (reduce ? 1 : .07);
+    if(swapAt !== null && spin >= swapAt){ drawLabel(); swapAt = null; }
+    const sc = Math.min(scrollY / innerHeight, 1);
+    pouch.rotation.y = -.35 + ptr.x*.55 + Math.sin(t*.6)*.18 + spin + sc*Math.PI*.6;
+    pouch.rotation.x = ptr.y*.18 - .05;
+    pouch.rotation.z = Math.sin(t*.8)*.04;
+    pouch.position.y = .15 + Math.sin(t*1.3)*.1;
+    for(const m of bits){ const u = m.userData, a = u.a + t*u.s;
+      m.position.set(Math.cos(a)*u.r, u.y + Math.sin(t*1.1+u.b)*.18, Math.sin(a)*u.r*.7);
+      m.rotation.x = t*u.spin; m.rotation.y = t*u.spin*.7; }
+    renderer.render(scene, camera);
+  }
+  chips(); drawLabel(); size(); frame();
+}
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
