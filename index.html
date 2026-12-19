@@ -162,9 +162,28 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 .opt input,.opt select{min-height:46px;border-radius:12px;border:2px solid var(--line);padding:0 12px;font-size:16px;background:var(--card);color:var(--ink)}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--onmain);color:var(--main);padding:12px 20px;border-radius:999px;font-weight:800;z-index:60;display:none}
 .toast.on{display:block}
+
+/* Intro + Ticker + Flug */
+#intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--main);color:var(--onmain);transition:clip-path .6s cubic-bezier(.7,0,.2,1);clip-path:inset(0 0 0 0);cursor:pointer}
+#intro.out{clip-path:inset(0 0 100% 0)}
+#intro .in-word{position:relative;display:inline-block;font:700 clamp(56px,13vw,150px)/1 var(--hf,"Fredoka"),system-ui,sans-serif;letter-spacing:-.02em;animation:inPop .7s cubic-bezier(.3,1.6,.5,1) both}
+#intro .in-word b{color:var(--accent)}
+#intro .in-bite{position:absolute;right:-.2em;top:.02em;width:.5em;height:.5em;border-radius:50%;background:var(--main);transform:scale(0);animation:inBite .28s .75s cubic-bezier(.3,1.8,.5,1) forwards}
+#intro .in-sub{display:block;margin-top:18px;text-align:center;font-weight:800;letter-spacing:.2em;text-transform:uppercase;font-size:14px;opacity:0;animation:inFade .4s .95s forwards}
+@keyframes inPop{from{transform:scale(.3) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes inBite{to{transform:scale(1)}}
+@keyframes inFade{to{opacity:.8}}
+.ticker{overflow:hidden;background:var(--onmain);color:var(--main);border-block:2px solid var(--onmain);white-space:nowrap}
+.ticker .tk{display:inline-block;padding:12px 0;font-weight:800;font-size:18px;letter-spacing:.04em;animation:tick 28s linear infinite}
+@keyframes tick{to{transform:translateX(-50%)}}
+.flybit{position:fixed;z-index:90;width:18px;height:14px;border-radius:40% 55% 45% 60%;pointer-events:none;transition:transform .75s cubic-bezier(.5,-.4,.6,1),opacity .75s}
+#count.bump{animation:bump .45s cubic-bezier(.3,1.8,.5,1)}
+@keyframes bump{50%{transform:scale(1.6)}}
+@media (prefers-reduced-motion:reduce){.ticker .tk{animation:none}}
 </style>
 </head>
 <body>
+<div id="intro" aria-hidden="true"><div><span class="in-word">mono<b>biss</b><span class="in-bite"></span></span><span class="in-sub" data-t="introSub">eine Zutat · ein Biss</span></div></div>
 
 <nav aria-label="Hauptnavigation">
   <div class="wrap">
@@ -234,6 +253,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
     </div>
   </div>
 </header>
+<div class="ticker" aria-hidden="true"><span data-t="ticker" hidden>100 % eine Zutat ✦ Für Allergiker ✦ Luftgetrocknet ✦ Ohne Getreide ✦ Ohne Zucker ✦ Gratis Versand ab 39 € ✦ </span><div class="tk" id="tk"></div></div>
 
 <div class="strip"><div class="wrap"><span data-t="s1">Ab 39 € versandkostenfrei</span><span data-t="s2">10 % Rabatt im Abo</span><span data-t="s3">30 Tage Rückgabe</span></div></div>
 
@@ -356,19 +376,19 @@ const SHOP = {
   freeShip: 39, shipCost: 4.90, aboDiscount: 0.10,
   products: [
     {id:"kaninchen", cat:"snacks", price:7.90, color:"#b98b6e", label:"#f2e3d3", shape:"bag", tag:{de:"Allergiker-Favorit",en:"Allergy favourite"},
-     de:{n:"Kaninchen pur", m:"80 g · 100 % Kaninchen, luftgetrocknet"}, en:{n:"Pure rabbit", m:"80 g · 100% rabbit, air-dried"}},
+     de:{n:"MonoHase", m:"80 g · 100 % Kaninchen, luftgetrocknet"}, en:{n:"MonoHase", m:"80 g · 100% rabbit, air-dried"}},
     {id:"hirsch", cat:"snacks", price:7.90, color:"#7a4b2a", label:"#e9d2b4", shape:"bag", tag:{de:"Wild",en:"Game"},
-     de:{n:"Hirsch pur", m:"80 g · 100 % Hirsch, luftgetrocknet"}, en:{n:"Pure wild deer", m:"80 g · 100% deer, air-dried"}},
+     de:{n:"MonoHirsch", m:"80 g · 100 % Hirsch, luftgetrocknet"}, en:{n:"MonoHirsch", m:"80 g · 100% deer, air-dried"}},
     {id:"wildschwein", cat:"snacks", price:7.90, color:"#5a3b2b", label:"#e5cdb8", shape:"bag",
-     de:{n:"Wildschwein pur", m:"80 g · 100 % Wildschwein, luftgetrocknet"}, en:{n:"Pure wild boar", m:"80 g · 100% wild boar, air-dried"}},
+     de:{n:"MonoKeiler", m:"80 g · 100 % Wildschwein, luftgetrocknet"}, en:{n:"MonoKeiler", m:"80 g · 100% wild boar, air-dried"}},
     {id:"ente", cat:"snacks", price:7.90, color:"#3d7a6b", label:"#d6ebe4", shape:"bag",
-     de:{n:"Ente pur", m:"80 g · 100 % Ente, luftgetrocknet"}, en:{n:"Pure duck", m:"80 g · 100% duck, air-dried"}},
+     de:{n:"MonoEnte", m:"80 g · 100 % Ente, luftgetrocknet"}, en:{n:"MonoEnte", m:"80 g · 100% duck, air-dried"}},
     {id:"lamm", cat:"snacks", price:7.90, color:"#a7a29a", label:"#f1efe9", shape:"bag",
-     de:{n:"Lamm pur", m:"80 g · 100 % Lamm, luftgetrocknet"}, en:{n:"Pure lamb", m:"80 g · 100% lamb, air-dried"}},
+     de:{n:"MonoLamm", m:"80 g · 100 % Lamm, luftgetrocknet"}, en:{n:"MonoLamm", m:"80 g · 100% lamb, air-dried"}},
     {id:"lachs", cat:"snacks", price:7.90, color:"#e07a5f", label:"#fbe3da", shape:"bag",
-     de:{n:"Lachs pur", m:"80 g · 100 % Lachs, luftgetrocknet"}, en:{n:"Pure salmon", m:"80 g · 100% salmon, air-dried"}},
+     de:{n:"MonoLachs", m:"80 g · 100 % Lachs, luftgetrocknet"}, en:{n:"MonoLachs", m:"80 g · 100% salmon, air-dried"}},
     {id:"set", cat:"bundle", price:21.90, was:23.70, color:"#ffd23f", shape:"box", tag:{de:"Spar-Set",en:"Bundle"},
-     de:{n:"Allergiker-Set: Kaninchen, Hirsch, Wildschwein", m:"3 × 80 g · zum Austesten"}, en:{n:"Allergy set: rabbit, deer, wild boar", m:"3 × 80 g · to try out"}}
+     de:{n:"Mono-Set: Hase, Hirsch, Keiler", m:"3 × 80 g · zum Austesten"}, en:{n:"Mono set: rabbit, deer, wild boar", m:"3 × 80 g · to try out"}}
   ],
   cats: {all:{de:"Alle",en:"All"}, snacks:{de:"Snacks",en:"Treats"}, game:{de:"Wild",en:"Game"}, bundle:{de:"Sets",en:"Bundles"}},
   quiz: [
@@ -410,7 +430,7 @@ const TEXT = {
     total:"Total",checkout:"Checkout",coNote:"This is the preview. In the live shop this button leads to checkout with PayPal, Klarna and card.",
     dName:"Brand name",dColor:"Colour scheme",dFont:"Font",dHero:"Header picture",show:"Show",hide:"Hide",dCopy:"Copy settings",dReset:"Reset",
     dNote:"Changes apply instantly and are saved in this browser. Products, prices and texts are at the top of this page's script.",
-    navQuiz:"Treat finder",quizTitle:"Which treat suits your dog?",quizLead:"Three quick questions, then we show you the right products.",wishTitle:"Wishlist",once:"Once",abo:"Subscribe",add:"Add",empty:"Your cart is empty.",added:"Added to cart",copied:"Settings copied",
+    navQuiz:"Treat finder",quizTitle:"Which treat suits your dog?",quizLead:"Three quick questions, then we show you the right products.",wishTitle:"Wishlist",once:"Once",abo:"Subscribe",add:"Add",empty:"Your cart is empty.",added:"Added to cart",ticker:"100% one ingredient ✦ Allergy friendly ✦ Air-dried ✦ Grain-free ✦ No sugar ✦ Free shipping from €39 ✦ ",introSub:"one ingredient · one bite",copied:"Settings copied",
     freeLeft:x=>`${x} until free shipping`,freeOk:"Free shipping unlocked",ship:"Shipping",newsOk:"Thanks! In the live shop you would now get a confirmation email.",mail:"Email address",wishEmpty:"Tap the heart on a product to save it here.",recTitle:"Our picks for your dog",addAll:"Add all to cart",again:"Start over",also:"Goes well with it",back:"Back"}
 };
 const PALETTES = [
@@ -546,7 +566,7 @@ document.addEventListener("click", e => {
   const b = e.target.closest("button"); if(!b) return;
   if(b.dataset.cat){ cat=b.dataset.cat; renderFilters(); renderGrid(); }
   else if(b.dataset.mode){ modes[b.dataset.id]=b.dataset.mode; renderGrid(); }
-  else if(b.dataset.add){ const m=modes[b.dataset.add]||"once"; const l=cart.find(x=>x.id===b.dataset.add&&x.m===m); l?l.q++:cart.push({id:b.dataset.add,m,q:1}); renderCart(); toast(T("added")); }
+  else if(b.dataset.add){ const m=modes[b.dataset.add]||"once"; const l=cart.find(x=>x.id===b.dataset.add&&x.m===m); l?l.q++:cart.push({id:b.dataset.add,m,q:1}); renderCart(); toast(T("added")); window.MBfly?.(b, find(b.dataset.add)?.color); }
   else if(b.dataset.q){ const l=cart[+b.dataset.q]; l.q+=+b.dataset.d; if(l.q<1) cart.splice(+b.dataset.q,1); renderCart(); }
   else if(b.dataset.wish){ const id=b.dataset.wish; wish = wish.includes(id) ? wish.filter(x=>x!==id) : [...wish,id]; renderGrid(); renderWish(); }
   else if(b.dataset.qa){ qa.push(+b.dataset.qa); renderQuiz(); }
@@ -585,6 +605,17 @@ if(!matchMedia("(prefers-reduced-motion: reduce)").matches && matchMedia("(hover
     c.style.transform=`perspective(900px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-4px)`; });
   $("#grid").addEventListener("pointerout", e => { const c=e.target.closest(".prod"); if(c && !c.contains(e.relatedTarget)) c.style.transform=""; });
 }
+// Intro, Ticker, Flug in den Korb
+(() => { const el=$("#intro"); if(!el) return; const red=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let seen=false; try{seen=sessionStorage.getItem("mb-intro")}catch(e){}
+  const go=()=>{ if(!el.isConnected) return; el.classList.add("out"); try{sessionStorage.setItem("mb-intro","1")}catch(e){} setTimeout(()=>{el.remove(); dispatchEvent(new Event("mb:intro"));},620); };
+  if(red||seen){ el.remove(); return; } el.onclick=go; setTimeout(go,1500); })();
+addEventListener("mb:update", () => { const t=document.querySelector('[data-t="ticker"]').textContent; $("#tk").textContent=t.repeat(6); });
+window.MBfly = (fromEl, color) => { if(matchMedia("(prefers-reduced-motion: reduce)").matches) return; const a=fromEl.getBoundingClientRect(), b=$("#count").getBoundingClientRect();
+  for(let i=0;i<5;i++){ const d=document.createElement("i"); d.className="flybit"; d.style.background=color||"var(--accent)";
+    d.style.left=(a.left+a.width/2+(Math.random()-.5)*40)+"px"; d.style.top=(a.top+a.height/2)+"px"; document.body.appendChild(d);
+    setTimeout(()=>{ d.style.transform=`translate(${b.left-a.left-a.width/2}px,${b.top-a.top-a.height/2}px) rotate(${360+Math.random()*360}deg) scale(.5)`; d.style.opacity=".2"; },20+i*70);
+    setTimeout(()=>{ d.remove(); if(i===4){ const c=$("#count"); c.classList.remove("bump"); void c.offsetWidth; c.classList.add("bump"); } },820+i*70); } };
 applyLang(); applyLook();
 }
 </script>
@@ -634,12 +665,18 @@ if(renderer && MB){
   // treats
   const bits = [], bitGeo = new THREE.DodecahedronGeometry(.17, 0);
   const bitMat = new THREE.MeshStandardMaterial({color:0x8a5a35, roughness:.75, flatShading:true});
-  for(let i=0;i<16;i++){
+  for(let i=0;i<26;i++){
     const m = new THREE.Mesh(bitGeo, bitMat); m.castShadow = true;
     m.scale.set(1 + Math.random()*.9, .55 + Math.random()*.3, .8 + Math.random()*.5);
-    m.userData = {r: 1.85 + Math.random()*.6, a: i/16*Math.PI*2, s: .25 + Math.random()*.25, y: -1.2 + Math.random()*2.6, b: Math.random()*6, spin: .5 + Math.random()};
+    m.userData = {r: 1.6 + Math.random()*.55, a: i/26*Math.PI*2, s: .25 + Math.random()*.25, y: -1.2 + Math.random()*2.6, b: Math.random()*6, spin: .5 + Math.random()};
     bits.push(m); scene.add(m);
   }
+  // leuchtende Ringe hinter dem Beutel
+  const ringMat = new THREE.MeshBasicMaterial({color:0x2346d8, transparent:true, opacity:.28, depthWrite:false});
+  const ring1 = new THREE.Mesh(new THREE.TorusGeometry(2.3, .045, 12, 120), ringMat);
+  const ring2 = new THREE.Mesh(new THREE.TorusGeometry(2.55, .022, 12, 120), ringMat);
+  ring1.position.set(0, .15, -1.6); ring2.position.set(0, .15, -1.8); scene.add(ring1, ring2);
+  const glow = new THREE.PointLight(0xffd23f, 0, 9); glow.position.set(0, .4, 2.2); scene.add(glow);
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({opacity:.18}));
   ground.rotation.x = -Math.PI/2; ground.position.y = -2.15; ground.receiveShadow = true; scene.add(ground);
 
@@ -654,29 +691,32 @@ if(renderer && MB){
     c.font = `600 78px ${hf}`; c.fillText(MB.look.name || "Monobiss", 300, 130);
     c.fillStyle = p.color; [[300,215,22],[262,190,11],[285,172,11],[315,172,11],[338,190,11]].forEach(([x,y,r]) => { c.beginPath(); c.arc(x,y,r,0,7); c.fill(); });
     c.fillStyle = p.color; c.font = `700 96px ${hf}`;
-    const name = p[L].n.replace(/ pur$/,"").replace(/^Pure /,"");
-    c.fillText(name.length > 10 ? name.slice(0,1).toUpperCase()+name.slice(1) : name, 300, 380, 540);
-    c.fillStyle = "#1d1a16"; c.font = `600 54px ${hf}`; c.fillText(L === "en" ? "pure" : "pur", 300, 450);
+    const name = p[L].n.replace(/^Mono/,"");
+    c.fillStyle = "#1d1a16"; c.font = `600 50px ${hf}`; c.fillText("mono", 300, 300);
+    c.fillStyle = p.color; c.font = `700 110px ${hf}`; c.fillText(name, 300, 400, 540);
+    c.fillStyle = "#1d1a16"; c.font = `700 44px ${hf}`; c.fillText((p[L].m.split("·")[1]||"").split(",")[0].trim(), 300, 460, 520);
     c.font = `700 36px "Nunito Sans", system-ui, sans-serif`; c.fillStyle = "#5d574c";
     c.fillText(L === "en" ? "80 g · one protein" : "80 g · eine Proteinquelle", 300, 530);
     rr(c,40,600,520,110,30); c.fillStyle = pal.main; c.fill();
     c.fillStyle = pal.on; c.font = `800 38px "Nunito Sans", system-ui, sans-serif`;
     c.fillText(L === "en" ? "air-dried · no grain" : "luftgetrocknet · ohne Getreide", 300, 668, 500);
     tex.needsUpdate = true;
+    ringMat.color.set(pal.accent); glow.color.set(pal.main);
     bitMat.color.set(p.color).offsetHSL(0, -.1, -.08);
   }
   function chips(){
-    flav.innerHTML = FLAVS.map(id => `<button data-f="${id}" aria-pressed="${id===cur}">${prod(id)[MB.lang].n.replace(/ pur$/,"").replace(/^Pure /,"")}</button>`).join("") +
+    flav.innerHTML = FLAVS.map(id => `<button data-f="${id}" aria-pressed="${id===cur}">${prod(id)[MB.lang].n}</button>`).join("") +
       `<button class="buy" data-buy="1">${MB.T("add")}</button>`;
   }
-  let spin = 0, spinTarget = 0, swapAt = null;
+  let spin = 0, spinTarget = 0, swapAt = null, boom = 0, pop = 0, drop = reduce ? 1 : 0, dropGo = reduce || !document.getElementById("intro");
+  addEventListener("mb:intro", () => { dropGo = true; });
   flav.addEventListener("click", e => {
     const b = e.target.closest("button"); if(!b) return;
-    if(b.dataset.buy){ MB.add(cur); spinTarget += Math.PI*2; return; }
+    if(b.dataset.buy){ MB.add(cur); spinTarget += Math.PI*2; boom = 1; pop = 1; window.MBfly?.(b, prod(cur).color); return; }
     if(b.dataset.f === cur) return;
-    cur = b.dataset.f; spinTarget += Math.PI*2; swapAt = spin + Math.PI*.5; chips();
+    cur = b.dataset.f; spinTarget += Math.PI*2; swapAt = spin + Math.PI*.5; boom = .7; pop = .6; chips();
   });
-  canvas.addEventListener("click", () => { spinTarget += Math.PI*2; });
+  canvas.addEventListener("click", () => { spinTarget += Math.PI*2; boom = .8; pop = .7; });
   const ptr = {x:0, y:0, tx:0, ty:0};
   stage.addEventListener("pointermove", e => { const r = stage.getBoundingClientRect(); ptr.tx = (e.clientX-r.left)/r.width*2-1; ptr.ty = (e.clientY-r.top)/r.height*2-1; });
   stage.addEventListener("pointerleave", () => { ptr.tx = ptr.ty = 0; });
@@ -698,13 +738,22 @@ if(renderer && MB){
     spin += (spinTarget - spin) * (reduce ? 1 : .07);
     if(swapAt !== null && spin >= swapAt){ drawLabel(); swapAt = null; }
     const sc = Math.min(scrollY / innerHeight, 1);
-    pouch.rotation.y = -.35 + ptr.x*.55 + Math.sin(t*.6)*.18 + spin + sc*Math.PI*.6;
+    if(dropGo && drop < 1){ drop = Math.min(drop + dt*1.1, 1); if(drop === 1){ boom = 1; pop = 1; } }
+    const e = 1 - Math.pow(1 - drop, 3), land = drop < 1 ? (1 - e) * 7 : 0;
+    boom *= reduce ? 0 : Math.pow(.12, dt); pop *= reduce ? 0 : Math.pow(.05, dt);
+    const sq = Math.sin(pop * Math.PI * 2.5) * pop;
+    pouch.scale.set(1 + sq*.14, 1 - sq*.16, 1 + sq*.14);
+    pouch.rotation.y = -.35 + ptr.x*.55 + Math.sin(t*.6)*.18 + spin + sc*Math.PI*.6 + (1-e)*Math.PI*1.5;
     pouch.rotation.x = ptr.y*.18 - .05;
     pouch.rotation.z = Math.sin(t*.8)*.04;
-    pouch.position.y = .15 + Math.sin(t*1.3)*.1;
-    for(const m of bits){ const u = m.userData, a = u.a + t*u.s;
-      m.position.set(Math.cos(a)*u.r, u.y + Math.sin(t*1.1+u.b)*.18, Math.sin(a)*u.r*.7);
-      m.rotation.x = t*u.spin; m.rotation.y = t*u.spin*.7; }
+    pouch.position.y = .15 + Math.sin(t*1.3)*.1 + land;
+    ring1.rotation.set(Math.sin(t*.5)*.3 + ptr.y*.2, Math.cos(t*.4)*.3 + ptr.x*.3, 0);
+    ring2.rotation.set(Math.cos(t*.4)*.35, Math.sin(t*.3)*.35, 0);
+    const rs = 1 + boom*.2; ring1.scale.setScalar(rs * Math.max(e,.001)); ring2.scale.setScalar((1 + boom*.3) * Math.max(e,.001));
+    ringMat.opacity = .45 + boom*.4; glow.intensity = 6 * boom + 1.2;
+    for(const m of bits){ const u = m.userData, a = u.a + t*u.s + boom*1.5, r = u.r * (1 + boom*.55) * (.3 + .7*e);
+      m.position.set(Math.cos(a)*r, u.y*(1 + boom*.35) + Math.sin(t*1.1+u.b)*.18 + land*.4, Math.sin(a)*r*.7);
+      m.rotation.x = t*u.spin + boom*4; m.rotation.y = t*u.spin*.7; }
     renderer.render(scene, camera);
   }
   chips(); drawLabel(); size(); frame();
