@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monobiss Hundeshop</title>
+<meta name="claude:search" content="Ein zweisprachiger Onlineshop (Deutsch und Englisch) für Snacks und Pflege für Hunde mit Futterallergien. Besucher filtern Produkte, wählen Einmalkauf oder Abo und legen sie in den Warenkorb. Ein Snack-Finder-Quiz empfiehlt passende Produkte, eine Merkliste speichert Favoriten, und ein Gestalten-Bereich ändert Markenname, Farben und Schrift per Klick. Sonnengelbe Flächen, gezeichneter Hund, Shopvorlage im Stil eines Direct-to-Consumer-Shops.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:wght@400;600;700;800&family=DM+Serif+Display&family=Outfit:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--main:#ffd23f;--accent:#2346d8;--onmain:#1d1a16;
+--bg:light-dark(#ffffff,#15130f);--ink:light-dark(#1d1a16,#f6f1e7);--soft:light-dark(#fff6d6,#221f17);--line:light-dark(#ece6d4,#38332a);--mute:light-dark(#5d574c,#b9b1a2);
+--card:light-dark(#ffffff,#1d1a15);
+--hfont:"Fredoka",system-ui,sans-serif;--bfont:"Nunito Sans",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--bfont);overflow-x:clip}
+h1,h2,h3{font-family:var(--hfont);line-height:1.05;margin:0 0 .4em;font-weight:600}
+h1{font-size:clamp(34px,5.2vw,54px)}h2{font-size:clamp(28px,3.6vw,42px)}h3{font-size:19px;line-height:1.2}
+p{margin:0 0 1em}a{color:inherit}
+img,svg{max-width:100%}
+button,input,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.band{padding-block:clamp(36px,5vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid var(--onmain);background:var(--onmain);color:var(--main);font-weight:800;text-decoration:none}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.btn.acc{background:var(--accent);border-color:var(--accent);color:#fff}
+.small{font-size:13px;color:var(--mute)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:var(--main);color:var(--onmain);border-bottom:2px solid var(--onmain)}
+nav .wrap{display:flex;align-items:center;gap:14px;min-height:66px;padding-inline:max(5vw,16px);max-width:none}
+.logo{font-family:var(--hfont);font-weight:700;font-size:26px;text-decoration:none;display:flex;align-items:center;gap:8px;margin-right:auto}
+.links{display:flex;gap:18px;font-weight:700}
+.links a{text-decoration:none}
+.navb{min-height:44px;min-width:44px;border-radius:999px;border:2px solid var(--onmain);background:transparent;color:var(--onmain);font-weight:800;padding:0 14px}
+.navb.cart{background:var(--onmain);color:var(--main)}
+@media(max-width:760px){.links{display:none}}
+
+/* hero */
+.hero{background:var(--main);color:var(--onmain);padding-top:clamp(24px,4vw,56px);padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:end}
+.hero .txt{padding-bottom:clamp(30px,5vw,72px)}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);max-width:34em}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.checks{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-weight:700;padding:0;list-style:none}
+.checks li::before{content:"✓ ";color:var(--accent)}
+.hero svg{display:block;width:100%;height:auto}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .txt{padding-bottom:0}}
+
+/* strip */
+.strip{background:var(--onmain);color:var(--main);padding-block:14px}
+.strip .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 28px;font-weight:800;padding-inline:max(5vw,16px);max-width:none}
+
+/* products */
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:24px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700}
+.chip[aria-pressed=true]{background:var(--onmain);border-color:var(--onmain);color:var(--main)}
+:root[data-theme=dark] .chip[aria-pressed=true]{background:var(--main);color:var(--onmain);border-color:var(--main)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .chip[aria-pressed=true]{background:var(--main);color:var(--onmain);border-color:var(--main)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:20px}
+.prod{background:var(--card);border:2px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.prod .pic{background:var(--soft);aspect-ratio:4/3;display:grid;place-items:center;position:relative}
+.prod .pic svg{width:62%;height:auto}
+.tag{position:absolute;left:12px;top:12px;background:var(--accent);color:#fff;font-size:13px;font-weight:800;padding:4px 10px;border-radius:999px}
+.prod .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.prod .meta{font-size:14px;color:var(--mute);margin:0}
+.prod .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto}
+.price{font-family:var(--hfont);font-size:24px;font-weight:600}
+.price s{font-size:15px;color:var(--mute);margin-left:6px;font-family:var(--bfont)}
+.mode{display:flex;border:2px solid var(--line);border-radius:999px;overflow:hidden}
+.mode button{flex:1;min-height:40px;border:0;background:transparent;color:var(--ink);font-weight:700;font-size:14px}
+.mode button[aria-pressed=true]{background:var(--main);color:var(--onmain)}
+.add{min-height:44px;border-radius:999px;border:0;background:var(--accent);color:#fff;font-weight:800;padding:0 18px}
+
+/* quiz */
+.quiz{background:var(--soft)}
+.qbox{background:var(--card);border:2px solid var(--line);border-radius:26px;padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px;align-items:start}
+@media(max-width:760px){.qbox{grid-template-columns:1fr}}
+.qprog{display:flex;gap:6px;margin:12px 0 18px}.qprog i{flex:1;height:8px;border-radius:9px;background:var(--line)}.qprog i.on{background:var(--accent)}
+.qopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px}
+.qopts button{min-height:56px;border-radius:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:800;padding:10px 14px;text-align:left}
+.qopts button:hover{border-color:var(--accent)}
+.recs{display:grid;gap:10px;margin:10px 0 16px}
+.rec{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;border:2px solid var(--line);border-radius:16px;padding:8px 12px}
+.rec .th{background:var(--soft);border-radius:12px;aspect-ratio:1;display:grid;place-items:center}.rec .th svg{width:80%}
+.heart{position:absolute;right:10px;top:10px;min-width:44px;min-height:44px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-size:22px;line-height:1}
+.heart[aria-pressed=true]{color:#e5586b}
+.upsell{margin-top:18px}.upsell h3{font-size:17px}
+
+/* abo */
+.abo{background:var(--accent);color:#fff}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;margin-top:22px}
+.step{background:rgba(255,255,255,.1);border-radius:20px;padding:22px}
+.step b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--main);color:var(--onmain);font-family:var(--hfont);font-size:22px;margin-bottom:10px}
+
+/* story & faq */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.big{font-family:var(--hfont);font-size:clamp(40px,6vw,68px);line-height:1;color:var(--accent);font-weight:700}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
+.facts div{border-top:3px solid var(--onmain);padding-top:10px}
+:root[data-theme=dark] .facts div{border-color:var(--main)}
+details{border-bottom:2px solid var(--line);padding:14px 0}
+summary{font-weight:800;cursor:pointer;min-height:28px}
+details p{margin:10px 0 0;color:var(--mute)}
+
+/* newsletter + footer */
+.news{background:var(--soft)}
+.news form{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;max-width:560px}
+.news input{flex:1 1 220px;min-height:50px;border-radius:999px;border:2px solid var(--line);padding:0 20px;font-size:16px;background:var(--card);color:var(--ink)}
+footer{background:var(--onmain);color:#f6f1e7}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:24px}
+footer a{color:#f6f1e7}
+footer h3{color:var(--main)}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+
+/* drawers */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;display:none}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:var(--bg);color:var(--ink);z-index:50;transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,.2)}
+.drawer.open{transform:none}
+.scrim.open{display:block}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:2px solid var(--line)}
+.dh h2{font-size:26px;margin:0}
+.x{min-width:44px;min-height:44px;border-radius:50%;border:2px solid var(--line);background:transparent;color:var(--ink);font-size:20px}
+.db{padding:16px 20px;overflow-y:auto;flex:1}
+.df{padding:16px 20px;border-top:2px solid var(--line);display:grid;gap:10px}
+.line{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.line .th{background:var(--soft);border-radius:12px;aspect-ratio:1;display:grid;place-items:center}
+.line .th svg{width:80%}
+.qty{display:flex;align-items:center;gap:4px;margin-top:4px}
+.qty button{min-width:36px;min-height:36px;border-radius:50%;border:2px solid var(--line);background:transparent;color:var(--ink);font-weight:800}
+.bar{height:10px;border-radius:999px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:18px}
+.note{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:14px}
+.opt{display:grid;gap:8px;margin-bottom:18px}
+.opt label{font-weight:800}
+.sw{display:flex;flex-wrap:wrap;gap:8px}
+.sw button{min-width:44px;min-height:44px;border-radius:12px;border:3px solid transparent;font-weight:700}
+.sw button[aria-pressed=true]{border-color:var(--ink)}
+.opt input,.opt select{min-height:46px;border-radius:12px;border:2px solid var(--line);padding:0 12px;font-size:16px;background:var(--card);color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--onmain);color:var(--main);padding:12px 20px;border-radius:999px;font-weight:800;z-index:60;display:none}
+.toast.on{display:block}
+</style>
+</head>
+<body>
+
+<nav aria-label="Hauptnavigation">
+  <div class="wrap">
+    <a class="logo" href="#top" id="logo"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><g fill="currentColor"><ellipse cx="20" cy="26" rx="9" ry="8"/><ellipse cx="9" cy="15" rx="4" ry="5"/><ellipse cx="16" cy="8" rx="4" ry="5"/><ellipse cx="24" cy="8" rx="4" ry="5"/><ellipse cx="31" cy="15" rx="4" ry="5"/></g></svg><span data-brand>Monobiss</span></a>
+    <div class="links"><a href="#shop" data-t="navShop">Shop</a><a href="#abo" data-t="navAbo">Abo</a><a href="#story" data-t="navStory">Über uns</a><a href="#finder" data-t="navQuiz">Snack-Finder</a><a href="#faq">FAQ</a></div>
+    <button class="navb" id="lang" aria-label="Sprache wechseln">EN</button>
+    <button class="navb" id="design" data-t="navDesign">Gestalten</button>
+    <button class="navb" id="wishBtn" aria-label="Merkliste">♥ <span id="wcount">0</span></button>
+    <button class="navb cart" id="cartBtn"><span data-t="navCart">Warenkorb</span> <span id="count">0</span></button>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div class="txt">
+      <h1 data-t="heroTitle">Snacks und Pflege für Hunde mit empfindlichem Magen</h1>
+      <p class="lead" data-t="heroLead">Eine Proteinquelle pro Snack, ohne Getreide, ohne Zucker. Damit du genau weißt, was dein Hund verträgt.</p>
+      <div class="cta">
+        <a class="btn" href="#shop" data-t="heroCta">Jetzt entdecken</a>
+        <a class="btn ghost" href="#finder" data-t="heroCta2">Passenden Snack finden</a>
+      </div>
+      <ul class="checks">
+        <li data-t="chk1">Hergestellt in der EU</li><li data-t="chk2">Versand in 1 bis 2 Tagen</li><li data-t="chk3">Abo jederzeit kündbar</li>
+      </ul>
+    </div>
+    <svg viewBox="0 0 560 440" role="img" aria-label="Gezeichneter Hund mit Kauknochen" id="heroArt">
+      <ellipse cx="290" cy="425" rx="230" ry="18" fill="#000" opacity=".12"/>
+      <circle cx="300" cy="230" r="200" fill="var(--accent)" opacity=".16"/>
+      <!-- body -->
+      <path d="M150 420 C150 300 200 250 290 250 C390 250 440 310 440 420 Z" fill="#c9783a"/>
+      <path d="M380 270 C420 300 440 350 440 420 L400 420 C400 360 390 310 360 280 Z" fill="#a35d28"/>
+      <path d="M230 420 C232 350 255 315 292 315 C330 315 352 350 354 420 Z" fill="#f3dcc0"/>
+      <!-- head -->
+      <ellipse cx="292" cy="190" rx="118" ry="108" fill="#d98a48"/>
+      <path d="M395 150 C410 200 400 250 360 285 C380 240 385 200 372 160 Z" fill="#b96a30"/>
+      <!-- ears -->
+      <path d="M190 120 C150 120 128 190 150 255 C170 268 196 240 205 200 Z" fill="#8a4a1e"/>
+      <path d="M394 120 C434 120 456 190 434 255 C414 268 388 240 379 200 Z" fill="#7a3f17"/>
+      <!-- muzzle -->
+      <ellipse cx="292" cy="232" rx="66" ry="50" fill="#f3dcc0"/>
+      <ellipse cx="292" cy="206" rx="24" ry="17" fill="#2a1d14"/>
+      <ellipse cx="285" cy="200" rx="7" ry="4" fill="#fff" opacity=".5"/>
+      <path d="M268 240 Q292 262 316 240" stroke="#2a1d14" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M298 250 C300 278 318 284 322 262 Z" fill="#e5586b"/>
+      <!-- eyes -->
+      <circle cx="248" cy="160" r="13" fill="#2a1d14"/><circle cx="336" cy="160" r="13" fill="#2a1d14"/>
+      <circle cx="252" cy="155" r="4" fill="#fff"/><circle cx="340" cy="155" r="4" fill="#fff"/>
+      <!-- collar -->
+      <path d="M200 285 C250 312 336 312 386 285 L392 305 C336 334 250 334 194 305 Z" fill="var(--accent)"/>
+      <circle cx="292" cy="330" r="15" fill="#ffd23f" stroke="#1d1a16" stroke-width="3"/>
+      <!-- bone -->
+      <g transform="translate(420 360) rotate(-18)">
+        <rect x="-10" y="-14" width="110" height="28" rx="12" fill="#fff4dc" stroke="#1d1a16" stroke-width="4"/>
+        <circle cx="-12" cy="-14" r="17" fill="#fff4dc" stroke="#1d1a16" stroke-width="4"/>
+        <circle cx="-12" cy="14" r="17" fill="#fff4dc" stroke="#1d1a16" stroke-width="4"/>
+        <circle cx="102" cy="-14" r="17" fill="#fff4dc" stroke="#1d1a16" stroke-width="4"/>
+        <circle cx="102" cy="14" r="17" fill="#fff4dc" stroke="#1d1a16" stroke-width="4"/>
+        <rect x="-4" y="-10" width="100" height="20" fill="#fff4dc"/>
+      </g>
+      <!-- paw prints -->
+      <g fill="var(--onmain)" opacity=".18"><circle cx="70" cy="90" r="14"/><circle cx="52" cy="66" r="7"/><circle cx="70" cy="58" r="7"/><circle cx="88" cy="66" r="7"/>
+      <circle cx="500" cy="60" r="12"/><circle cx="485" cy="40" r="6"/><circle cx="500" cy="33" r="6"/><circle cx="515" cy="40" r="6"/></g>
+    </svg>
+  </div>
+</header>
+
+<div class="strip"><div class="wrap"><span data-t="s1">Ab 39 € versandkostenfrei</span><span data-t="s2">10 % Rabatt im Abo</span><span data-t="s3">30 Tage Rückgabe</span></div></div>
+
+<section class="band quiz" id="finder">
+  <div class="wrap qbox">
+    <div>
+      <h2 data-t="quizTitle">Welcher Snack passt zu deinem Hund?</h2>
+      <p data-t="quizLead">Drei kurze Fragen, dann zeigen wir dir die passenden Produkte.</p>
+      <div class="qprog" id="qprog"><i></i><i></i><i></i></div>
+    </div>
+    <div id="quiz" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="band" id="shop">
+  <div class="wrap">
+    <div class="head">
+      <div><h2 data-t="shopTitle">Unser Sortiment</h2><p class="small" data-t="sample">Beispielsortiment mit Beispielpreisen.</p></div>
+      <div class="filters" id="filters"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band abo" id="abo">
+  <div class="wrap">
+    <h2 data-t="aboTitle">Nie wieder ohne Leckerli dastehen</h2>
+    <p data-t="aboLead">Wähle bei jedem Produkt „Abo“ und spare 10 %. Wir liefern automatisch, du bestimmst den Rhythmus.</p>
+    <div class="steps">
+      <div class="step"><b>1</b><h3 data-t="st1">Produkte wählen</h3><p data-t="st1t">Snacks und Pflege, die dein Hund verträgt.</p></div>
+      <div class="step"><b>2</b><h3 data-t="st2">Rhythmus festlegen</h3><p data-t="st2t">Alle 2, 4 oder 6 Wochen, jederzeit änderbar.</p></div>
+      <div class="step"><b>3</b><h3 data-t="st3">Entspannt zurücklehnen</h3><p data-t="st3t">Lieferung kommt automatisch, kündbar mit einem Klick.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="story">
+  <div class="wrap two">
+    <div>
+      <h2 data-t="storyTitle">Weniger Zutaten, mehr Klarheit</h2>
+      <p data-t="storyP1">Viele Hunde reagieren auf Getreide, Huhn oder Rind. Deshalb hat jeder unserer Snacks genau eine tierische Proteinquelle und eine kurze Zutatenliste, die du in zehn Sekunden gelesen hast.</p>
+      <p data-t="storyP2">So kannst du Unverträglichkeiten gezielt austesten, zusammen mit deiner Tierarztpraxis.</p>
+    </div>
+    <div>
+      <div class="facts">
+        <div><span class="big">1</span><p data-t="f1">Proteinquelle pro Snack</p></div>
+        <div><span class="big">0</span><p data-t="f2">Getreide und Zucker</p></div>
+        <div><span class="big">EU</span><p data-t="f3">Herstellung</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq" style="padding-top:0">
+  <div class="wrap two">
+    <h2 data-t="faqTitle">Häufige Fragen</h2>
+    <div id="faqList"></div>
+  </div>
+</section>
+
+<section class="band news">
+  <div class="wrap">
+    <h2 data-t="newsTitle">10 % auf deine erste Bestellung</h2>
+    <p data-t="newsLead">Melde dich für Tipps rund um Hunde mit Allergien an.</p>
+    <form id="newsForm">
+      <input id="newsMail" type="email" required autocomplete="email" placeholder="E-Mail-Adresse" aria-label="E-Mail-Adresse">
+      <button class="btn acc" type="submit" data-t="newsBtn">Anmelden</button>
+    </form>
+    <p class="small" id="newsMsg"></p>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap cols">
+    <div><h3 data-brand>Monobiss</h3><p data-t="footBy">Eine Marke der DKS Enterprise.</p></div>
+    <div><h3 data-t="footShop">Shop</h3><ul><li><a href="#shop">Snacks</a></li><li><a href="#shop" data-t="care">Pflege</a></li><li><a href="#abo">Abo</a></li></ul></div>
+    <div><h3 data-t="footLegal">Rechtliches</h3><ul><li data-t="l1">Impressum</li><li data-t="l2">AGB</li><li data-t="l3">Widerrufsbelehrung</li><li data-t="l4">Datenschutz</li><li data-t="l5">Versand und Zahlung</li></ul></div>
+    <div><h3 data-t="footPay">Zahlarten</h3><p>PayPal, Klarna, Visa, Mastercard, Apple Pay</p></div>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+
+<aside class="drawer" id="cart" aria-label="Warenkorb">
+  <div class="dh"><h2 data-t="navCart">Warenkorb</h2><button class="x" data-close aria-label="Schließen">×</button></div>
+  <div class="db"><div id="lines"></div><div class="upsell" id="upsell"></div></div>
+  <div class="df">
+    <div id="ship"></div>
+    <div class="tot"><span data-t="total">Summe</span><span id="total">0,00 €</span></div>
+    <button class="btn acc" id="checkout" data-t="checkout">Zur Kasse</button>
+    <p class="note" id="coNote" hidden data-t="coNote">Das ist die Vorschau. Im echten Shop führt dieser Knopf zur Kasse mit PayPal, Klarna und Karte.</p>
+  </div>
+</aside>
+
+<aside class="drawer" id="wish" aria-label="Merkliste">
+  <div class="dh"><h2 data-t="wishTitle">Merkliste</h2><button class="x" data-close aria-label="Schließen">×</button></div>
+  <div class="db" id="wlines"></div>
+</aside>
+
+<aside class="drawer" id="designer" aria-label="Gestalten">
+  <div class="dh"><h2 data-t="navDesign">Gestalten</h2><button class="x" data-close aria-label="Schließen">×</button></div>
+  <div class="db">
+    <div class="opt"><label for="dName" data-t="dName">Markenname</label><input id="dName" type="text" value="Monobiss"></div>
+    <div class="opt"><label data-t="dColor">Farbwelt</label><div class="sw" id="dColors"></div></div>
+    <div class="opt"><label for="dFont" data-t="dFont">Schrift</label>
+      <select id="dFont"><option value="Fredoka">Fredoka (verspielt)</option><option value="Outfit">Outfit (modern)</option><option value="DM Serif Display">DM Serif Display (edel)</option></select></div>
+    <div class="opt"><label data-t="dHero">Bild im Kopfbereich</label><div class="sw"><button id="heroOn" aria-pressed="true" style="padding:0 14px" data-t="show">Zeigen</button><button id="heroOff" aria-pressed="false" style="padding:0 14px" data-t="hide">Ausblenden</button></div></div>
+    <button class="btn ghost" id="dCopy" style="width:100%" data-t="dCopy">Einstellungen kopieren</button>
+    <button class="btn ghost" id="dReset" style="width:100%;margin-top:10px" data-t="dReset">Zurücksetzen</button>
+    <p class="small" style="margin-top:14px" data-t="dNote">Änderungen gelten sofort und bleiben in diesem Browser gespeichert. Produkte, Preise und Texte stehen oben im Skript dieser Seite.</p>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* ======== HIER ÄNDERN: Produkte, Preise, Texte ======== */
+const SHOP = {
+  freeShip: 39, shipCost: 4.90, aboDiscount: 0.10,
+  products: [
+    {id:"pferd", cat:"snacks", price:8.90, color:"#c9783a", shape:"bag", tag:{de:"Bestseller-Kandidat",en:"Top pick"},
+     de:{n:"Pferd pur Kaustreifen", m:"150 g · 100 % Pferdefleisch"}, en:{n:"Pure horse chew strips", m:"150 g · 100% horse meat"}},
+    {id:"insekt", cat:"snacks", price:9.90, color:"#5b8f3a", shape:"bag", tag:{de:"Neu",en:"New"},
+     de:{n:"Insekten-Trainingsbites", m:"200 g · Insektenprotein, ideal für Allergiker"}, en:{n:"Insect training bites", m:"200 g · insect protein, great for allergies"}},
+    {id:"lachs", cat:"snacks", price:7.90, color:"#e07a5f", shape:"bag",
+     de:{n:"Lachs-Kartoffel Herzen", m:"200 g · Lachs und Kartoffel"}, en:{n:"Salmon and potato hearts", m:"200 g · salmon and potato"}},
+    {id:"ohren", cat:"snacks", price:11.90, color:"#9c6b4a", shape:"bag",
+     de:{n:"Kaninchenohren mit Fell", m:"10 Stück · natürlich getrocknet"}, en:{n:"Rabbit ears with fur", m:"10 pieces · naturally dried"}},
+    {id:"balsam", cat:"care", price:12.90, color:"#2346d8", shape:"tin",
+     de:{n:"Pfotenbalsam", m:"50 ml · mit Bienenwachs und Sheabutter"}, en:{n:"Paw balm", m:"50 ml · with beeswax and shea butter"}},
+    {id:"shampoo", cat:"care", price:14.90, color:"#3aa0a8", shape:"bottle",
+     de:{n:"Sensitiv-Shampoo", m:"250 ml · parfümfrei, mild"}, en:{n:"Sensitive shampoo", m:"250 ml · fragrance-free, mild"}},
+    {id:"box", cat:"bundle", price:24.90, was:29.90, color:"#ffd23f", shape:"box", tag:{de:"Spar-Set",en:"Bundle"},
+     de:{n:"Probierbox für Allergiker", m:"6 Sorten zum Austesten"}, en:{n:"Allergy taster box", m:"6 kinds to try"}}
+  ],
+  cats: {all:{de:"Alle",en:"All"}, snacks:{de:"Snacks",en:"Treats"}, care:{de:"Pflege",en:"Care"}, bundle:{de:"Sets",en:"Bundles"}},
+  quiz: [
+    {de:"Was soll der Snack können?",en:"What is the treat for?",a:[
+      {de:"Belohnen beim Training",en:"Training rewards",p:["insekt","lachs"]},
+      {de:"Lange kauen",en:"Long chewing",p:["pferd","ohren"]},
+      {de:"Erst mal ausprobieren",en:"Just trying things out",p:["box"]}]},
+    {de:"Was verträgt dein Hund nicht?",en:"What can't your dog tolerate?",a:[
+      {de:"Huhn oder Rind",en:"Chicken or beef",p:["pferd","insekt","lachs"]},
+      {de:"Fisch",en:"Fish",p:["pferd","ohren","insekt"]},
+      {de:"Weiß ich noch nicht",en:"Not sure yet",p:["box"]}]},
+    {de:"Braucht dein Hund auch Pflege?",en:"Does your dog need care too?",a:[
+      {de:"Rissige Pfoten",en:"Cracked paws",p:["balsam"]},
+      {de:"Empfindliche Haut",en:"Sensitive skin",p:["shampoo"]},
+      {de:"Nein, nur Snacks",en:"No, just treats",p:[]}]}
+  ],
+  faq: [
+    {de:["Für welche Hunde sind die Snacks gedacht?","Für alle Hunde, besonders für Hunde mit Futterunverträglichkeiten. Jeder Snack hat nur eine tierische Proteinquelle."],
+     en:["Which dogs are the treats for?","All dogs, especially those with food sensitivities. Every treat has just one animal protein."]},
+    {de:["Wie kündige ich das Abo?","Jederzeit in deinem Kundenkonto, mit einem Klick. Es gibt keine Mindestlaufzeit."],
+     en:["How do I cancel my subscription?","Anytime in your account with one click. There is no minimum term."]},
+    {de:["Wie schnell wird geliefert?","Innerhalb Deutschlands in 1 bis 2 Werktagen, in die EU in 3 bis 5 Werktagen."],
+     en:["How fast is delivery?","1 to 2 business days within Germany, 3 to 5 business days across the EU."]},
+    {de:["Ersetzen die Snacks eine tierärztliche Diät?","Nein. Bei Allergien sprich die Fütterung bitte immer mit deiner Tierarztpraxis ab."],
+     en:["Do the treats replace a vet diet?","No. If your dog has allergies, please always agree on feeding with your vet."]}
+  ]
+};
+const TEXT = {
+  en:{navShop:"Shop",navAbo:"Subscribe",navStory:"About",navDesign:"Customize",navCart:"Cart",
+    heroTitle:"Treats and care for dogs with sensitive tummies",heroLead:"One protein per treat, no grain, no sugar. So you know exactly what your dog tolerates.",
+    heroCta:"Shop now",heroCta2:"Find the right treat",chk1:"Made in the EU",chk2:"Ships in 1 to 2 days",chk3:"Cancel anytime",
+    s1:"Free shipping from €39",s2:"10% off with subscription",s3:"30-day returns",shopTitle:"Our range",sample:"Sample range with sample prices.",
+    aboTitle:"Never run out of treats again",aboLead:"Choose “Subscribe” on any product and save 10%. We deliver automatically on your schedule.",
+    st1:"Pick products",st1t:"Treats and care your dog tolerates.",st2:"Set your rhythm",st2t:"Every 2, 4 or 6 weeks, change anytime.",st3:"Sit back",st3t:"Deliveries arrive automatically, cancel in one click.",
+    storyTitle:"Fewer ingredients, more clarity",storyP1:"Many dogs react to grain, chicken or beef. That is why each of our treats has exactly one animal protein and a short ingredient list you can read in ten seconds.",
+    storyP2:"So you can test for sensitivities step by step, together with your vet.",f1:"protein per treat",f2:"grain and sugar",f3:"made",
+    faqTitle:"Frequently asked questions",newsTitle:"10% off your first order",newsLead:"Sign up for tips on dogs with allergies.",newsBtn:"Sign up",
+    footBy:"A brand of DKS Enterprise.",footShop:"Shop",care:"Care",footLegal:"Legal",l1:"Imprint",l2:"Terms",l3:"Right of withdrawal",l4:"Privacy",l5:"Shipping and payment",footPay:"Payment",
+    total:"Total",checkout:"Checkout",coNote:"This is the preview. In the live shop this button leads to checkout with PayPal, Klarna and card.",
+    dName:"Brand name",dColor:"Colour scheme",dFont:"Font",dHero:"Header picture",show:"Show",hide:"Hide",dCopy:"Copy settings",dReset:"Reset",
+    dNote:"Changes apply instantly and are saved in this browser. Products, prices and texts are at the top of this page's script.",
+    navQuiz:"Treat finder",quizTitle:"Which treat suits your dog?",quizLead:"Three quick questions, then we show you the right products.",wishTitle:"Wishlist",once:"Once",abo:"Subscribe",add:"Add",empty:"Your cart is empty.",added:"Added to cart",copied:"Settings copied",
+    freeLeft:x=>`${x} until free shipping`,freeOk:"Free shipping unlocked",ship:"Shipping",newsOk:"Thanks! In the live shop you would now get a confirmation email.",mail:"Email address",wishEmpty:"Tap the heart on a product to save it here.",recTitle:"Our picks for your dog",addAll:"Add all to cart",again:"Start over",also:"Goes well with it",back:"Back"}
+};
+const PALETTES = [
+  {name:"Sonne", main:"#ffd23f", accent:"#2346d8", on:"#1d1a16"},
+  {name:"Koralle", main:"#ff8a65", accent:"#14213d", on:"#1d1a16"},
+  {name:"Minze", main:"#7fd8be", accent:"#d7263d", on:"#10201b"},
+  {name:"Lavendel", main:"#c9b6ff", accent:"#1f7a5a", on:"#1b1530"},
+  {name:"Tinte", main:"#1f2a44", accent:"#ffb703", on:"#f6f1e7"}
+];
+/* ======== Ende des Bereichs zum Ändern ======== */
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store = {get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}}, set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+const DE = {};
+document.querySelectorAll("[data-t]").forEach(el => DE[el.dataset.t] = el.textContent);
+Object.assign(DE,{once:"Einmalig",abo:"Abo",add:"In den Korb",empty:"Dein Warenkorb ist leer.",added:"Im Warenkorb",copied:"Einstellungen kopiert",
+  freeLeft:x=>`Noch ${x} bis zum Gratisversand`,freeOk:"Gratisversand freigeschaltet",ship:"Versand",newsOk:"Danke! Im echten Shop kommt jetzt eine Bestätigungs-E-Mail.",mail:"E-Mail-Adresse",wishEmpty:"Tippe auf das Herz bei einem Produkt, um es hier zu merken.",recTitle:"Unsere Empfehlung für deinen Hund",addAll:"Alle in den Korb",again:"Neu starten",also:"Passt gut dazu",back:"Zurück"});
+
+let lang = store.get("mb-lang","de");
+let cat = "all";
+let modes = {};
+let cart = store.get("mb-cart",[]);
+let wish = store.get("mb-wish",[]);
+let qa = [];
+let look = store.get("mb-look",{name:"Monobiss",pal:0,font:"Fredoka",hero:true});
+
+const T = k => (lang==="en" ? TEXT.en[k] : DE[k]);
+const money = v => new Intl.NumberFormat(lang==="en"?"en-IE":"de-DE",{style:"currency",currency:"EUR"}).format(v);
+const find = id => SHOP.products.find(p => p.id===id);
+const unit = (p,m) => m==="abo" ? Math.round(p.price*(1-SHOP.aboDiscount)*100)/100 : p.price;
+
+function art(p){
+  const c = p.color;
+  if(p.shape==="tin") return `<svg viewBox="0 0 120 100"><ellipse cx="60" cy="88" rx="44" ry="6" fill="#000" opacity=".12"/><rect x="18" y="38" width="84" height="46" rx="10" fill="${c}"/><rect x="14" y="28" width="92" height="18" rx="8" fill="#1d1a16"/><rect x="30" y="54" width="60" height="16" rx="4" fill="#fff" opacity=".9"/></svg>`;
+  if(p.shape==="bottle") return `<svg viewBox="0 0 120 100"><ellipse cx="60" cy="94" rx="30" ry="5" fill="#000" opacity=".12"/><rect x="50" y="4" width="20" height="14" rx="3" fill="#1d1a16"/><rect x="36" y="16" width="48" height="78" rx="14" fill="${c}"/><rect x="44" y="40" width="32" height="30" rx="5" fill="#fff" opacity=".9"/><rect x="40" y="22" width="6" height="64" rx="3" fill="#fff" opacity=".25"/></svg>`;
+  if(p.shape==="box") return `<svg viewBox="0 0 120 100"><ellipse cx="60" cy="92" rx="50" ry="6" fill="#000" opacity=".12"/><path d="M14 36 L60 22 L106 36 L106 84 L60 96 L14 84 Z" fill="${c}"/><path d="M60 36 L106 36 L106 84 L60 96 Z" fill="#000" opacity=".12"/><path d="M14 36 L60 22 L106 36 L60 48 Z" fill="#fff" opacity=".35"/><rect x="54" y="30" width="12" height="66" fill="#2346d8"/></svg>`;
+  return `<svg viewBox="0 0 120 100"><ellipse cx="60" cy="94" rx="40" ry="5" fill="#000" opacity=".12"/><path d="M26 18 L94 18 L100 92 L20 92 Z" fill="${c}"/><rect x="24" y="10" width="72" height="12" rx="3" fill="${c}"/><rect x="24" y="10" width="72" height="12" rx="3" fill="#000" opacity=".2"/><rect x="36" y="42" width="48" height="30" rx="6" fill="#fff" opacity=".9"/><path d="M80 22 L90 22 L96 88 L86 88 Z" fill="#fff" opacity=".18"/></svg>`;
+}
+
+function renderFilters(){
+  $("#filters").innerHTML = Object.entries(SHOP.cats).map(([k,v]) =>
+    `<button class="chip" data-cat="${k}" aria-pressed="${k===cat}">${esc(v[lang])}</button>`).join("");
+}
+function renderGrid(){
+  const list = SHOP.products.filter(p => cat==="all" || p.cat===cat);
+  $("#grid").innerHTML = list.map(p => {
+    const m = modes[p.id] || "once", t = p[lang];
+    return `<article class="prod">
+      <div class="pic"><button class="heart" data-wish="${p.id}" aria-pressed="${wish.includes(p.id)}" aria-label="Merken">${wish.includes(p.id)?"♥":"♡"}</button>${p.tag?`<span class="tag">${esc(p.tag[lang])}</span>`:""}${art(p)}</div>
+      <div class="body">
+        <h3>${esc(t.n)}</h3><p class="meta">${esc(t.m)}</p>
+        <div class="mode" role="group"><button data-mode="once" data-id="${p.id}" aria-pressed="${m==="once"}">${esc(T("once"))}</button><button data-mode="abo" data-id="${p.id}" aria-pressed="${m==="abo"}">${esc(T("abo"))} −${SHOP.aboDiscount*100}%</button></div>
+        <div class="row"><span class="price">${money(unit(p,m))}${m==="abo"?`<s>${money(p.price)}</s>`:p.was?`<s>${money(p.was)}</s>`:""}</span>
+        <button class="add" data-add="${p.id}">${esc(T("add"))}</button></div>
+      </div></article>`;
+  }).join("");
+}
+function renderFaq(){
+  $("#faqList").innerHTML = SHOP.faq.map(f => `<details><summary>${esc(f[lang][0])}</summary><p>${esc(f[lang][1])}</p></details>`).join("");
+}
+function renderCart(){
+  store.set("mb-cart",cart);
+  const n = cart.reduce((a,l)=>a+l.q,0);
+  $("#count").textContent = n;
+  const sub = cart.reduce((a,l)=>{const p=find(l.id);return p?a+unit(p,l.m)*l.q:a},0);
+  $("#lines").innerHTML = cart.length ? cart.map((l,i) => {
+    const p = find(l.id); if(!p) return "";
+    return `<div class="line"><div class="th">${art(p)}</div><div><b>${esc(p[lang].n)}</b><div class="small">${esc(T(l.m==="abo"?"abo":"once"))} · ${money(unit(p,l.m))}</div>
+      <div class="qty"><button data-q="${i}" data-d="-1" aria-label="weniger">−</button><span>${l.q}</span><button data-q="${i}" data-d="1" aria-label="mehr">+</button></div></div>
+      <b>${money(unit(p,l.m)*l.q)}</b></div>`;
+  }).join("") : `<p>${esc(T("empty"))}</p>`;
+  const left = SHOP.freeShip - sub, ship = sub>0 && left>0 ? SHOP.shipCost : 0;
+  $("#ship").innerHTML = sub>0 ? `<p class="small" style="margin:0 0 6px">${esc(left>0?T("freeLeft")(money(left)):T("freeOk"))} · ${esc(T("ship"))} ${money(ship)}</p><div class="bar"><i style="width:${Math.min(100,sub/SHOP.freeShip*100)}%"></i></div>` : "";
+  $("#total").textContent = money(sub+ship);
+  renderUpsell();
+}
+function recLine(p,btn){ return `<div class="rec"><div class="th">${art(p)}</div><div><b>${esc(p[lang].n)}</b><div class="small">${money(p.price)}</div></div>${btn}</div>`; }
+function renderQuiz(){
+  const step = qa.length, Q = SHOP.quiz;
+  document.querySelectorAll("#qprog i").forEach((i,k)=>i.classList.toggle("on",k<step));
+  if(step < Q.length){
+    const q = Q[step];
+    $("#quiz").innerHTML = `<h3>${esc(q[lang])}</h3><div class="qopts">${q.a.map((a,i)=>`<button data-qa="${i}">${esc(a[lang])}</button>`).join("")}</div>${step?`<p style="margin-top:12px"><button class="chip" data-qback="1">${esc(T("back"))}</button></p>`:""}`;
+  } else {
+    const score = {};
+    qa.forEach((i,k)=>Q[k].a[i].p.forEach((id,r)=>score[id]=(score[id]||0)+3-r));
+    const ids = Object.keys(score).sort((a,b)=>score[b]-score[a]).slice(0,3);
+    $("#quiz").innerHTML = `<h3>${esc(T("recTitle"))}</h3><div class="recs">${ids.map(id=>recLine(find(id),`<button class="add" data-add="${id}">${esc(T("add"))}</button>`)).join("")}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn acc" data-addall="${ids.join(",")}">${esc(T("addAll"))}</button><button class="btn ghost" data-qreset="1">${esc(T("again"))}</button></div>`;
+  }
+}
+function renderWish(){
+  store.set("mb-wish",wish);
+  $("#wcount").textContent = wish.length;
+  $("#wlines").innerHTML = wish.length ? wish.map(id=>find(id)).filter(Boolean).map(p=>recLine(p,`<button class="add" data-add="${p.id}">${esc(T("add"))}</button>`)).join("") : `<p>${esc(T("wishEmpty"))}</p>`;
+}
+function renderUpsell(){
+  const inCart = new Set(cart.map(l=>l.id));
+  const hasSnack = cart.some(l=>find(l.id)?.cat==="snacks");
+  const pool = SHOP.products.filter(p=>!inCart.has(p.id) && (hasSnack ? p.cat!=="snacks" : true)).slice(0,2);
+  $("#upsell").innerHTML = cart.length && pool.length ? `<h3>${esc(T("also"))}</h3><div class="recs">${pool.map(p=>recLine(p,`<button class="add" data-add="${p.id}">+</button>`)).join("")}</div>` : "";
+}
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(el => { const v = T(el.dataset.t); if(typeof v==="string") el.textContent = v; });
+  $("#lang").textContent = lang==="de" ? "EN" : "DE";
+  $("#newsMail").placeholder = T("mail");
+  store.set("mb-lang",lang);
+  renderFilters(); renderGrid(); renderFaq(); renderCart(); renderQuiz(); renderWish();
+}
+function applyLook(){
+  const p = PALETTES[look.pal] || PALETTES[0], r = document.documentElement.style;
+  r.setProperty("--main",p.main); r.setProperty("--accent",p.accent); r.setProperty("--onmain",p.on);
+  r.setProperty("--hfont",`"${look.font}",system-ui,sans-serif`);
+  document.querySelectorAll("[data-brand]").forEach(el => el.textContent = look.name || "Monobiss");
+  document.title = (look.name || "Monobiss") + (lang==="en"?" dog shop":" Hundeshop");
+  $("#heroArt").style.display = look.hero ? "" : "none";
+  $("#dName").value = look.name; $("#dFont").value = look.font;
+  $("#heroOn").setAttribute("aria-pressed",look.hero); $("#heroOff").setAttribute("aria-pressed",!look.hero);
+  $("#dColors").innerHTML = PALETTES.map((q,i) => `<button data-pal="${i}" aria-pressed="${i===look.pal}" title="${q.name}" aria-label="${q.name}" style="background:linear-gradient(135deg,${q.main} 55%,${q.accent} 55%)"></button>`).join("");
+  store.set("mb-look",look);
+}
+let tt;
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove("on"),1800); }
+function open(id){ document.querySelectorAll(".drawer").forEach(d=>d.classList.toggle("open",d.id===id)); $("#scrim").classList.add("open"); }
+function close(){ document.querySelectorAll(".drawer").forEach(d=>d.classList.remove("open")); $("#scrim").classList.remove("open"); $("#coNote").hidden = true; }
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  if(b.dataset.cat){ cat=b.dataset.cat; renderFilters(); renderGrid(); }
+  else if(b.dataset.mode){ modes[b.dataset.id]=b.dataset.mode; renderGrid(); }
+  else if(b.dataset.add){ const m=modes[b.dataset.add]||"once"; const l=cart.find(x=>x.id===b.dataset.add&&x.m===m); l?l.q++:cart.push({id:b.dataset.add,m,q:1}); renderCart(); toast(T("added")); }
+  else if(b.dataset.q){ const l=cart[+b.dataset.q]; l.q+=+b.dataset.d; if(l.q<1) cart.splice(+b.dataset.q,1); renderCart(); }
+  else if(b.dataset.wish){ const id=b.dataset.wish; wish = wish.includes(id) ? wish.filter(x=>x!==id) : [...wish,id]; renderGrid(); renderWish(); }
+  else if(b.dataset.qa){ qa.push(+b.dataset.qa); renderQuiz(); }
+  else if(b.dataset.qback){ qa.pop(); renderQuiz(); }
+  else if(b.dataset.qreset){ qa=[]; renderQuiz(); }
+  else if(b.dataset.addall){ b.dataset.addall.split(",").forEach(id=>{const l=cart.find(x=>x.id===id&&x.m==="once"); l?l.q++:cart.push({id,m:"once",q:1})}); renderCart(); open("cart"); }
+  else if(b.dataset.pal){ look.pal=+b.dataset.pal; applyLook(); }
+  else if(b.hasAttribute("data-close")) close();
+});
+$("#scrim").onclick = close;
+addEventListener("keydown", e => { if(e.key==="Escape") close(); });
+$("#cartBtn").onclick = () => open("cart");
+$("#design").onclick = () => open("designer");
+$("#wishBtn").onclick = () => open("wish");
+$("#checkout").onclick = () => { $("#coNote").hidden = false; };
+$("#lang").onclick = () => { lang = lang==="de"?"en":"de"; applyLang(); applyLook(); };
+$("#dName").oninput = e => { look.name = e.target.value; applyLook(); };
+$("#dFont").onchange = e => { look.font = e.target.value; applyLook(); };
+$("#heroOn").onclick = () => { look.hero=true; applyLook(); };
+$("#heroOff").onclick = () => { look.hero=false; applyLook(); };
+$("#dReset").onclick = () => { look={name:"Monobiss",pal:0,font:"Fredoka",hero:true}; applyLook(); };
+$("#dCopy").onclick = async () => {
+  const p = PALETTES[look.pal];
+  const txt = `Marke: ${look.name}\nHauptfarbe: ${p.main}\nAkzentfarbe: ${p.accent}\nTextfarbe auf Hauptfarbe: ${p.on}\nÜberschriften-Schrift: ${look.font}\nKopfbild: ${look.hero?"ja":"nein"}`;
+  try{ await navigator.clipboard.writeText(txt); toast(T("copied")); }catch(err){ toast(txt.split("\n")[1]); }
+};
+$("#newsForm").onsubmit = e => { e.preventDefault(); $("#newsMsg").textContent = T("newsOk"); e.target.reset(); };
+
+addEventListener("claude:export", e => e.detail.setRows("#grid", SHOP.products.map(p => ({Produkt:p.de.n, Product:p.en.n, Details:p.de.m, Preis:money(p.price)}))));
+
+applyLang(); applyLook();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
