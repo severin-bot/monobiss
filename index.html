@@ -92,6 +92,7 @@ nav .wrap{flex-wrap:nowrap}.navb{white-space:nowrap}
 .prod .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto}
 .price{font-family:var(--hfont);font-size:24px;font-weight:600}
 .price s{font-size:15px;color:var(--mute);margin-left:6px;font-family:var(--bfont)}
+.ctry{display:flex;gap:6px;margin-bottom:8px}.ctry button{flex:1;min-height:36px;border-radius:999px;border:2px solid var(--line);background:transparent;color:inherit;font-weight:700}.ctry button[aria-pressed=true]{background:var(--onmain);color:var(--main);border-color:var(--onmain)}
 .mono1{margin:0;min-height:44px;display:flex;align-items:center;font-size:13px;font-weight:700;color:var(--accent)}
 .mode{display:flex;border:2px solid var(--line);border-radius:999px;overflow:hidden}
 .mode button{flex:1;min-height:40px;border:0;background:transparent;color:var(--ink);font-weight:700;font-size:14px}
@@ -263,9 +264,9 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
     </div>
   </div>
 </header>
-<div class="ticker" aria-hidden="true"><span data-t="ticker" hidden>100 % eine Zutat ✦ Für Allergiker ✦ Luftgetrocknet ✦ Ohne Getreide ✦ Ohne Zucker ✦ Gratis Versand ab 49 € ✦ </span><div class="tk" id="tk"></div></div>
+<div class="ticker" aria-hidden="true"><span data-t="ticker" hidden>100 % eine Zutat ✦ Für Allergiker ✦ Luftgetrocknet ✦ Ohne Getreide ✦ Ohne Zucker ✦ Gratis Versand ab 49 € in Österreich ✦ </span><div class="tk" id="tk"></div></div>
 
-<div class="strip"><div class="wrap"><span data-t="s1">Ab 49 € versandkostenfrei</span><span data-t="s2">10 % Rabatt im Set-Abo</span><span data-t="s3">30 Tage Rückgabe</span></div></div>
+<div class="strip"><div class="wrap"><span data-t="s1">Ab 49 € versandkostenfrei (AT)</span><span data-t="s2">10 % Rabatt im Set-Abo</span><span data-t="s3">30 Tage Rückgabe</span></div></div>
 
 <section class="band quiz" id="finder">
   <div class="wrap qbox">
@@ -388,7 +389,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 {
 /* ======== HIER ÄNDERN: Produkte, Preise, Texte ======== */
 const SHOP = {
-  freeShip: 49, shipCost: 4.90, aboDiscount: 0.10,
+  freeShip: 49, shipCost: 4.90, ship: {AT:{cost:4.90, free:49}, DE:{cost:6.90, free:59}}, aboDiscount: 0.10,
   products: [
     {id:"kaninchen", cat:"snacks", price:8.90, color:"#b98b6e", label:"#f2e3d3", shape:"bag", tag:{de:"Allergiker-Favorit",en:"Allergy favourite"},
      de:{n:"MonoHase", m:"80 g · 100 % Kaninchen, luftgetrocknet"}, en:{n:"MonoHase", m:"80 g · 100% rabbit, air-dried"}},
@@ -451,7 +452,7 @@ const TEXT = {
   en:{navShop:"Shop",navAbo:"Subscribe",navStory:"About",navDesign:"Customize",navCart:"Cart",
     heroTitle:"Single-ingredient treats for dogs with sensitive tummies",heroLead:"Air-dried, one protein per pouch, no grain and no sugar. So you know exactly what your dog tolerates.",
     heroCta:"Shop now",heroCta2:"Find the right treat",chk1:"Made in the EU",chk2:"Ships in 1 to 2 days",chk3:"Cancel anytime",
-    s1:"Free shipping from €49",s2:"10% off set subscriptions",s3:"30-day returns",shopTitle:"Our range",sample:"Sample range with sample prices.",
+    s1:"Free shipping from €49 (AT)",s2:"10% off set subscriptions",s3:"30-day returns",shopTitle:"Our range",sample:"Sample range with sample prices.",
     aboTitle:"Never run out of treats again",aboLead:"Choose “Subscribe” on any set and save 10%. We deliver automatically on your schedule.",
     st1:"Pick products",st1t:"Treats your dog tolerates.",st2:"Set your rhythm",st2t:"Every 2, 4 or 6 weeks, change anytime.",st3:"Sit back",st3t:"Deliveries arrive automatically, cancel in one click.",
     storyTitle:"Fewer ingredients, more clarity",storyP1:"Many dogs react to grain, chicken or beef. That is why each of our treats has exactly one animal protein and a short ingredient list you can read in ten seconds.",
@@ -461,7 +462,7 @@ const TEXT = {
     total:"Total",checkout:"Checkout",coNote:"This is the preview. In the live shop this button leads to checkout with PayPal, Klarna and card.",
     dName:"Brand name",dColor:"Colour scheme",dFont:"Font",dHero:"Header picture",show:"Show",hide:"Hide",dCopy:"Copy settings",dReset:"Reset",
     dNote:"Changes apply instantly and are saved in this browser. Products, prices and texts are at the top of this page's script.",
-    navQuiz:"Treat finder",quizTitle:"Which treat suits your dog?",quizLead:"Three quick questions, then we show you the right products.",wishTitle:"Wishlist",once:"Once",abo:"Subscribe",add:"Add",empty:"Your cart is empty.",added:"Added to cart",aboHint:"Cheaper in a set, also as a subscription −10%",navMenu:"Menu",ticker:"100% one ingredient ✦ Allergy friendly ✦ Air-dried ✦ Grain-free ✦ No sugar ✦ Free shipping from €49 ✦ ",introSub:"one ingredient · one bite",copied:"Settings copied",
+    navQuiz:"Treat finder",quizTitle:"Which treat suits your dog?",quizLead:"Three quick questions, then we show you the right products.",wishTitle:"Wishlist",once:"Once",abo:"Subscribe",add:"Add",empty:"Your cart is empty.",added:"Added to cart",aboHint:"Cheaper in a set, also as a subscription −10%",navMenu:"Menu",ticker:"100% one ingredient ✦ Allergy friendly ✦ Air-dried ✦ Grain-free ✦ No sugar ✦ Free shipping from €49 in Austria ✦ ",introSub:"one ingredient · one bite",copied:"Settings copied",
     freeLeft:x=>`${x} until free shipping`,freeOk:"Free shipping unlocked",ship:"Shipping",newsOk:"Thanks! In the live shop you would now get a confirmation email.",mail:"Email address",wishEmpty:"Tap the heart on a product to save it here.",recTitle:"Our picks for your dog",addAll:"Add all to cart",again:"Start over",also:"Goes well with it",back:"Back"}
 };
 const PALETTES = [
@@ -488,6 +489,7 @@ let modes = {};
 let cart = store.get("mb-cart",[]);
 let wish = store.get("mb-wish",[]);
 let qa = [];
+let country = store.get("mb-country","AT");
 let look = store.get("mb-look",{name:"Monobiss",pal:0,font:"Fredoka",hero:true});
 
 const T = k => (lang==="en" ? TEXT.en[k] : DE[k]);
@@ -562,8 +564,8 @@ function renderCart(){
       <div class="qty"><button data-q="${i}" data-d="-1" aria-label="weniger">−</button><span>${l.q}</span><button data-q="${i}" data-d="1" aria-label="mehr">+</button></div></div>
       <b>${money(unit(p,l.m)*l.q)}</b></div>`;
   }).join("") : `<p>${esc(T("empty"))}</p>`;
-  const left = SHOP.freeShip - sub, ship = sub>0 && left>0 ? SHOP.shipCost : 0;
-  $("#ship").innerHTML = sub>0 ? `<p class="small" style="margin:0 0 6px">${esc(left>0?T("freeLeft")(money(left)):T("freeOk"))} · ${esc(T("ship"))} ${money(ship)}</p><div class="bar"><i style="width:${Math.min(100,sub/SHOP.freeShip*100)}%"></i></div>` : "";
+  const C = SHOP.ship[country] || SHOP.ship.AT, left = C.free - sub, ship = sub>0 && left>0 ? C.cost : 0;
+  $("#ship").innerHTML = sub>0 ? `<div class="ctry" role="group">${["AT","DE"].map(k=>`<button data-ctry="${k}" aria-pressed="${k===country}">${k==="AT"?(lang==="en"?"Austria":"Österreich"):(lang==="en"?"Germany":"Deutschland")}</button>`).join("")}</div><p class="small" style="margin:0 0 6px">${esc(left>0?T("freeLeft")(money(left)):T("freeOk"))} · ${esc(T("ship"))} ${money(ship)}</p><div class="bar"><i style="width:${Math.min(100,sub/C.free*100)}%"></i></div>` : "";
   $("#total").textContent = money(sub+ship);
   renderUpsell();
 }
@@ -625,6 +627,7 @@ document.addEventListener("click", e => {
   const b = e.target.closest("button"); if(!b) return;
   if(b.dataset.cat){ cat=b.dataset.cat; renderFilters(); renderGrid(); }
   else if(b.dataset.mode){ modes[b.dataset.id]=b.dataset.mode; renderGrid(); }
+  else if(b.dataset.ctry){ country=b.dataset.ctry; store.set("mb-country",country); renderCart(); }
   else if(b.dataset.add){ const m=modes[b.dataset.add]||"once"; const l=cart.find(x=>x.id===b.dataset.add&&x.m===m); l?l.q++:cart.push({id:b.dataset.add,m,q:1}); renderCart(); toast(T("added")); window.MBfly?.(b, find(b.dataset.add)?.color); }
   else if(b.dataset.q){ const l=cart[+b.dataset.q]; l.q+=+b.dataset.d; if(l.q<1) cart.splice(+b.dataset.q,1); renderCart(); }
   else if(b.dataset.wish){ const id=b.dataset.wish; wish = wish.includes(id) ? wish.filter(x=>x!==id) : [...wish,id]; renderGrid(); renderWish(); }

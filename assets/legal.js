@@ -97,13 +97,13 @@ datenschutz: {
 versand: {
  de: { t: "Versand und Zahlung", h: draft.de + `
 <h3>Lieferländer</h3><p>Österreich und Deutschland.</p>
-<h3>Versandkosten</h3><p>4,90 € pro Bestellung. Ab 49 € Bestellwert versenden wir kostenlos. Für Abo-Lieferungen gilt dasselbe.</p>
-<h3>Lieferzeit</h3><p>Wir verpacken deine Bestellung innerhalb von 1 bis 2 Werktagen. Die Zustellung dauert danach in Österreich meist 1 bis 3, nach Deutschland 2 bis 4 Werktage. Versand mit <mark>[Versanddienstleister]</mark>; du bekommst eine Sendungsnummer per E-Mail.</p>
+<h3>Versandkosten</h3><p>Österreich: 4,90 €, ab 49 € Bestellwert kostenlos.<br>Deutschland: 6,90 €, ab 59 € Bestellwert kostenlos.<br>Für Abo-Lieferungen gilt dasselbe.</p>
+<h3>Lieferzeit</h3><p>Wir verpacken deine Bestellung innerhalb von 1 bis 2 Werktagen. Die Zustellung dauert danach in Österreich meist 1 bis 3, nach Deutschland 2 bis 4 Werktage. Versand mit der Österreichischen Post bzw. einem Paketdienst (z. B. GLS oder DPD); du bekommst eine Sendungsnummer per E-Mail.</p>
 <h3>Zahlarten</h3><p>Kreditkarte (Visa, Mastercard), PayPal, Klarna, Apple Pay und Google Pay. Die Zahlung wird sicher über unsere Kasse abgewickelt; wir sehen deine Kartendaten nie. Bei Kreditkarte, PayPal, Apple Pay und Google Pay wird der Betrag bei der Bestellung belastet, beim Abo jeweils vor dem Versand.</p>
 <h3>Rückgabe</h3><p>Ungeöffnete Ware kannst du innerhalb von 30 Tagen zurückgeben. Details zum gesetzlichen Rücktrittsrecht stehen in der Widerrufsbelehrung.</p>` },
  en: { t: "Shipping and payment", h: draft.en + `
 <h3>Delivery countries</h3><p>Austria and Germany.</p>
-<h3>Shipping costs</h3><p>€4.90 per order, free from €49. The same applies to subscriptions.</p>
+<h3>Shipping costs</h3><p>Austria: €4.90, free from €49.<br>Germany: €6.90, free from €59.<br>The same applies to subscriptions.</p>
 <h3>Delivery time</h3><p>We pack your order within 1 to 2 working days. Delivery then usually takes 1 to 3 working days in Austria and 2 to 4 to Germany. You get a tracking number by email.</p>
 <h3>Payment methods</h3><p>Credit card (Visa, Mastercard), PayPal, Klarna, Apple Pay and Google Pay, processed securely at checkout; we never see your card details.</p>
 <h3>Returns</h3><p>You can return unopened goods within 30 days. See the withdrawal policy for your statutory rights.</p>` }
