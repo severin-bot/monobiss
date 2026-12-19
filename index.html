@@ -35,11 +35,16 @@ button{cursor:pointer}
 nav{position:sticky;top:0;z-index:20;background:var(--main);color:var(--onmain);border-bottom:2px solid var(--onmain)}
 nav .wrap{display:flex;align-items:center;gap:14px;min-height:66px;padding-inline:max(5vw,16px);max-width:none}
 .logo{font-family:var(--hfont);font-weight:700;font-size:26px;text-decoration:none;display:flex;align-items:center;gap:8px;margin-right:auto}
-.links{display:flex;gap:18px;font-weight:700}
+.links{display:flex;gap:18px;font-weight:700;white-space:nowrap}
+nav .wrap{flex-wrap:nowrap}.navb{white-space:nowrap}
+#burger{display:none}
 .links a{text-decoration:none}
 .navb{min-height:44px;min-width:44px;border-radius:999px;border:2px solid var(--onmain);background:transparent;color:var(--onmain);font-weight:800;padding:0 14px}
 .navb.cart{background:var(--onmain);color:var(--main)}
-@media(max-width:760px){.links{display:none}}
+@media(max-width:1120px){#burger{display:inline-flex;align-items:center}
+.links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--main);border-bottom:2px solid var(--onmain);padding:6px 20px 14px;z-index:30}
+.links.open{display:flex}.links a{padding:12px 0;border-bottom:1px solid color-mix(in srgb,var(--onmain) 15%,transparent);font-size:18px}}
+@media(max-width:560px){#design{display:none}.logo span{display:none}#burger [data-t],#cartBtn [data-t]{display:none}#cartBtn::before{content:"🛍 "}.navb{padding:0 11px}nav .wrap{gap:8px}}
 
 /* hero */
 .hero{background:var(--main);color:var(--onmain);padding-top:clamp(24px,4vw,56px);padding-bottom:0}
@@ -191,7 +196,8 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 <nav aria-label="Hauptnavigation">
   <div class="wrap">
     <a class="logo" href="#top" id="logo"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><g fill="currentColor"><ellipse cx="20" cy="26" rx="9" ry="8"/><ellipse cx="9" cy="15" rx="4" ry="5"/><ellipse cx="16" cy="8" rx="4" ry="5"/><ellipse cx="24" cy="8" rx="4" ry="5"/><ellipse cx="31" cy="15" rx="4" ry="5"/></g></svg><span data-brand>Monobiss</span></a>
-    <div class="links"><a href="#shop" data-t="navShop">Shop</a><a href="#abo" data-t="navAbo">Abo</a><a href="#story" data-t="navStory">Über uns</a><a href="#finder" data-t="navQuiz">Snack-Finder</a><a href="#faq">FAQ</a></div>
+    <button class="navb" id="burger" aria-expanded="false" aria-controls="navLinks"><span aria-hidden="true">☰&nbsp;</span><span data-t="navMenu">Menü</span></button>
+    <div class="links" id="navLinks"><a href="#shop" data-t="navShop">Shop</a><a href="#abo" data-t="navAbo">Abo</a><a href="#story" data-t="navStory">Über uns</a><a href="#finder" data-t="navQuiz">Snack-Finder</a><a href="#faq">FAQ</a></div>
     <button class="navb" id="lang" aria-label="Sprache wechseln">EN</button>
     <button class="navb" id="design" data-t="navDesign">Gestalten</button>
     <button class="navb" id="wishBtn" aria-label="Merkliste">♥ <span id="wcount">0</span></button>
@@ -438,7 +444,7 @@ const TEXT = {
     total:"Total",checkout:"Checkout",coNote:"This is the preview. In the live shop this button leads to checkout with PayPal, Klarna and card.",
     dName:"Brand name",dColor:"Colour scheme",dFont:"Font",dHero:"Header picture",show:"Show",hide:"Hide",dCopy:"Copy settings",dReset:"Reset",
     dNote:"Changes apply instantly and are saved in this browser. Products, prices and texts are at the top of this page's script.",
-    navQuiz:"Treat finder",quizTitle:"Which treat suits your dog?",quizLead:"Three quick questions, then we show you the right products.",wishTitle:"Wishlist",once:"Once",abo:"Subscribe",add:"Add",empty:"Your cart is empty.",added:"Added to cart",ticker:"100% one ingredient ✦ Allergy friendly ✦ Air-dried ✦ Grain-free ✦ No sugar ✦ Free shipping from €39 ✦ ",introSub:"one ingredient · one bite",copied:"Settings copied",
+    navQuiz:"Treat finder",quizTitle:"Which treat suits your dog?",quizLead:"Three quick questions, then we show you the right products.",wishTitle:"Wishlist",once:"Once",abo:"Subscribe",add:"Add",empty:"Your cart is empty.",added:"Added to cart",navMenu:"Menu",ticker:"100% one ingredient ✦ Allergy friendly ✦ Air-dried ✦ Grain-free ✦ No sugar ✦ Free shipping from €39 ✦ ",introSub:"one ingredient · one bite",copied:"Settings copied",
     freeLeft:x=>`${x} until free shipping`,freeOk:"Free shipping unlocked",ship:"Shipping",newsOk:"Thanks! In the live shop you would now get a confirmation email.",mail:"Email address",wishEmpty:"Tap the heart on a product to save it here.",recTitle:"Our picks for your dog",addAll:"Add all to cart",again:"Start over",also:"Goes well with it",back:"Back"}
 };
 const PALETTES = [
@@ -641,6 +647,8 @@ if(!matchMedia("(prefers-reduced-motion: reduce)").matches && matchMedia("(hover
     c.style.transform=`perspective(900px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-4px)`; });
   $("#grid").addEventListener("pointerout", e => { const c=e.target.closest(".prod"); if(c && !c.contains(e.relatedTarget)) c.style.transform=""; });
 }
+$("#burger").onclick = () => { const o = $("#navLinks").classList.toggle("open"); $("#burger").setAttribute("aria-expanded", o); };
+$("#navLinks").addEventListener("click", e => { if(e.target.closest("a")){ $("#navLinks").classList.remove("open"); $("#burger").setAttribute("aria-expanded", false); } });
 // Rechtstexte: Footer-Links #impressum usw. öffnen die Seitenleiste
 function showLegal(){ const k=location.hash.slice(1), L=window.LEGAL&&LEGAL[k]; if(!L) return; const d=L[lang]||L.de;
   $("#legalT").textContent=d.t; $("#legalB").innerHTML=d.h; $("#legalB").scrollTop=0; open("legal"); }
