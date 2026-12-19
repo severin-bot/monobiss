@@ -187,7 +187,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 .drawer.legal{width:min(760px,100%)}
 #legalB{line-height:1.6;font-size:15px}#legalB h3{font-size:18px;margin:22px 0 6px}#legalB mark{background:#ffe9a0;color:#1d1a16;padding:0 3px;border-radius:4px}
 #legalB .lnote{background:var(--soft);border-left:4px solid var(--accent);padding:10px 12px;border-radius:8px}#legalB .form{background:var(--soft);padding:12px;border-radius:10px}
-.add{white-space:nowrap}
+.add{white-space:nowrap}.prod .row{flex-wrap:wrap;gap:10px}
 </style>
 </head>
 <body>
@@ -401,22 +401,38 @@ const SHOP = {
      de:{n:"MonoLamm", m:"80 g · 100 % Lamm, luftgetrocknet"}, en:{n:"MonoLamm", m:"80 g · 100% lamb, air-dried"}},
     {id:"lachs", cat:"snacks", price:7.90, color:"#e07a5f", label:"#fbe3da", shape:"bag",
      de:{n:"MonoLachs", m:"80 g · 100 % Lachs, luftgetrocknet"}, en:{n:"MonoLachs", m:"80 g · 100% salmon, air-dried"}},
-    {id:"set", cat:"bundle", price:21.90, was:23.70, color:"#ffd23f", shape:"box", tag:{de:"Spar-Set",en:"Bundle"},
-     de:{n:"Mono-Set: Hase, Hirsch, Keiler", m:"3 × 80 g · zum Austesten"}, en:{n:"Mono set: rabbit, deer, wild boar", m:"3 × 80 g · to try out"}}
+    {id:"pute", cat:"snacks", price:7.90, color:"#c0703a", label:"#f6e2cf", shape:"bag", tag:{de:"Neu",en:"New"},
+     de:{n:"MonoPute", m:"80 g · 100 % Truthahn, luftgetrocknet"}, en:{n:"MonoPute", m:"80 g · 100% turkey, air-dried"}},
+    {id:"rinderherz", cat:"snacks", price:7.90, color:"#9b2c2c", label:"#f3d9d4", shape:"bag", tag:{de:"Neu",en:"New"},
+     de:{n:"MonoHerz", m:"80 g · 100 % Rinderherz, luftgetrocknet"}, en:{n:"MonoHerz", m:"80 g · 100% beef heart, air-dried"}},
+    {id:"hirschlunge", cat:"light", price:7.90, color:"#8a5a44", label:"#efdccd", shape:"bag", tag:{de:"Leicht",en:"Light"},
+     de:{n:"MonoHirschlunge", m:"80 g · 100 % Hirschlunge, luftgetrocknet"}, en:{n:"MonoHirschlunge", m:"80 g · 100% deer lung, air-dried"}},
+    {id:"lammlunge", cat:"light", price:7.90, color:"#8c8172", label:"#f3efe8", shape:"bag", tag:{de:"Leicht",en:"Light"},
+     de:{n:"MonoLammlunge", m:"80 g · 100 % Lammlunge, luftgetrocknet"}, en:{n:"MonoLammlunge", m:"80 g · 100% lamb lung, air-dried"}},
+    {id:"rinderlunge", cat:"light", price:7.90, color:"#b0413e", label:"#f6dcd6", shape:"bag", tag:{de:"Leicht",en:"Light"},
+     de:{n:"MonoRinderlunge", m:"80 g · 100 % Rinderlunge, luftgetrocknet"}, en:{n:"MonoRinderlunge", m:"80 g · 100% beef lung, air-dried"}},
+    {id:"set", cat:"bundle", price:21.90, was:23.70, color:"#ffd23f", shape:"box", set:["kaninchen","hirsch","wildschwein"], badge:"3er", tag:{de:"Spar-Set",en:"Bundle"},
+     de:{n:"Allergiker-Set: Hase, Hirsch, Keiler", m:"3 × 80 g · zum Austesten"}, en:{n:"Allergy set: rabbit, deer, wild boar", m:"3 × 80 g · to try out"}},
+    {id:"set-wild", cat:"bundle", price:21.90, was:23.70, color:"#ffd23f", shape:"box", set:["hirsch","wildschwein","hirschlunge"], badge:"3er",
+     de:{n:"Wild-Set: Hirsch, Keiler, Hirschlunge", m:"3 × 80 g · reines Wild"}, en:{n:"Game set: deer, wild boar, deer lung", m:"3 × 80 g · pure game"}},
+    {id:"set-train", cat:"bundle", price:21.90, was:23.70, color:"#ffd23f", shape:"box", set:["hirschlunge","lammlunge","rinderlunge"], badge:"3er", tag:{de:"Training",en:"Training"},
+     de:{n:"Trainings-Set: 3 × Lunge", m:"3 × 80 g · leicht, knusprig, gut teilbar"}, en:{n:"Training set: 3 × lung", m:"3 × 80 g · light, crunchy, easy to break"}},
+    {id:"set-alle", cat:"bundle", price:79.90, was:86.90, color:"#ffd23f", shape:"box", set:["pute","hirsch","lachs"], badge:"11er", tag:{de:"Alle Sorten",en:"All flavours"},
+     de:{n:"Probierbox: alle 11 Sorten", m:"11 × 80 g · finde den Liebling deines Hundes"}, en:{n:"Tasting box: all 11 flavours", m:"11 × 80 g · find your dog's favourite"}}
   ],
-  cats: {all:{de:"Alle",en:"All"}, snacks:{de:"Snacks",en:"Treats"}, game:{de:"Wild",en:"Game"}, bundle:{de:"Sets",en:"Bundles"}},
+  cats: {all:{de:"Alle",en:"All"}, snacks:{de:"Snacks",en:"Treats"}, game:{de:"Wild",en:"Game"}, light:{de:"Leicht & knusprig",en:"Light & crunchy"}, bundle:{de:"Sets",en:"Bundles"}},
   quiz: [
     {de:"Was verträgt dein Hund nicht?",en:"What can't your dog tolerate?",a:[
       {de:"Huhn oder Rind",en:"Chicken or beef",p:["kaninchen","hirsch","wildschwein"]},
       {de:"Fisch",en:"Fish",p:["kaninchen","ente","lamm"]},
-      {de:"Weiß ich noch nicht",en:"Not sure yet",p:["set"]}]},
+      {de:"Weiß ich noch nicht",en:"Not sure yet",p:["set-alle"]}]},
     {de:"Was mag er am liebsten?",en:"What does your dog love most?",a:[
-      {de:"Wild",en:"Game",p:["hirsch","wildschwein"]},
-      {de:"Geflügel",en:"Poultry",p:["ente"]},
+      {de:"Wild",en:"Game",p:["hirsch","wildschwein","set-wild"]},
+      {de:"Geflügel",en:"Poultry",p:["ente","pute"]},
       {de:"Fisch",en:"Fish",p:["lachs"]},
       {de:"Mild: Lamm oder Kaninchen",en:"Mild: lamb or rabbit",p:["lamm","kaninchen"]}]},
     {de:"Wie oft gibt es Leckerli?",en:"How often does your dog get treats?",a:[
-      {de:"Täglich, beim Training",en:"Daily, for training",p:["set"]},
+      {de:"Täglich, beim Training",en:"Daily, for training",p:["set-train"]},
       {de:"Ab und zu",en:"Now and then",p:[]}]}
   ],
   faq: [
@@ -495,7 +511,7 @@ function pouch(p, L, k){
   <text x="100" y="82" text-anchor="middle" font-family="var(--hfont)" font-weight="600" font-size="18" fill="#1d1a16">${brand}</text>
   <g fill="${p.color}"><ellipse cx="100" cy="100" rx="6" ry="5"/><circle cx="92" cy="93" r="2.6"/><circle cx="97" cy="89" r="2.6"/><circle cx="103" cy="89" r="2.6"/><circle cx="108" cy="93" r="2.6"/></g>
   <text x="100" y="121" text-anchor="middle" font-family="var(--hfont)" font-weight="600" font-size="12" fill="#1d1a16" letter-spacing="1">mono</text>
-  <text x="100" y="147" text-anchor="middle" font-family="var(--hfont)" font-weight="700" font-size="29" fill="${p.color}">${name}</text>
+  <text x="100" y="147" text-anchor="middle" font-family="var(--hfont)" font-weight="700" font-size="${Math.min(29, 190/Math.max(name.length,1))}" fill="${p.color}">${name}</text>
   <text x="100" y="163" text-anchor="middle" font-family="var(--bfont)" font-weight="800" font-size="10.5" fill="#1d1a16">${src}</text>
   <text x="100" y="177" text-anchor="middle" font-family="var(--bfont)" font-weight="700" font-size="8" fill="#5d574c">${L==="en"?"80 g · one protein":"80 g · eine Proteinquelle"}</text>
   <rect x="47" y="184" width="106" height="16" rx="6" fill="var(--main)"/>
@@ -504,12 +520,12 @@ function pouch(p, L, k){
 }
 function art(p){
   if(p.shape==="box"){
-    const [a,b,c] = ["kaninchen","hirsch","wildschwein"].map(find);
+    const [a,b,c] = (p.set||["kaninchen","hirsch","wildschwein"]).map(find);
     return `<svg viewBox="0 0 330 250" role="img" aria-label="${esc(p[lang].n)}">
       <g transform="translate(10 22) rotate(-9 100 120) scale(.86)">${pouch(a,lang,p.id+"a")}</g>
       <g transform="translate(150 22) rotate(9 100 120) scale(.86)">${pouch(c,lang,p.id+"c")}</g>
       <g transform="translate(75 8) scale(.94)">${pouch(b,lang,p.id+"b")}</g>
-      <g transform="translate(290 205) rotate(14)"><circle r="30" fill="var(--accent)"/><text text-anchor="middle" y="-2" font-family="var(--hfont)" font-weight="700" font-size="17" fill="#fff">3er</text><text text-anchor="middle" y="15" font-family="var(--bfont)" font-weight="800" font-size="10" fill="#fff">SET</text></g></svg>`;
+      <g transform="translate(290 205) rotate(14)"><circle r="30" fill="var(--accent)"/><text text-anchor="middle" y="-2" font-family="var(--hfont)" font-weight="700" font-size="17" fill="#fff">${p.badge||"3er"}</text><text text-anchor="middle" y="15" font-family="var(--bfont)" font-weight="800" font-size="10" fill="#fff">SET</text></g></svg>`;
   }
   return `<svg viewBox="0 0 200 240" role="img" aria-label="${esc(p[lang].n)}">${pouch(p,lang,p.id+Math.random().toString(36).slice(2,6))}</svg>`;
 }
@@ -518,7 +534,7 @@ function renderFilters(){
     `<button class="chip" data-cat="${k}" aria-pressed="${k===cat}">${esc(v[lang])}</button>`).join("");
 }
 function renderGrid(){
-  const list = SHOP.products.filter(p => cat==="all" || p.cat===cat || (cat==="game" && ["hirsch","wildschwein"].includes(p.id)));
+  const list = SHOP.products.filter(p => cat==="all" || p.cat===cat || (cat==="game" && ["hirsch","wildschwein","hirschlunge"].includes(p.id)));
   $("#grid").innerHTML = list.map(p => {
     const m = modes[p.id] || "once", t = p[lang];
     return `<article class="prod">
@@ -673,7 +689,7 @@ import * as THREE from "./assets/vendor/three.module.min.js";
 const stage = document.getElementById("stage"), canvas = document.getElementById("hero3d"), flav = document.getElementById("flav");
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const MB = window.MB;
-const FLAVS = ["kaninchen","hirsch","wildschwein","lachs"];
+const FLAVS = ["kaninchen","hirsch","wildschwein","pute","lachs"];
 let renderer;
 try { renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true}); } catch(e) { renderer = null; }
 if(renderer && MB){
