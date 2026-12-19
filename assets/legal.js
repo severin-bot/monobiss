@@ -2,8 +2,8 @@
 // und die Texte von einer Rechtsberatung (z. B. WKO) prüfen lassen.
 (() => {
 const CO = "DKS Enterprise GmbH";
-const ADR = "<mark>[Straße Nr., PLZ Wien]</mark>, Österreich";
-const ADR_EN = "<mark>[street, postcode Vienna]</mark>, Austria";
+const ADR = "Schwendergasse 33, 1150 Wien, Österreich";
+const ADR_EN = "Schwendergasse 33, 1150 Vienna, Austria";
 const MAIL = "<mark>[hallo@monobiss.at]</mark>";
 const draft = { de: `<p class="lnote">Der Shop nimmt derzeit noch keine Bestellungen an. Start voraussichtlich Jänner 2027.</p>`,
                 en: `<p class="lnote">The shop is not taking orders yet. Expected launch: January 2027. The German version of these texts is legally binding.</p>` };
@@ -13,7 +13,7 @@ impressum: {
  de: { t: "Impressum", h: `
 <p>Informationen nach § 5 E-Commerce-Gesetz, § 14 Unternehmensgesetzbuch und § 25 Mediengesetz.</p>
 <h3>Medieninhaber und Betreiber</h3>
-<p><b>${CO}</b><br>${ADR}<br>E-Mail: ${MAIL}<br>Telefon: <mark>[+43 …]</mark></p>
+<p><b>${CO} (in Gründung)</b><br>${ADR}<br>E-Mail: ${MAIL}<br>Telefon: <mark>[+43 …]</mark></p>
 <p>Unternehmensgegenstand: Online-Handel mit Heimtierbedarf<br>
 Geschäftsführung: <mark>[Name]</mark><br>
 Firmenbuchnummer: <mark>[FN …]</mark>, Firmenbuchgericht: Handelsgericht Wien<br>
@@ -27,7 +27,7 @@ Anwendbare Rechtsvorschriften: Gewerbeordnung, abrufbar unter <a href="https://w
  en: { t: "Legal notice", h: `
 <p>Information according to § 5 Austrian E-Commerce Act, § 14 Commercial Code and § 25 Media Act.</p>
 <h3>Owner and operator</h3>
-<p><b>${CO}</b><br>${ADR_EN}<br>Email: ${MAIL}<br>Phone: <mark>[+43 …]</mark></p>
+<p><b>${CO} (in formation)</b><br>${ADR_EN}<br>Email: ${MAIL}<br>Phone: <mark>[+43 …]</mark></p>
 <p>Business: online retail of pet supplies<br>Managing director: <mark>[name]</mark><br>
 Company register no.: <mark>[FN …]</mark>, Commercial Court Vienna<br>VAT ID: <mark>[ATU…]</mark><br>
 Member of the Vienna Chamber of Commerce, trade: retail<br>Trade authority: <mark>[district office …]</mark><br>
@@ -41,7 +41,7 @@ agb: {
 <h3>3. Preise und Versand</h3><p>Alle Preise sind Endpreise in Euro inklusive Umsatzsteuer. Dazu kommen gegebenenfalls Versandkosten, die wir vor der Bestellung anzeigen (siehe „Versand und Zahlung“).</p>
 <h3>4. Zahlung</h3><p>Du kannst mit den im Bestellvorgang angezeigten Zahlarten bezahlen. Die Zahlung wird über unseren Zahlungsdienstleister abgewickelt.</p>
 <h3>5. Lieferung</h3><p>Wir liefern nach Österreich und Deutschland. Die Lieferzeit steht beim Produkt und unter „Versand und Zahlung“. Ist ein Produkt nicht verfügbar, informieren wir dich sofort und erstatten bereits geleistete Zahlungen.</p>
-<h3>6. Abo</h3><p>Beim Abo liefern wir die gewählten Produkte im gewählten Rhythmus und buchen den Betrag jeweils vor dem Versand ab. Der Abo-Rabatt beträgt 10 %. Du kannst das Abo jederzeit ohne Frist bis zum Versand der nächsten Lieferung pausieren, ändern oder kündigen.</p>
+<h3>6. Abo</h3><p>Beim Abo liefern wir die gewählten Produkte im gewählten Rhythmus und buchen den Betrag jeweils vor dem Versand ab. Abos gibt es für unsere Sets, der Abo-Rabatt beträgt 10 %. Du kannst das Abo jederzeit ohne Frist bis zum Versand der nächsten Lieferung pausieren, ändern oder kündigen.</p>
 <h3>7. Eigentumsvorbehalt</h3><p>Die Ware bleibt bis zur vollständigen Bezahlung unser Eigentum.</p>
 <h3>8. Rücktrittsrecht und freiwillige Rückgabe</h3><p>Als Verbraucherin oder Verbraucher hast du ein gesetzliches Rücktrittsrecht von 14 Tagen, siehe Widerrufsbelehrung. Zusätzlich nehmen wir ungeöffnete Ware freiwillig innerhalb von 30 Tagen ab Erhalt zurück. Dein gesetzliches Rücktrittsrecht bleibt davon unberührt.</p>
 <h3>9. Gewährleistung</h3><p>Es gilt die gesetzliche Gewährleistung. Bitte prüf die Lieferung nach Erhalt und melde Mängel an ${MAIL}.</p>
@@ -53,7 +53,7 @@ agb: {
 <h3>3. Prices and shipping</h3><p>All prices are final prices in euros including VAT, plus shipping costs where applicable, shown before you order.</p>
 <h3>4. Payment</h3><p>You can pay with the methods shown at checkout, processed by our payment provider.</p>
 <h3>5. Delivery</h3><p>We deliver to Austria and Germany. If a product is unavailable, we tell you right away and refund any payment.</p>
-<h3>6. Subscription</h3><p>With a subscription we ship your products at the chosen interval and charge before each shipment, with a 10% discount. You can pause, change or cancel at any time until the next shipment.</p>
+<h3>6. Subscription</h3><p>With a subscription we ship your products at the chosen interval and charge before each shipment, with a 10% discount (available for sets). You can pause, change or cancel at any time until the next shipment.</p>
 <h3>7. Retention of title</h3><p>Goods remain our property until paid in full.</p>
 <h3>8. Withdrawal and voluntary returns</h3><p>Consumers have a statutory 14-day right of withdrawal (see withdrawal policy). In addition, we voluntarily accept unopened goods within 30 days of receipt.</p>
 <h3>9. Warranty</h3><p>Statutory warranty rights apply. Please report defects to ${MAIL}.</p>
@@ -97,13 +97,13 @@ datenschutz: {
 versand: {
  de: { t: "Versand und Zahlung", h: draft.de + `
 <h3>Lieferländer</h3><p>Österreich und Deutschland.</p>
-<h3>Versandkosten</h3><p>4,90 € pro Bestellung. Ab 39 € Bestellwert versenden wir kostenlos. Für Abo-Lieferungen gilt dasselbe.</p>
+<h3>Versandkosten</h3><p>4,90 € pro Bestellung. Ab 49 € Bestellwert versenden wir kostenlos. Für Abo-Lieferungen gilt dasselbe.</p>
 <h3>Lieferzeit</h3><p>Wir verpacken deine Bestellung innerhalb von 1 bis 2 Werktagen. Die Zustellung dauert danach in Österreich meist 1 bis 3, nach Deutschland 2 bis 4 Werktage. Versand mit <mark>[Versanddienstleister]</mark>; du bekommst eine Sendungsnummer per E-Mail.</p>
 <h3>Zahlarten</h3><p>Kreditkarte (Visa, Mastercard), PayPal, Klarna, Apple Pay und Google Pay. Die Zahlung wird sicher über unsere Kasse abgewickelt; wir sehen deine Kartendaten nie. Bei Kreditkarte, PayPal, Apple Pay und Google Pay wird der Betrag bei der Bestellung belastet, beim Abo jeweils vor dem Versand.</p>
 <h3>Rückgabe</h3><p>Ungeöffnete Ware kannst du innerhalb von 30 Tagen zurückgeben. Details zum gesetzlichen Rücktrittsrecht stehen in der Widerrufsbelehrung.</p>` },
  en: { t: "Shipping and payment", h: draft.en + `
 <h3>Delivery countries</h3><p>Austria and Germany.</p>
-<h3>Shipping costs</h3><p>€4.90 per order, free from €39. The same applies to subscriptions.</p>
+<h3>Shipping costs</h3><p>€4.90 per order, free from €49. The same applies to subscriptions.</p>
 <h3>Delivery time</h3><p>We pack your order within 1 to 2 working days. Delivery then usually takes 1 to 3 working days in Austria and 2 to 4 to Germany. You get a tracking number by email.</p>
 <h3>Payment methods</h3><p>Credit card (Visa, Mastercard), PayPal, Klarna, Apple Pay and Google Pay, processed securely at checkout; we never see your card details.</p>
 <h3>Returns</h3><p>You can return unopened goods within 30 days. See the withdrawal policy for your statutory rights.</p>` }

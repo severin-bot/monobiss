@@ -92,6 +92,7 @@ nav .wrap{flex-wrap:nowrap}.navb{white-space:nowrap}
 .prod .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto}
 .price{font-family:var(--hfont);font-size:24px;font-weight:600}
 .price s{font-size:15px;color:var(--mute);margin-left:6px;font-family:var(--bfont)}
+.mono1{margin:0;min-height:44px;display:flex;align-items:center;font-size:13px;font-weight:700;color:var(--accent)}
 .mode{display:flex;border:2px solid var(--line);border-radius:999px;overflow:hidden}
 .mode button{flex:1;min-height:40px;border:0;background:transparent;color:var(--ink);font-weight:700;font-size:14px}
 .mode button[aria-pressed=true]{background:var(--main);color:var(--onmain)}
@@ -262,9 +263,9 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
     </div>
   </div>
 </header>
-<div class="ticker" aria-hidden="true"><span data-t="ticker" hidden>100 % eine Zutat ✦ Für Allergiker ✦ Luftgetrocknet ✦ Ohne Getreide ✦ Ohne Zucker ✦ Gratis Versand ab 39 € ✦ </span><div class="tk" id="tk"></div></div>
+<div class="ticker" aria-hidden="true"><span data-t="ticker" hidden>100 % eine Zutat ✦ Für Allergiker ✦ Luftgetrocknet ✦ Ohne Getreide ✦ Ohne Zucker ✦ Gratis Versand ab 49 € ✦ </span><div class="tk" id="tk"></div></div>
 
-<div class="strip"><div class="wrap"><span data-t="s1">Ab 39 € versandkostenfrei</span><span data-t="s2">10 % Rabatt im Abo</span><span data-t="s3">30 Tage Rückgabe</span></div></div>
+<div class="strip"><div class="wrap"><span data-t="s1">Ab 49 € versandkostenfrei</span><span data-t="s2">10 % Rabatt im Set-Abo</span><span data-t="s3">30 Tage Rückgabe</span></div></div>
 
 <section class="band quiz" id="finder">
   <div class="wrap qbox">
@@ -290,7 +291,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 <section class="band abo" id="abo">
   <div class="wrap">
     <h2 data-t="aboTitle">Nie wieder ohne Leckerli dastehen</h2>
-    <p data-t="aboLead">Wähle bei jedem Produkt „Abo“ und spare 10 %. Wir liefern automatisch, du bestimmst den Rhythmus.</p>
+    <p data-t="aboLead">Wähle bei jedem Set „Abo“ und spare 10 %. Wir liefern automatisch, du bestimmst den Rhythmus.</p>
     <div class="steps">
       <div class="step"><b>1</b><h3 data-t="st1">Produkte wählen</h3><p data-t="st1t">Snacks, die dein Hund verträgt.</p></div>
       <div class="step"><b>2</b><h3 data-t="st2">Rhythmus festlegen</h3><p data-t="st2t">Alle 2, 4 oder 6 Wochen, jederzeit änderbar.</p></div>
@@ -387,37 +388,37 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 {
 /* ======== HIER ÄNDERN: Produkte, Preise, Texte ======== */
 const SHOP = {
-  freeShip: 39, shipCost: 4.90, aboDiscount: 0.10,
+  freeShip: 49, shipCost: 4.90, aboDiscount: 0.10,
   products: [
-    {id:"kaninchen", cat:"snacks", price:7.90, color:"#b98b6e", label:"#f2e3d3", shape:"bag", tag:{de:"Allergiker-Favorit",en:"Allergy favourite"},
+    {id:"kaninchen", cat:"snacks", price:8.90, color:"#b98b6e", label:"#f2e3d3", shape:"bag", tag:{de:"Allergiker-Favorit",en:"Allergy favourite"},
      de:{n:"MonoHase", m:"80 g · 100 % Kaninchen, luftgetrocknet"}, en:{n:"MonoHase", m:"80 g · 100% rabbit, air-dried"}},
-    {id:"hirsch", cat:"snacks", price:7.90, color:"#7a4b2a", label:"#e9d2b4", shape:"bag", tag:{de:"Wild",en:"Game"},
+    {id:"hirsch", cat:"snacks", price:8.90, color:"#7a4b2a", label:"#e9d2b4", shape:"bag", tag:{de:"Wild",en:"Game"},
      de:{n:"MonoHirsch", m:"80 g · 100 % Hirsch, luftgetrocknet"}, en:{n:"MonoHirsch", m:"80 g · 100% deer, air-dried"}},
-    {id:"wildschwein", cat:"snacks", price:7.90, color:"#5a3b2b", label:"#e5cdb8", shape:"bag",
+    {id:"wildschwein", cat:"snacks", price:8.90, color:"#5a3b2b", label:"#e5cdb8", shape:"bag",
      de:{n:"MonoKeiler", m:"80 g · 100 % Wildschwein, luftgetrocknet"}, en:{n:"MonoKeiler", m:"80 g · 100% wild boar, air-dried"}},
-    {id:"ente", cat:"snacks", price:7.90, color:"#3d7a6b", label:"#d6ebe4", shape:"bag",
+    {id:"ente", cat:"snacks", price:8.90, color:"#3d7a6b", label:"#d6ebe4", shape:"bag",
      de:{n:"MonoEnte", m:"80 g · 100 % Ente, luftgetrocknet"}, en:{n:"MonoEnte", m:"80 g · 100% duck, air-dried"}},
-    {id:"lamm", cat:"snacks", price:7.90, color:"#7f786d", label:"#f1efe9", shape:"bag",
+    {id:"lamm", cat:"snacks", price:8.90, color:"#7f786d", label:"#f1efe9", shape:"bag",
      de:{n:"MonoLamm", m:"80 g · 100 % Lamm, luftgetrocknet"}, en:{n:"MonoLamm", m:"80 g · 100% lamb, air-dried"}},
-    {id:"lachs", cat:"snacks", price:7.90, color:"#e07a5f", label:"#fbe3da", shape:"bag",
+    {id:"lachs", cat:"snacks", price:8.90, color:"#e07a5f", label:"#fbe3da", shape:"bag",
      de:{n:"MonoLachs", m:"80 g · 100 % Lachs, luftgetrocknet"}, en:{n:"MonoLachs", m:"80 g · 100% salmon, air-dried"}},
-    {id:"pute", cat:"snacks", price:7.90, color:"#c0703a", label:"#f6e2cf", shape:"bag", tag:{de:"Neu",en:"New"},
+    {id:"pute", cat:"snacks", price:8.90, color:"#c0703a", label:"#f6e2cf", shape:"bag", tag:{de:"Neu",en:"New"},
      de:{n:"MonoPute", m:"80 g · 100 % Truthahn, luftgetrocknet"}, en:{n:"MonoPute", m:"80 g · 100% turkey, air-dried"}},
-    {id:"rinderherz", cat:"snacks", price:7.90, color:"#9b2c2c", label:"#f3d9d4", shape:"bag", tag:{de:"Neu",en:"New"},
+    {id:"rinderherz", cat:"snacks", price:8.90, color:"#9b2c2c", label:"#f3d9d4", shape:"bag", tag:{de:"Neu",en:"New"},
      de:{n:"MonoHerz", m:"80 g · 100 % Rinderherz, luftgetrocknet"}, en:{n:"MonoHerz", m:"80 g · 100% beef heart, air-dried"}},
-    {id:"hirschlunge", cat:"light", price:7.90, color:"#8a5a44", label:"#efdccd", shape:"bag", tag:{de:"Leicht",en:"Light"},
+    {id:"hirschlunge", cat:"light", price:8.90, color:"#8a5a44", label:"#efdccd", shape:"bag", tag:{de:"Leicht",en:"Light"},
      de:{n:"MonoHirschlunge", m:"80 g · 100 % Hirschlunge, luftgetrocknet"}, en:{n:"MonoHirschlunge", m:"80 g · 100% deer lung, air-dried"}},
-    {id:"lammlunge", cat:"light", price:7.90, color:"#8c8172", label:"#f3efe8", shape:"bag", tag:{de:"Leicht",en:"Light"},
+    {id:"lammlunge", cat:"light", price:8.90, color:"#8c8172", label:"#f3efe8", shape:"bag", tag:{de:"Leicht",en:"Light"},
      de:{n:"MonoLammlunge", m:"80 g · 100 % Lammlunge, luftgetrocknet"}, en:{n:"MonoLammlunge", m:"80 g · 100% lamb lung, air-dried"}},
-    {id:"rinderlunge", cat:"light", price:7.90, color:"#b0413e", label:"#f6dcd6", shape:"bag", tag:{de:"Leicht",en:"Light"},
+    {id:"rinderlunge", cat:"light", price:8.90, color:"#b0413e", label:"#f6dcd6", shape:"bag", tag:{de:"Leicht",en:"Light"},
      de:{n:"MonoRinderlunge", m:"80 g · 100 % Rinderlunge, luftgetrocknet"}, en:{n:"MonoRinderlunge", m:"80 g · 100% beef lung, air-dried"}},
-    {id:"set", cat:"bundle", price:21.90, was:23.70, color:"#ffd23f", shape:"box", set:["kaninchen","hirsch","wildschwein"], badge:"3er", tag:{de:"Spar-Set",en:"Bundle"},
+    {id:"set", cat:"bundle", price:23.90, was:26.70, color:"#ffd23f", shape:"box", set:["kaninchen","hirsch","wildschwein"], badge:"3er", tag:{de:"Spar-Set",en:"Bundle"},
      de:{n:"Allergiker-Set: Hase, Hirsch, Keiler", m:"3 × 80 g · zum Austesten"}, en:{n:"Allergy set: rabbit, deer, wild boar", m:"3 × 80 g · to try out"}},
-    {id:"set-wild", cat:"bundle", price:21.90, was:23.70, color:"#ffd23f", shape:"box", set:["hirsch","wildschwein","hirschlunge"], badge:"3er",
+    {id:"set-wild", cat:"bundle", price:23.90, was:26.70, color:"#ffd23f", shape:"box", set:["hirsch","wildschwein","hirschlunge"], badge:"3er",
      de:{n:"Wild-Set: Hirsch, Keiler, Hirschlunge", m:"3 × 80 g · reines Wild"}, en:{n:"Game set: deer, wild boar, deer lung", m:"3 × 80 g · pure game"}},
-    {id:"set-train", cat:"bundle", price:21.90, was:23.70, color:"#ffd23f", shape:"box", set:["hirschlunge","lammlunge","rinderlunge"], badge:"3er", tag:{de:"Training",en:"Training"},
+    {id:"set-train", cat:"bundle", price:23.90, was:26.70, color:"#ffd23f", shape:"box", set:["hirschlunge","lammlunge","rinderlunge"], badge:"3er", tag:{de:"Training",en:"Training"},
      de:{n:"Trainings-Set: 3 × Lunge", m:"3 × 80 g · leicht, knusprig, gut teilbar"}, en:{n:"Training set: 3 × lung", m:"3 × 80 g · light, crunchy, easy to break"}},
-    {id:"set-alle", cat:"bundle", price:79.90, was:86.90, color:"#ffd23f", shape:"box", set:["pute","hirsch","lachs"], badge:"11er", tag:{de:"Alle Sorten",en:"All flavours"},
+    {id:"set-alle", cat:"bundle", price:84.90, was:97.90, color:"#ffd23f", shape:"box", set:["pute","hirsch","lachs"], badge:"11er", tag:{de:"Alle Sorten",en:"All flavours"},
      de:{n:"Probierbox: alle 11 Sorten", m:"11 × 80 g · finde den Liebling deines Hundes"}, en:{n:"Tasting box: all 11 flavours", m:"11 × 80 g · find your dog's favourite"}}
   ],
   cats: {all:{de:"Alle",en:"All"}, snacks:{de:"Snacks",en:"Treats"}, game:{de:"Wild",en:"Game"}, light:{de:"Leicht & knusprig",en:"Light & crunchy"}, bundle:{de:"Sets",en:"Bundles"}},
@@ -450,8 +451,8 @@ const TEXT = {
   en:{navShop:"Shop",navAbo:"Subscribe",navStory:"About",navDesign:"Customize",navCart:"Cart",
     heroTitle:"Single-ingredient treats for dogs with sensitive tummies",heroLead:"Air-dried, one protein per pouch, no grain and no sugar. So you know exactly what your dog tolerates.",
     heroCta:"Shop now",heroCta2:"Find the right treat",chk1:"Made in the EU",chk2:"Ships in 1 to 2 days",chk3:"Cancel anytime",
-    s1:"Free shipping from €39",s2:"10% off with subscription",s3:"30-day returns",shopTitle:"Our range",sample:"Sample range with sample prices.",
-    aboTitle:"Never run out of treats again",aboLead:"Choose “Subscribe” on any product and save 10%. We deliver automatically on your schedule.",
+    s1:"Free shipping from €49",s2:"10% off set subscriptions",s3:"30-day returns",shopTitle:"Our range",sample:"Sample range with sample prices.",
+    aboTitle:"Never run out of treats again",aboLead:"Choose “Subscribe” on any set and save 10%. We deliver automatically on your schedule.",
     st1:"Pick products",st1t:"Treats your dog tolerates.",st2:"Set your rhythm",st2t:"Every 2, 4 or 6 weeks, change anytime.",st3:"Sit back",st3t:"Deliveries arrive automatically, cancel in one click.",
     storyTitle:"Fewer ingredients, more clarity",storyP1:"Many dogs react to grain, chicken or beef. That is why each of our treats has exactly one animal protein and a short ingredient list you can read in ten seconds.",
     storyP2:"So you can test for sensitivities step by step, together with your vet.",f1:"protein per treat",f2:"grain and sugar",f3:"made",
@@ -460,7 +461,7 @@ const TEXT = {
     total:"Total",checkout:"Checkout",coNote:"This is the preview. In the live shop this button leads to checkout with PayPal, Klarna and card.",
     dName:"Brand name",dColor:"Colour scheme",dFont:"Font",dHero:"Header picture",show:"Show",hide:"Hide",dCopy:"Copy settings",dReset:"Reset",
     dNote:"Changes apply instantly and are saved in this browser. Products, prices and texts are at the top of this page's script.",
-    navQuiz:"Treat finder",quizTitle:"Which treat suits your dog?",quizLead:"Three quick questions, then we show you the right products.",wishTitle:"Wishlist",once:"Once",abo:"Subscribe",add:"Add",empty:"Your cart is empty.",added:"Added to cart",navMenu:"Menu",ticker:"100% one ingredient ✦ Allergy friendly ✦ Air-dried ✦ Grain-free ✦ No sugar ✦ Free shipping from €39 ✦ ",introSub:"one ingredient · one bite",copied:"Settings copied",
+    navQuiz:"Treat finder",quizTitle:"Which treat suits your dog?",quizLead:"Three quick questions, then we show you the right products.",wishTitle:"Wishlist",once:"Once",abo:"Subscribe",add:"Add",empty:"Your cart is empty.",added:"Added to cart",aboHint:"Cheaper in a set, also as a subscription −10%",navMenu:"Menu",ticker:"100% one ingredient ✦ Allergy friendly ✦ Air-dried ✦ Grain-free ✦ No sugar ✦ Free shipping from €49 ✦ ",introSub:"one ingredient · one bite",copied:"Settings copied",
     freeLeft:x=>`${x} until free shipping`,freeOk:"Free shipping unlocked",ship:"Shipping",newsOk:"Thanks! In the live shop you would now get a confirmation email.",mail:"Email address",wishEmpty:"Tap the heart on a product to save it here.",recTitle:"Our picks for your dog",addAll:"Add all to cart",again:"Start over",also:"Goes well with it",back:"Back"}
 };
 const PALETTES = [
@@ -478,7 +479,7 @@ const store = {get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(
 
 const DE = {};
 document.querySelectorAll("[data-t]").forEach(el => DE[el.dataset.t] = el.textContent);
-Object.assign(DE,{once:"Einmalig",abo:"Abo",add:"In den Korb",empty:"Dein Warenkorb ist leer.",added:"Im Warenkorb",copied:"Einstellungen kopiert",
+Object.assign(DE,{aboHint:"Im Set günstiger, auch als Abo −10 %",once:"Einmalig",abo:"Abo",add:"In den Korb",empty:"Dein Warenkorb ist leer.",added:"Im Warenkorb",copied:"Einstellungen kopiert",
   freeLeft:x=>`Noch ${x} bis zum Gratisversand`,freeOk:"Gratisversand freigeschaltet",ship:"Versand",newsOk:"Danke! Im echten Shop kommt jetzt eine Bestätigungs-E-Mail.",mail:"E-Mail-Adresse",wishEmpty:"Tippe auf das Herz bei einem Produkt, um es hier zu merken.",recTitle:"Unsere Empfehlung für deinen Hund",addAll:"Alle in den Korb",again:"Neu starten",also:"Passt gut dazu",back:"Zurück"});
 
 let lang = store.get("mb-lang","de");
@@ -492,7 +493,7 @@ let look = store.get("mb-look",{name:"Monobiss",pal:0,font:"Fredoka",hero:true})
 const T = k => (lang==="en" ? TEXT.en[k] : DE[k]);
 const money = v => new Intl.NumberFormat(lang==="en"?"en-IE":"de-DE",{style:"currency",currency:"EUR"}).format(v);
 const find = id => SHOP.products.find(p => p.id===id);
-const unit = (p,m) => m==="abo" ? Math.round(p.price*(1-SHOP.aboDiscount)*100)/100 : p.price;
+const unit = (p,m) => m==="abo" && p.cat==="bundle" ? Math.round(p.price*(1-SHOP.aboDiscount)*100)/100 : p.price;
 
 // Verpackungsdesign: Standbodenbeutel (Kraft) mit Sorten-Etikett
 function pouch(p, L, k){
@@ -541,7 +542,7 @@ function renderGrid(){
       <div class="pic"><button class="heart" data-wish="${p.id}" aria-pressed="${wish.includes(p.id)}" aria-label="Merken">${wish.includes(p.id)?"♥":"♡"}</button>${p.tag?`<span class="tag">${esc(p.tag[lang])}</span>`:""}${art(p)}</div>
       <div class="body">
         <h3>${esc(t.n)}</h3><p class="meta">${esc(t.m)}</p>
-        <div class="mode" role="group"><button data-mode="once" data-id="${p.id}" aria-pressed="${m==="once"}">${esc(T("once"))}</button><button data-mode="abo" data-id="${p.id}" aria-pressed="${m==="abo"}">${esc(T("abo"))} −${SHOP.aboDiscount*100}%</button></div>
+        ${p.cat==="bundle" ? `<div class="mode" role="group"><button data-mode="once" data-id="${p.id}" aria-pressed="${m==="once"}">${esc(T("once"))}</button><button data-mode="abo" data-id="${p.id}" aria-pressed="${m==="abo"}">${esc(T("abo"))} −${SHOP.aboDiscount*100}%</button></div>` : `<p class="mono1">${esc(T("aboHint"))}</p>`}
         <div class="row"><span class="price">${money(unit(p,m))}${m==="abo"?`<s>${money(p.price)}</s>`:p.was?`<s>${money(p.was)}</s>`:""}</span>
         <button class="add" data-add="${p.id}">${esc(T("add"))}</button></div>
       </div></article>`;
