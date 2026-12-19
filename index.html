@@ -745,13 +745,15 @@ const stage = document.getElementById("stage"), canvas = document.getElementById
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const MB = window.MB;
 const FLAVS = ["kaninchen","hirsch","wildschwein","pute","lachs"];
+// Handy/schwache Geräte: leichtere 3D-Variante
+const lite = innerWidth < 700 || matchMedia("(pointer: coarse)").matches || (navigator.deviceMemory||8) <= 4 || (navigator.hardwareConcurrency||8) <= 4;
 let renderer;
-try { renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true}); } catch(e) { renderer = null; }
+try { renderer = new THREE.WebGLRenderer({canvas, antialias:!lite, alpha:true, powerPreference: lite ? "low-power" : "high-performance"}); } catch(e) { renderer = null; }
 if(renderer && MB){
   stage.classList.add("gl");
-  const small = innerWidth < 700;
-  renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 2));
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  const small = lite;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, lite ? 1.25 : 2));
+  renderer.shadowMap.enabled = !lite; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, 1, .1, 100);
@@ -766,7 +768,7 @@ if(renderer && MB){
   const W = 2.2, H = 3, R = .3, sh = new THREE.Shape();
   sh.moveTo(-W/2+R, -H/2); sh.lineTo(W/2-R, -H/2); sh.quadraticCurveTo(W/2, -H/2, W/2, -H/2+R);
   sh.lineTo(W/2, H/2); sh.lineTo(-W/2, H/2); sh.lineTo(-W/2, -H/2+R); sh.quadraticCurveTo(-W/2, -H/2, -W/2+R, -H/2);
-  const geo = new THREE.ExtrudeGeometry(sh, {depth:.3, bevelEnabled:true, bevelThickness:.28, bevelSize:.1, bevelSegments:10, curveSegments:14});
+  const geo = new THREE.ExtrudeGeometry(sh, {depth:.3, bevelEnabled:true, bevelThickness:.28, bevelSize:.1, bevelSegments:lite?4:10, curveSegments:lite?8:14});
   geo.center(); geo.computeBoundingBox();
   const kraft = new THREE.MeshStandardMaterial({color:0xc89f6e, roughness:.88});
   const pouch = new THREE.Group();
@@ -775,7 +777,7 @@ if(renderer && MB){
   seal.position.y = H/2 + .1; seal.castShadow = true; pouch.add(seal);
   const zf = geo.boundingBox.max.z + .004;
   const lc = document.createElement("canvas"); lc.width = 600; lc.height = 760;
-  const tex = new THREE.CanvasTexture(lc); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  const tex = new THREE.CanvasTexture(lc); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = lite ? 2 : 8;
   const label = new THREE.Mesh(new THREE.PlaneGeometry(1.86, 2.36), new THREE.MeshStandardMaterial({map:tex, roughness:.55}));
   label.position.set(0, -.12, zf); pouch.add(label);
   const back = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 1.1), new THREE.MeshStandardMaterial({color:0xf6efe2, roughness:.6}));
@@ -785,19 +787,23 @@ if(renderer && MB){
   // treats
   const bits = [], bitGeo = new THREE.DodecahedronGeometry(.17, 0);
   const bitMat = new THREE.MeshStandardMaterial({color:0x8a5a35, roughness:.75, flatShading:true});
-  for(let i=0;i<26;i++){
+  const NB = lite ? 14 : 26;
+  for(let i=0;i<NB;i++){
     const m = new THREE.Mesh(bitGeo, bitMat); m.castShadow = true;
     m.scale.set(1 + Math.random()*.9, .55 + Math.random()*.3, .8 + Math.random()*.5);
-    m.userData = {r: 1.6 + Math.random()*.55, a: i/26*Math.PI*2, s: .25 + Math.random()*.25, y: -1.2 + Math.random()*2.6, b: Math.random()*6, spin: .5 + Math.random()};
+    m.userData = {r: 1.6 + Math.random()*.55, a: i/NB*Math.PI*2, s: .25 + Math.random()*.25, y: -1.2 + Math.random()*2.6, b: Math.random()*6, spin: .5 + Math.random()};
     bits.push(m); scene.add(m);
   }
   // leuchtende Ringe hinter dem Beutel
   const ringMat = new THREE.MeshBasicMaterial({color:0x2346d8, transparent:true, opacity:.9, depthWrite:false, toneMapped:false});
-  const ring1 = new THREE.Mesh(new THREE.TorusGeometry(2.3, .06, 12, 140), ringMat);
-  const ring2 = new THREE.Mesh(new THREE.TorusGeometry(2.55, .03, 12, 140), ringMat);
+  const ring1 = new THREE.Mesh(new THREE.TorusGeometry(2.3, .06, lite?6:12, lite?72:140), ringMat);
+  const ring2 = new THREE.Mesh(new THREE.TorusGeometry(2.55, .03, lite?6:12, lite?72:140), ringMat);
   ring1.position.set(0, .15, -1.6); ring2.position.set(0, .15, -1.8); scene.add(ring1, ring2);
   const glow = new THREE.PointLight(0xffd23f, 0, 9); glow.position.set(0, .4, 2.2); scene.add(glow);
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({opacity:.18}));
+  const ground = lite
+    ? new THREE.Mesh(new THREE.CircleGeometry(1.5, 32), new THREE.MeshBasicMaterial({color:0x000000, transparent:true, opacity:.13, depthWrite:false}))
+    : new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({opacity:.18}));
+  if(lite) ground.scale.set(1, .45, 1);
   ground.rotation.x = -Math.PI/2; ground.position.y = -2.15; ground.receiveShadow = true; scene.add(ground);
 
   let cur = "kaninchen";
@@ -849,10 +855,11 @@ if(renderer && MB){
   let visible = true;
   const io = new IntersectionObserver(es => { visible = es[0].isIntersecting; }); io.observe(stage);
 
-  const clock = new THREE.Clock(); let t = 0;
+  const clock = new THREE.Clock(); let t = 0, lastF = 0;
   function frame(){
     requestAnimationFrame(frame);
     if(!visible || stage.offsetParent === null) return;
+    if(lite){ const now = performance.now(); if(now - lastF < 31) return; lastF = now; } // Handy: 30 Bilder/s
     const dt = Math.min(clock.getDelta(), .05); t += reduce ? 0 : dt;
     ptr.x += (ptr.tx - ptr.x) * .06; ptr.y += (ptr.ty - ptr.y) * .06;
     spin += (spinTarget - spin) * (reduce ? 1 : .07);
@@ -880,7 +887,8 @@ if(renderer && MB){
 }
 };
 // 3D erst laden, wenn die Seite steht (schneller auf dem Handy)
-const go3d = () => (window.requestIdleCallback || setTimeout)(() => boot3d(), {timeout:1500});
+const slowNet = navigator.connection && (navigator.connection.saveData || /(^|-)2g$/.test(navigator.connection.effectiveType||""));
+const go3d = () => { if(slowNet) return; (window.requestIdleCallback || setTimeout)(() => boot3d(), {timeout:1500}); }; // Datensparmodus: nur das Beutel-Bild
 if(document.readyState === "complete") go3d(); else addEventListener("load", go3d, {once:true});
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
