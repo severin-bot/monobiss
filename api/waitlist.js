@@ -57,7 +57,7 @@ async function sendWelcome(email, lang, code) {
   const m = welcome(lang, code);
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from: FROM, to: [email], reply_to: process.env.MAIL_REPLY_TO || "hallo@monobiss.at", subject: m.subject, html: m.html, text: m.text })
+    body: JSON.stringify({ from: FROM, to: [email], reply_to: process.env.MAIL_REPLY_TO || "severin@dks-partner.at", subject: m.subject, html: m.html, text: m.text })
   });
   if (!r.ok) console.error("welcome mail", r.status, (await r.text()).slice(0, 200));
 }
