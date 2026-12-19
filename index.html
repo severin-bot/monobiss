@@ -106,6 +106,8 @@ nav .wrap{flex-wrap:nowrap}.navb{white-space:nowrap}
 .prod .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
 .prod .meta{font-size:14px;color:var(--mute);margin:0}
 .prod .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto}
+.refbox{margin-top:22px;border:2px solid var(--onmain);border-radius:22px;padding:20px;background:var(--bg);color:var(--ink);text-align:left;max-width:640px;margin-inline:auto}.refbox h3{font-size:24px}.refrow{display:flex;gap:10px;flex-wrap:wrap}.refrow input{flex:1 1 220px;min-height:48px;border:2px solid var(--line);border-radius:14px;padding:0 14px;font:inherit}.refstat{font-weight:800;margin:12px 0 0}
+.plink{text-decoration:none}.plink:hover{text-decoration:underline}
 .price{font-family:var(--hfont);font-size:24px;font-weight:600}
 .price s{font-size:15px;color:var(--mute);margin-left:6px;font-family:var(--bfont)}
 .ctry{display:flex;gap:6px;margin-bottom:8px}.ctry button{flex:1;min-height:36px;border-radius:999px;border:2px solid var(--line);background:transparent;color:inherit;font-weight:700}.ctry button[aria-pressed=true]{background:var(--onmain);color:var(--main);border-color:var(--onmain)}
@@ -325,6 +327,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
       <h2 data-t="storyTitle">Weniger Zutaten, mehr Klarheit</h2>
       <p data-t="storyP1">Viele Hunde reagieren auf Getreide, Huhn oder Rind. Deshalb hat jeder unserer Snacks genau eine tierische Proteinquelle und eine kurze Zutatenliste, die du in zehn Sekunden gelesen hast.</p>
       <p data-t="storyP2">So kannst du Unverträglichkeiten gezielt austesten, zusammen mit deiner Tierarztpraxis.</p>
+      <p data-t="storyP3">Monobiss ist eine junge Marke aus Wien. Unsere Snacks werden in Schweden luftgetrocknet, bei einem Hersteller, der sich auf Snacks aus nur einer Zutat spezialisiert hat. Wir verpacken sie in Beutel, auf denen vorne steht, was drin ist: genau eine Sache.</p>
     </div>
     <div>
       <div class="facts">
@@ -346,7 +349,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 <section class="band news" id="news">
   <div class="wrap">
     <h2 data-t="newsTitle">Start im Jänner: 10 % für die Warteliste</h2>
-    <p data-t="newsLead">Trag dich ein, dann sagen wir dir als Erstes Bescheid und schicken dir 10 % auf deine erste Bestellung.</p>
+    <p data-t="newsLead">Trag dich ein, dann sagen wir dir als Erstes Bescheid und schicken dir 10 % auf deine erste Bestellung. Für jeden Freund, der sich über deinen Link einträgt, gibt es 5 % mehr, bis zu 20 %.</p>
     <form id="newsForm">
       <input id="newsMail" type="email" required autocomplete="email" placeholder="E-Mail-Adresse" aria-label="E-Mail-Adresse">
       <input type="text" name="website" id="newsHp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
@@ -354,13 +357,19 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
     </form>
     <label class="consent"><input type="checkbox" id="newsOk" required> <span data-t="newsConsent">Ich möchte zum Start und mit meinem 10-%-Code per E-Mail benachrichtigt werden. Abmeldung jederzeit möglich, siehe Datenschutz.</span></label>
     <p class="small" id="newsMsg"></p>
+    <div class="refbox" id="refBox" hidden>
+      <h3 data-t="refTitle">Dein Empfehlungs-Link</h3>
+      <p data-t="refLead">Teile ihn mit Hundefreunden. Jede Anmeldung über deinen Link bringt dir 5 % mehr Rabatt, bis zu 20 %.</p>
+      <div class="refrow"><input id="refLink" readonly aria-label="Link"><button class="btn" type="button" id="refCopy" data-t="refCopy">Kopieren</button><a class="btn acc" id="refWa" target="_blank" rel="noopener">WhatsApp</a></div>
+      <p class="refstat" id="refStat"></p>
+    </div>
   </div>
 </section>
 
 <footer class="band">
   <div class="wrap cols">
     <div><h3 data-brand>Monobiss</h3><p data-t="footBy">Eine Marke der DKS Enterprise.</p></div>
-    <div><h3 data-t="footShop">Shop</h3><ul><li><a href="#shop">Snacks</a></li><li><a href="#finder" data-t="navQuiz">Snack-Finder</a></li><li><a href="#abo">Abo</a></li></ul></div>
+    <div><h3 data-t="footShop">Shop</h3><ul><li><a href="#shop">Snacks</a></li><li><a href="#finder" data-t="navQuiz">Snack-Finder</a></li><li><a href="#abo">Abo</a></li><li><a href="/sorten/" data-t="footFlav">Alle Sorten</a></li><li><a href="/ratgeber/" data-t="footGuide">Ratgeber</a></li></ul></div>
     <div><h3 data-t="footLegal">Rechtliches</h3><ul><li><a href="#impressum" data-t="l1">Impressum</a></li><li><a href="#agb" data-t="l2">AGB</a></li><li><a href="#widerruf" data-t="l3">Widerrufsbelehrung</a></li><li><a href="#datenschutz" data-t="l4">Datenschutz</a></li><li><a href="#versand" data-t="l5">Versand und Zahlung</a></li></ul></div>
     <div><h3 data-t="footPay">Zahlarten</h3><p>PayPal, Klarna, Visa, Mastercard, Apple Pay</p></div>
   </div>
@@ -478,13 +487,13 @@ const TEXT = {
     st1:"Pick products",st1t:"Treats your dog tolerates.",st2:"Set your rhythm",st2t:"Every 2, 4 or 6 weeks, change anytime.",st3:"Sit back",st3t:"Deliveries arrive automatically, cancel in one click.",
     storyTitle:"Fewer ingredients, more clarity",storyP1:"Many dogs react to grain, chicken or beef. That is why each of our treats has exactly one animal protein and a short ingredient list you can read in ten seconds.",
     storyP2:"So you can test for sensitivities step by step, together with your vet.",f1:"protein per treat",f2:"grain and sugar",f3:"made",
-    faqTitle:"Frequently asked questions",newsTitle:"Launching in January: 10% for the waitlist",newsLead:"Sign up and we'll tell you first and send you 10% off your first order.",newsBtn:"Join",newsConsent:"I'd like to be emailed at launch with my 10% code. Unsubscribe any time, see privacy policy.",newsErr:"That didn't work. Please check your email address and tick the box.",
-    footBy:"A brand of DKS Enterprise.",footShop:"Shop",footLegal:"Legal",l1:"Imprint",l2:"Terms",l3:"Right of withdrawal",l4:"Privacy",l5:"Shipping and payment",footPay:"Payment",
+    faqTitle:"Frequently asked questions",newsTitle:"Launching in January: 10% for the waitlist",newsLead:"Sign up and we'll tell you first and send you 10% off your first order. Every friend who joins via your link adds 5%, up to 20%.",newsBtn:"Join",newsConsent:"I'd like to be emailed at launch with my 10% code. Unsubscribe any time, see privacy policy.",newsErr:"That didn't work. Please check your email address and tick the box.",
+    footBy:"A brand of DKS Enterprise.",footFlav:"All flavours",footGuide:"Guide",footShop:"Shop",footLegal:"Legal",l1:"Imprint",l2:"Terms",l3:"Right of withdrawal",l4:"Privacy",l5:"Shipping and payment",footPay:"Payment",
     total:"Total",checkout:"Checkout",coNote:"Monobiss launches in January 2027. Join the waitlist and get 10% off your first order.",coLink:"Join the waitlist",
     dName:"Brand name",dColor:"Colour scheme",dFont:"Font",dHero:"Header picture",show:"Show",hide:"Hide",dCopy:"Copy settings",dReset:"Reset",
     dNote:"Changes apply instantly and are saved in this browser. Products, prices and texts are at the top of this page's script.",
     navQuiz:"Treat finder",quizTitle:"Which treat suits your dog?",quizLead:"Three quick questions, then we show you the right products.",wishTitle:"Wishlist",once:"Once",abo:"Subscribe",add:"Add",empty:"Your cart is empty.",added:"Added to cart",aboHint:"Cheaper in a set, also as a subscription −10%",navMenu:"Menu",ticker:"100% one ingredient ✦ Allergy friendly ✦ Air-dried ✦ Grain-free ✦ No sugar ✦ Free shipping from €49 in Austria ✦ ",introSub:"one ingredient · one bite",copied:"Settings copied",
-    freeLeft:x=>`${x} until free shipping`,freeOk:"Free shipping unlocked",ship:"Shipping",newsOk:"You're on the list! We'll email you at launch.",mail:"Email address",wishEmpty:"Tap the heart on a product to save it here.",recTitle:"Our picks for your dog",addAll:"Add all to cart",again:"Start over",also:"Goes well with it",back:"Back"}
+    freeLeft:x=>`${x} until free shipping`,freeOk:"Free shipping unlocked",ship:"Shipping",newsOk:"You're on the list! We'll email you at launch.",storyP3:"Monobiss is a young brand from Vienna. Our treats are air-dried in Sweden by a maker that specialises in single-ingredient treats. We pack them in bags that say on the front what's inside: exactly one thing.",refTitle:"Your referral link",refLead:"Share it with dog friends. Every sign-up via your link gives you 5% more off, up to 20%.",refCopy:"Copy",refCopied:"Copied!",refStat:(n,d)=>`${n===1?"1 friend":n+" friends"} joined via your link · your launch discount: ${d}%`,refMsg:u=>`I joined the Monobiss waitlist: dog treats with just one ingredient. Get 10% at launch with this link: ${u}`,mail:"Email address",wishEmpty:"Tap the heart on a product to save it here.",recTitle:"Our picks for your dog",addAll:"Add all to cart",again:"Start over",also:"Goes well with it",back:"Back"}
 };
 const PALETTES = [
   {name:"Sonne", main:"#ffd23f", accent:"#2346d8", on:"#1d1a16"},
@@ -502,8 +511,10 @@ const store = {get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(
 const DE = {};
 document.querySelectorAll("[data-t]").forEach(el => DE[el.dataset.t] = el.textContent);
 Object.assign(DE,{aboHint:"Im Set günstiger, auch als Abo −10 %",once:"Einmalig",abo:"Abo",add:"In den Korb",empty:"Dein Warenkorb ist leer.",added:"Im Warenkorb",copied:"Einstellungen kopiert",
-  freeLeft:x=>`Noch ${x} bis zum Gratisversand`,freeOk:"Gratisversand freigeschaltet",ship:"Versand",newsOk:"Du stehst auf der Liste! Wir melden uns zum Start.",newsErr:"Das hat nicht geklappt. Bitte E-Mail prüfen und Häkchen setzen.",mail:"E-Mail-Adresse",wishEmpty:"Tippe auf das Herz bei einem Produkt, um es hier zu merken.",recTitle:"Unsere Empfehlung für deinen Hund",addAll:"Alle in den Korb",again:"Neu starten",also:"Passt gut dazu",back:"Zurück"});
+  freeLeft:x=>`Noch ${x} bis zum Gratisversand`,freeOk:"Gratisversand freigeschaltet",ship:"Versand",newsOk:"Du stehst auf der Liste! Wir melden uns zum Start.",refCopied:"Kopiert!",refStat:(n,d)=>`${n===1?"1 Freund":n+" Freunde"} über deinen Link · dein Rabatt zum Start: ${d} %`,refMsg:u=>`Ich hab mich bei Monobiss eingetragen: Hundesnacks aus nur einer Zutat. Über diesen Link bekommst du 10 % zum Start: ${u}`,newsErr:"Das hat nicht geklappt. Bitte E-Mail prüfen und Häkchen setzen.",mail:"E-Mail-Adresse",wishEmpty:"Tippe auf das Herz bei einem Produkt, um es hier zu merken.",recTitle:"Unsere Empfehlung für deinen Hund",addAll:"Alle in den Korb",again:"Neu starten",also:"Passt gut dazu",back:"Zurück"});
 
+const qp = new URLSearchParams(location.search);
+if(qp.get("lang")==="en"||qp.get("lang")==="de") store.set("mb-lang", qp.get("lang"));
 let lang = store.get("mb-lang","de");
 let cat = "all";
 let modes = {};
@@ -557,6 +568,7 @@ function renderFilters(){
   $("#filters").innerHTML = Object.entries(SHOP.cats).map(([k,v]) =>
     `<button class="chip" data-cat="${k}" aria-pressed="${k===cat}">${esc(v[lang])}</button>`).join("");
 }
+const EN_SLUG = {kaninchen:"rabbit",hirsch:"deer",wildschwein:"wild-boar",ente:"duck",lamm:"lamb",lachs:"salmon",pute:"turkey",rinderherz:"beef-heart",hirschlunge:"deer-lung",lammlunge:"lamb-lung",rinderlunge:"beef-lung"};
 function renderGrid(){
   const list = SHOP.products.filter(p => cat==="all" || p.cat===cat || (cat==="game" && ["hirsch","wildschwein","hirschlunge"].includes(p.id)));
   $("#grid").innerHTML = list.map(p => {
@@ -564,7 +576,7 @@ function renderGrid(){
     return `<article class="prod">
       <div class="pic"><button class="heart" data-wish="${p.id}" aria-pressed="${wish.includes(p.id)}" aria-label="Merken">${wish.includes(p.id)?"♥":"♡"}</button>${p.tag?`<span class="tag">${esc(p.tag[lang])}</span>`:""}${art(p)}</div>
       <div class="body">
-        <h3>${esc(t.n)}</h3><p class="meta">${esc(t.m)}</p>
+        <h3>${p.cat==="bundle"?esc(t.n):`<a class="plink" href="${lang==="en"?"/en/flavours/"+EN_SLUG[p.id]+"/":"/sorten/"+p.id+"/"}">${esc(t.n)}</a>`}</h3><p class="meta">${esc(t.m)}</p>
         ${p.cat==="bundle" ? `<div class="mode" role="group"><button data-mode="once" data-id="${p.id}" aria-pressed="${m==="once"}">${esc(T("once"))}</button><button data-mode="abo" data-id="${p.id}" aria-pressed="${m==="abo"}">${esc(T("abo"))} −${SHOP.aboDiscount*100}%</button></div>` : `<p class="mono1">${esc(T("aboHint"))}</p>`}
         <div class="row"><span class="price">${money(unit(p,m))}${m==="abo"?`<s>${money(p.price)}</s>`:p.was?`<s>${money(p.was)}</s>`:""}</span>
         <button class="add" data-add="${p.id}">${esc(T("add"))}</button></div>
@@ -622,6 +634,8 @@ function applyLang(){
   $("#lang").textContent = lang==="de" ? "EN" : "DE";
   $("#newsMail").placeholder = T("mail");
   store.set("mb-lang",lang);
+  document.querySelectorAll('a[data-t="footFlav"]').forEach(a=>a.href=lang==="en"?"/en/flavours/":"/sorten/");
+  document.querySelectorAll('a[data-t="footGuide"]').forEach(a=>a.href=lang==="en"?"/en/guide/":"/ratgeber/");
   renderFilters(); renderGrid(); renderFaq(); renderCart(); renderQuiz(); renderWish();
   dispatchEvent(new Event("mb:update"));
 }
@@ -679,15 +693,25 @@ $("#dCopy").onclick = async () => {
 $("#newsForm").onsubmit = async e => { e.preventDefault(); const btn=e.target.querySelector("button"), msg=$("#newsMsg");
   if(!$("#newsOk").checked){ msg.textContent=T("newsErr"); $("#newsOk").focus(); return; }
   btn.disabled=true;
-  try{ const r=await fetch("/api/waitlist",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:$("#newsMail").value,consent:true,lang,country,website:$("#newsHp").value})});
-    if(!r.ok) throw 0; msg.textContent=T("newsOk"); e.target.reset(); $("#newsOk").checked=false; }
+  try{ const r=await fetch("/api/waitlist",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:$("#newsMail").value,consent:true,lang,country,website:$("#newsHp").value,ref:store.get("mb-ref","")})});
+    if(!r.ok) throw 0; const j=await r.json(); msg.textContent=T("newsOk"); e.target.reset(); $("#newsOk").checked=false; if(j.code){ store.set("mb-mycode",j.code); showRef(j); } }
   catch(_){ msg.textContent=T("newsErr"); } finally{ btn.disabled=false; } };
 $("#coLink").addEventListener("click", () => close());
+// Empfehlungs-Link: ?ref=abc123 merken, eigenen Link nach Anmeldung zeigen
+if(/^[a-z2-9]{6}$/.test(qp.get("ref")||"")) store.set("mb-ref", qp.get("ref"));
+function showRef(j){ const u=`${location.origin}/?ref=${j.code}`; $("#refBox").hidden=false; $("#refLink").value=u;
+  $("#refWa").href="https://wa.me/?text="+encodeURIComponent(T("refMsg")(u)); $("#refStat").textContent=T("refStat")(j.friends||0, j.discount||10); }
+$("#refCopy").onclick = async () => { const u=$("#refLink").value;
+  if(navigator.share && matchMedia("(pointer: coarse)").matches){ try{ await navigator.share({title:"Monobiss",text:T("refMsg")(u)}); return; }catch(_){} }
+  try{ await navigator.clipboard.writeText(u); }catch(_){ $("#refLink").select(); document.execCommand("copy"); } $("#refCopy").textContent=T("refCopied"); setTimeout(()=>$("#refCopy").textContent=T("refCopy"),1800); };
+{ const c=store.get("mb-mycode",""); if(/^[a-z2-9]{6}$/.test(c)){ showRef({code:c}); fetch("/api/waitlist?code="+c).then(r=>r.ok?r.json():null).then(j=>j&&showRef(j)).catch(()=>{}); } }
 
 addEventListener("claude:export", e => e.detail.setRows("#grid", SHOP.products.map(p => ({Produkt:p.de.n, Product:p.en.n, Details:p.de.m, Preis:money(p.price)}))));
 
 window.MB = { get lang(){return lang}, get look(){return look}, SHOP, PALETTES, T,
   add(id){ const l=cart.find(x=>x.id===id&&x.m==="once"); l?l.q++:cart.push({id,m:"once",q:1}); renderCart(); toast(T("added")); } };
+// Link von Sortenseiten: /?add=kaninchen legt den Beutel in den Warenkorb
+if(qp.get("add") && SHOP.products.some(p=>p.id===qp.get("add"))){ window.MB.add(qp.get("add")); qp.delete("add"); qp.delete("lang"); history.replaceState(null,"",location.pathname+(qp.toString()?"?"+qp:"")+location.hash); }
 if(!matchMedia("(prefers-reduced-motion: reduce)").matches && matchMedia("(hover: hover)").matches){
   $("#grid").addEventListener("pointermove", e => { const c=e.target.closest(".prod"); if(!c) return; const r=c.getBoundingClientRect();
     const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
@@ -715,8 +739,8 @@ applyLang(); applyLook(); showLegal();
 }
 </script>
 <script type="module">
-import * as THREE from "./assets/vendor/three.module.min.js";
-{
+const boot3d = async () => {
+const THREE = await import("./assets/vendor/three.module.min.js");
 const stage = document.getElementById("stage"), canvas = document.getElementById("hero3d"), flav = document.getElementById("flav");
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const MB = window.MB;
@@ -725,7 +749,8 @@ let renderer;
 try { renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true}); } catch(e) { renderer = null; }
 if(renderer && MB){
   stage.classList.add("gl");
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const small = innerWidth < 700;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 2));
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   const scene = new THREE.Scene();
@@ -734,7 +759,7 @@ if(renderer && MB){
 
   scene.add(new THREE.HemisphereLight(0xfff6e0, 0x7a5a36, 1.3));
   const key = new THREE.DirectionalLight(0xffffff, 2.4); key.position.set(4, 6, 5); key.castShadow = true;
-  key.shadow.mapSize.set(1024, 1024); Object.assign(key.shadow.camera, {left:-9,right:9,top:9,bottom:-9}); scene.add(key);
+  key.shadow.mapSize.set(small ? 512 : 1024, small ? 512 : 1024); Object.assign(key.shadow.camera, {left:-9,right:9,top:9,bottom:-9}); scene.add(key);
   const rim = new THREE.DirectionalLight(0x2346d8, 1.6); rim.position.set(-5, 3, -4); scene.add(rim);
 
   // pouch
@@ -767,9 +792,9 @@ if(renderer && MB){
     bits.push(m); scene.add(m);
   }
   // leuchtende Ringe hinter dem Beutel
-  const ringMat = new THREE.MeshBasicMaterial({color:0x2346d8, transparent:true, opacity:.28, depthWrite:false});
-  const ring1 = new THREE.Mesh(new THREE.TorusGeometry(2.3, .045, 12, 120), ringMat);
-  const ring2 = new THREE.Mesh(new THREE.TorusGeometry(2.55, .022, 12, 120), ringMat);
+  const ringMat = new THREE.MeshBasicMaterial({color:0x2346d8, transparent:true, opacity:.9, depthWrite:false, toneMapped:false});
+  const ring1 = new THREE.Mesh(new THREE.TorusGeometry(2.3, .06, 12, 140), ringMat);
+  const ring2 = new THREE.Mesh(new THREE.TorusGeometry(2.55, .03, 12, 140), ringMat);
   ring1.position.set(0, .15, -1.6); ring2.position.set(0, .15, -1.8); scene.add(ring1, ring2);
   const glow = new THREE.PointLight(0xffd23f, 0, 9); glow.position.set(0, .4, 2.2); scene.add(glow);
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({opacity:.18}));
@@ -796,7 +821,7 @@ if(renderer && MB){
     c.fillStyle = pal.on; c.font = `800 38px "Nunito Sans", system-ui, sans-serif`;
     c.fillText(L === "en" ? "air-dried · no grain" : "luftgetrocknet · ohne Getreide", 300, 668, 500);
     tex.needsUpdate = true;
-    ringMat.color.set(pal.accent); glow.color.set(pal.main);
+    glow.color.set(pal.main);
     bitMat.color.set(p.color).offsetHSL(0, -.1, -.08);
   }
   function chips(){
@@ -845,7 +870,7 @@ if(renderer && MB){
     ring1.rotation.set(Math.sin(t*.5)*.3 + ptr.y*.2, Math.cos(t*.4)*.3 + ptr.x*.3, 0);
     ring2.rotation.set(Math.cos(t*.4)*.35, Math.sin(t*.3)*.35, 0);
     const rs = 1 + boom*.2; ring1.scale.setScalar(rs * Math.max(e,.001)); ring2.scale.setScalar((1 + boom*.3) * Math.max(e,.001));
-    ringMat.opacity = .45 + boom*.4; glow.intensity = 6 * boom + 1.2;
+    ringMat.opacity = .85 + boom*.15; glow.intensity = 6 * boom + 1.2;
     for(const m of bits){ const u = m.userData, a = u.a + t*u.s + boom*1.5, r = u.r * (1 + boom*.55) * (.3 + .7*e);
       m.position.set(Math.cos(a)*r, u.y*(1 + boom*.35) + Math.sin(t*1.1+u.b)*.18 + land*.4, Math.sin(a)*r*.7);
       m.rotation.x = t*u.spin + boom*4; m.rotation.y = t*u.spin*.7; }
@@ -853,7 +878,10 @@ if(renderer && MB){
   }
   chips(); drawLabel(); size(); frame();
 }
-}
+};
+// 3D erst laden, wenn die Seite steht (schneller auf dem Handy)
+const go3d = () => (window.requestIdleCallback || setTimeout)(() => boot3d(), {timeout:1500});
+if(document.readyState === "complete") go3d(); else addEventListener("load", go3d, {once:true});
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
