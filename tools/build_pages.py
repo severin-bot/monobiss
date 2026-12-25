@@ -12,6 +12,7 @@ import html, json, os, pathlib, datetime
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://monobiss.at"
 TODAY = datetime.date.today().isoformat()
+PUBLISHED = "2026-12-19"  # Erstveröffentlichung der Ratgeber
 PRICE = "8.90"
 
 # ---------- Sorten ----------
@@ -204,7 +205,10 @@ article h2{font-size:28px;margin-top:1.4em}article p,article li{max-width:68ch}
 .cta{background:var(--main);border:2px solid var(--ink);border-radius:24px;padding:24px;display:flex;gap:20px;align-items:center;margin:36px 0}
 .cta img{width:120px}.cta h3{font-size:24px}
 .posts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.posts a{text-decoration:none}.posts .box:hover{border-color:var(--ink)}
-footer{background:var(--ink);color:#f6f1e7;padding:36px 0;font-size:15px}footer a{color:#f6f1e7;margin-right:16px}
+footer{background:var(--ink);color:#f6f1e7;padding:36px 0;font-size:15px}footer a{color:#f6f1e7;margin-right:16px;display:inline-block}
+.wl{background:var(--soft);border:2px solid var(--ink);border-radius:24px;padding:24px;margin:36px 0;scroll-margin-top:84px}.wl h3{font-size:26px}
+.wl .row input[type=email]{flex:1 1 220px;min-width:0;min-height:50px;border-radius:999px;border:2px solid var(--ink);padding:0 20px;font:16px var(--b);background:#fff;color:var(--ink)}
+.wl button{font:800 17px var(--b);cursor:pointer}.wl label{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin-top:12px}.wl label input{flex:none;width:20px;height:20px;margin:2px 0 0}.wl [role=status]{font-weight:800;margin:10px 0 0}.wl [role=status]:empty{display:none}
 @media (max-width:820px){.grid2,.cards,.posts{grid-template-columns:1fr}nav a.l{display:none}.pouch{max-width:300px}.cta{flex-direction:column;text-align:center}}
 """
 
@@ -279,6 +283,29 @@ def flavour_pages():
         ld = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": SITE + fpath(L, o["id"]), "name": o["name"]} for i, o in enumerate(F)]}
         write(path, page(L, path, alt, u["flavT"], u["flavD"], body, ld))
 
+WL = {
+ "de": dict(cta="10 % zum Start sichern", h="Start im Jänner: 10 % für die Warteliste", p="Trag dich ein, dann erfährst du als Erstes, wenn Monobiss startet, und bekommst 10 % auf deine erste Bestellung.",
+   mail="E-Mail-Adresse", btn="Anmelden", ok="Ich möchte zum Start und mit meinem 10-%-Code per E-Mail benachrichtigt werden. Abmeldung jederzeit möglich, siehe", priv="Datenschutz",
+   done="Du stehst auf der Liste! Wir melden uns zum Start.", link="Dein Empfehlungs-Link:", err="Das hat nicht geklappt. Bitte E-Mail prüfen und Häkchen setzen."),
+ "en": dict(cta="Get 10% at launch", h="Launching in January: 10% for the waitlist", p="Sign up to be the first to know when Monobiss launches and get 10% off your first order.",
+   mail="Email address", btn="Join", ok="I'd like to be emailed at launch with my 10% code. Unsubscribe any time, see", priv="privacy policy",
+   done="You're on the list! We'll email you at launch.", link="Your referral link:", err="That didn't work. Please check your email address and tick the box."),
+}
+
+def waitlist_box(L):
+    w = WL[L]
+    msgs = json.dumps({k: w[k] for k in ("done", "link", "err")}, ensure_ascii=False)
+    return f"""<form class="wl" id="warteliste"><h3>{e(w['h'])}</h3><p>{e(w['p'])}</p>
+<div class="row"><input type="email" name="email" required autocomplete="email" placeholder="{e(w['mail'])}" aria-label="{e(w['mail'])}"><input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><button class="btn alt" type="submit">{e(w['btn'])}</button></div>
+<label><input type="checkbox" name="ok" required> <span>{e(w['ok'])} <a href="{home(L)}#datenschutz">{e(w['priv'])}</a>.</span></label><p role="status"></p></form>
+<script>(()=>{{const M={msgs},F=document.getElementById("warteliste"),S=F.querySelector("[role=status]"),B=F.querySelector("button");
+const get=(k,d)=>{{try{{return JSON.parse(localStorage.getItem(k))??d}}catch(_){{return d}}}};
+F.onsubmit=async ev=>{{ev.preventDefault();const f=F.elements;B.disabled=true;
+try{{const r=await fetch("/api/waitlist",{{method:"POST",headers:{{"Content-Type":"application/json"}},body:JSON.stringify({{email:f.email.value,consent:f.ok.checked,lang:"{L}",country:get("mb-country","AT"),website:f.website.value,ref:get("mb-ref","")}})}});
+if(!r.ok)throw 0;const j=await r.json();S.textContent=M.done;F.reset();
+if(j.code){{try{{localStorage.setItem("mb-mycode",JSON.stringify(j.code))}}catch(_){{}}const u=location.origin+"/?ref="+j.code,a=document.createElement("a");a.href=u;a.textContent=u;S.append(" "+M.link+" ",a)}}}}
+catch(_){{S.textContent=M.err}}finally{{B.disabled=false}}}}}})()</script>"""
+
 def guide_pages():
     for L in ("de", "en"):
         u = UI[L]
@@ -299,13 +326,14 @@ def guide_pages():
             cta = f"""<div class="cta"><img src="/assets/beutel/{f['id']}.webp" alt="{e(f['name'])}" loading="lazy" width="120" height="151"><div><h3>{e(f['name'])}: {'100 %' if L=='de' else '100%'} {e(f[L]['p'])}</h3>
 <p>{'Eine Zutat, luftgetrocknet, ohne Getreide und Zucker. 80 g für 8,90 €.' if L=='de' else 'One ingredient, air-dried, no grain or sugar. 80 g for €8.90.'}</p><a class="btn" href="{fpath(L,f['id'])}">{u['read']}</a></div></div>"""
             others = "".join(f'<a href="{gpath(L,o)}"><div class="box"><h3>{e(o["tde" if L=="de" else "ten"])}</h3><p>{e(o["dde" if L=="de" else "den"])}</p></div></a>' for o in A if o is not a)
-            body = f"""<header class="hero"><div class="wrap narrow"><div class="crumb"><a href="{home(L)}">Monobiss</a> › <a href="{'/ratgeber/' if L=='de' else '/en/guide/'}">{u['guide']}</a></div><h1 style="font-size:clamp(34px,5vw,54px)">{e(title)}</h1><p>{e(desc)}</p></div></header>
+            body = f"""<header class="hero"><div class="wrap narrow"><div class="crumb"><a href="{home(L)}">Monobiss</a> › <a href="{'/ratgeber/' if L=='de' else '/en/guide/'}">{u['guide']}</a></div><h1 style="font-size:clamp(34px,5vw,54px)">{e(title)}</h1><p>{e(desc)}</p><a class="btn" href="#warteliste">{e(WL[L]['cta'])}</a></div></header>
 <section><div class="wrap narrow"><article><p class="note">{u['vet']}</p><nav class="toc" style="position:static;border:0;background:var(--soft)"><b>{'Inhalt' if L=='de' else 'Contents'}</b><ol>{toc}</ol></nav>
 {''.join(parts[:3])}{cta}{''.join(parts[3:])}</article>
+{waitlist_box(L)}
 <p style="color:var(--mute);font-size:14px;margin-top:30px">{'Stand' if L=='de' else 'Updated'}: {TODAY} · Monobiss</p>
 <h2 style="margin-top:40px">{u['more'] if False else ('Mehr aus dem Ratgeber' if L=='de' else 'More from the guide')}</h2><div class="posts">{others}</div></div></section>"""
             ld = {"@context": "https://schema.org", "@graph": [
-                {"@type": "Article", "headline": title, "description": desc, "inLanguage": L, "datePublished": TODAY, "dateModified": TODAY,
+                {"@type": "Article", "headline": title, "description": desc, "inLanguage": L, "datePublished": PUBLISHED, "dateModified": TODAY,
                  "image": f"{SITE}/assets/beutel/{f['id']}.webp", "author": {"@type": "Organization", "name": "Monobiss"},
                  "publisher": {"@type": "Organization", "name": "Monobiss", "logo": {"@type": "ImageObject", "url": f"{SITE}/apple-touch-icon.png"}},
                  "mainEntityOfPage": SITE + path},
