@@ -70,6 +70,11 @@ nav .wrap{flex-wrap:nowrap}.navb{white-space:nowrap}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
 .checks{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-weight:700;padding:0;list-style:none}
 .checks li::before{content:"✓ ";color:var(--accent)}
+.soon{display:inline-block;background:var(--onmain);color:var(--main);border-radius:999px;padding:5px 14px;font-weight:800;font-size:15px;margin-bottom:14px}
+.wl{max-width:540px;margin-top:18px}.wlrow{display:flex;flex-wrap:wrap;gap:10px}
+.wl input[type=email]{flex:1 1 220px;min-width:0;min-height:50px;border-radius:999px;border:2px solid var(--onmain);padding:0 20px;font-size:16px;background:#fff;color:#1d1a16}
+.wlmsg{font-weight:800;margin:10px 0 0}.wlmsg:empty{display:none}
+.hlinks{display:flex;flex-wrap:wrap;gap:4px 22px;margin:8px 0 0;font-weight:800}.hlinks a{display:inline-flex;align-items:center;min-height:44px}
 .hero svg{display:block;width:100%;height:auto}
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .txt{padding-bottom:0}}
 
@@ -110,8 +115,11 @@ nav .wrap{flex-wrap:nowrap}.navb{white-space:nowrap}
 .plink{text-decoration:none}.plink:hover{text-decoration:underline}
 .price{font-family:var(--hfont);font-size:24px;font-weight:600}
 .price s{font-size:15px;color:var(--mute);margin-left:6px;font-family:var(--bfont)}
+.price .kg{display:block;font:400 13px/1.3 var(--bfont);color:var(--mute)}
+.moreRow{text-align:center;margin:22px 0 0}
+.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}.photos figure{margin:0}.photos img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:22px;display:block}.photos figcaption{font-size:14px;color:var(--mute);margin-top:6px}
 .ctry{display:flex;gap:6px;margin-bottom:8px}.ctry button{flex:1;min-height:36px;border-radius:999px;border:2px solid var(--line);background:transparent;color:inherit;font-weight:700}.ctry button[aria-pressed=true]{background:var(--onmain);color:var(--main);border-color:var(--onmain)}
-.consent{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin-top:10px;max-width:40em}.consent input{margin-top:3px}
+.consent{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin-top:10px;max-width:40em}.consent input,.news .consent input{flex:none;width:20px;height:20px;min-height:0;margin:0;padding:0}
 html:not(.design) #design{display:none}
 .mono1{margin:0;min-height:44px;display:flex;align-items:center;font-size:13px;font-weight:700;color:var(--accent)}
 .mode{display:flex;border:2px solid var(--line);border-radius:999px;overflow:hidden}
@@ -230,14 +238,19 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 <header class="hero band" id="top">
   <div class="wrap">
     <div class="txt">
+      <span class="soon" data-t="heroSoon">Start im Jänner 2027</span>
       <h1 data-t="heroTitle">Snacks aus nur einer Zutat, für Hunde mit empfindlichem Magen</h1>
       <p class="lead" data-t="heroLead">Luftgetrocknet, eine Proteinquelle pro Beutel, ohne Getreide und ohne Zucker. Damit du genau weißt, was dein Hund verträgt.</p>
-      <div class="cta">
-        <a class="btn" href="#shop" data-t="heroCta">Jetzt entdecken</a>
-        <a class="btn ghost" href="#finder" data-t="heroCta2">Passenden Snack finden</a>
-      </div>
+      <form class="wl" id="heroForm">
+        <div class="wlrow"><input type="email" name="email" required autocomplete="email" placeholder="E-Mail-Adresse" aria-label="E-Mail-Adresse">
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+        <button class="btn" type="submit" data-t="heroJoin">10 % zum Start sichern</button></div>
+        <label class="consent"><input type="checkbox" name="ok" required> <span><span data-t="heroConsent">Ich möchte zum Start und mit meinem 10-%-Code per E-Mail benachrichtigt werden. Abmeldung jederzeit möglich.</span> <a href="#datenschutz" data-t="l4">Datenschutz</a></span></label>
+        <p class="wlmsg" role="status"></p>
+      </form>
+      <p class="hlinks"><a href="#shop" data-t="heroCta">Sortiment ansehen</a><a href="#finder" data-t="heroCta2">Passenden Snack finden</a></p>
       <ul class="checks">
-        <li data-t="chk1">Hergestellt in der EU</li><li data-t="chk2">Versand in 1 bis 2 Tagen</li><li data-t="chk3">Abo jederzeit kündbar</li>
+        <li data-t="chk1">Hergestellt in der EU</li><li data-t="chk2">Ohne Getreide und Zucker</li><li data-t="chk3">Abo jederzeit kündbar</li>
       </ul>
     </div>
     <div class="stage" id="stage">
@@ -306,7 +319,12 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
       <div class="filters" id="filters"></div>
     </div>
     <div class="grid" id="grid"></div>
+    <p class="moreRow" id="moreRow" hidden><button class="btn ghost" id="moreBtn"></button></p>
   </div>
+</section>
+
+<section class="band" id="fotos" hidden>
+  <div class="wrap"><h2 data-t="photoTitle">Ganz nah dran</h2><div class="photos" id="photos"></div></div>
 </section>
 
 <section class="band abo" id="abo">
@@ -351,11 +369,11 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
     <h2 data-t="newsTitle">Start im Jänner: 10 % für die Warteliste</h2>
     <p data-t="newsLead">Trag dich ein, dann sagen wir dir als Erstes Bescheid und schicken dir 10 % auf deine erste Bestellung. Für jeden Freund, der sich über deinen Link einträgt, gibt es 5 % mehr, bis zu 20 %.</p>
     <form id="newsForm">
-      <input id="newsMail" type="email" required autocomplete="email" placeholder="E-Mail-Adresse" aria-label="E-Mail-Adresse">
+      <input id="newsMail" type="email" name="email" required autocomplete="email" placeholder="E-Mail-Adresse" aria-label="E-Mail-Adresse">
       <input type="text" name="website" id="newsHp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
       <button class="btn acc" type="submit" data-t="newsBtn">Anmelden</button>
     </form>
-    <label class="consent"><input type="checkbox" id="newsOk" required> <span data-t="newsConsent">Ich möchte zum Start und mit meinem 10-%-Code per E-Mail benachrichtigt werden. Abmeldung jederzeit möglich, siehe Datenschutz.</span></label>
+    <label class="consent"><input type="checkbox" id="newsOk" name="ok" form="newsForm" required> <span data-t="newsConsent">Ich möchte zum Start und mit meinem 10-%-Code per E-Mail benachrichtigt werden. Abmeldung jederzeit möglich, siehe Datenschutz.</span></label>
     <p class="small" id="newsMsg"></p>
     <div class="refbox" id="refBox" hidden>
       <h3 data-t="refTitle">Dein Empfehlungs-Link</h3>
@@ -452,6 +470,9 @@ const SHOP = {
     {id:"set-alle", cat:"bundle", price:84.90, was:97.90, color:"#ffd23f", shape:"box", set:["pute","hirsch","lachs"], badge:"11er", tag:{de:"Alle Sorten",en:"All flavours"},
      de:{n:"Probierbox: alle 11 Sorten", m:"11 × 80 g · finde den Liebling deines Hundes"}, en:{n:"Tasting box: all 11 flavours", m:"11 × 80 g · find your dog's favourite"}}
   ],
+  // Echte Fotos: Datei nach assets/fotos/ legen und hier eintragen, z. B.
+  // {src:"assets/fotos/hase-snack.webp", de:"MonoHase aus der Nähe", en:"MonoHase up close"}. Leer = Bereich bleibt unsichtbar.
+  photos: [],
   cats: {all:{de:"Alle",en:"All"}, snacks:{de:"Snacks",en:"Treats"}, game:{de:"Wild",en:"Game"}, light:{de:"Leicht & knusprig",en:"Light & crunchy"}, bundle:{de:"Sets",en:"Bundles"}},
   quiz: [
     {de:"Was verträgt dein Hund nicht?",en:"What can't your dog tolerate?",a:[
@@ -481,7 +502,7 @@ const SHOP = {
 const TEXT = {
   en:{navShop:"Shop",navAbo:"Subscribe",navStory:"About",navDesign:"Customize",navCart:"Cart",
     heroTitle:"Single-ingredient treats for dogs with sensitive tummies",heroLead:"Air-dried, one protein per pouch, no grain and no sugar. So you know exactly what your dog tolerates.",
-    heroCta:"Shop now",heroCta2:"Find the right treat",chk1:"Made in the EU",chk2:"Ships in 1 to 2 days",chk3:"Cancel anytime",
+    heroSoon:"Launching January 2027",heroJoin:"Get 10% at launch",heroConsent:"I'd like to be emailed at launch with my 10% code. Unsubscribe any time.",wlLink:"Get your referral link",perKg:"kg",showAll:n=>`Show ${n} more products`,photoTitle:"A closer look",heroCta:"See our range",heroCta2:"Find the right treat",chk1:"Made in the EU",chk2:"No grain, no sugar",chk3:"Cancel anytime",
     s1:"Free shipping from €49 (AT)",s2:"10% off set subscriptions",s3:"30-day returns",shopTitle:"Our range",sample:"Every flavour from a single protein, made in the EU.",
     aboTitle:"Never run out of treats again",aboLead:"Choose “Subscribe” on any set and save 10%. We deliver automatically on your schedule.",
     st1:"Pick products",st1t:"Treats your dog tolerates.",st2:"Set your rhythm",st2t:"Every 2, 4 or 6 weeks, change anytime.",st3:"Sit back",st3t:"Deliveries arrive automatically, cancel in one click.",
@@ -510,7 +531,7 @@ const store = {get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(
 
 const DE = {};
 document.querySelectorAll("[data-t]").forEach(el => DE[el.dataset.t] = el.textContent);
-Object.assign(DE,{aboHint:"Im Set günstiger, auch als Abo −10 %",once:"Einmalig",abo:"Abo",add:"In den Korb",empty:"Dein Warenkorb ist leer.",added:"Im Warenkorb",copied:"Einstellungen kopiert",
+Object.assign(DE,{wlLink:"Zu deinem Empfehlungs-Link",perKg:"kg",showAll:n=>`${n} weitere Produkte zeigen`,aboHint:"Im Set günstiger, auch als Abo −10 %",once:"Einmalig",abo:"Abo",add:"In den Korb",empty:"Dein Warenkorb ist leer.",added:"Im Warenkorb",copied:"Einstellungen kopiert",
   freeLeft:x=>`Noch ${x} bis zum Gratisversand`,freeOk:"Gratisversand freigeschaltet",ship:"Versand",newsOk:"Du stehst auf der Liste! Wir melden uns zum Start.",refCopied:"Kopiert!",refStat:(n,d)=>`${n===1?"1 Freund":n+" Freunde"} über deinen Link · dein Rabatt zum Start: ${d} %`,refMsg:u=>`Ich hab mich bei Monobiss eingetragen: Hundesnacks aus nur einer Zutat. Über diesen Link bekommst du 10 % zum Start: ${u}`,newsErr:"Das hat nicht geklappt. Bitte E-Mail prüfen und Häkchen setzen.",mail:"E-Mail-Adresse",wishEmpty:"Tippe auf das Herz bei einem Produkt, um es hier zu merken.",recTitle:"Unsere Empfehlung für deinen Hund",addAll:"Alle in den Korb",again:"Neu starten",also:"Passt gut dazu",back:"Zurück"});
 
 const qp = new URLSearchParams(location.search);
@@ -527,6 +548,9 @@ let look = store.get("mb-look",{name:"Monobiss",pal:0,font:"Fredoka",hero:true})
 const T = k => (lang==="en" ? TEXT.en[k] : DE[k]);
 const money = v => new Intl.NumberFormat(lang==="en"?"en-IE":"de-DE",{style:"currency",currency:"EUR"}).format(v);
 const find = id => SHOP.products.find(p => p.id===id);
+// Füllmenge in kg aus dem Text ("3 × 80 g") für den Grundpreis
+const kilos = p => { const m = p.de.m.match(/(?:(\d+) × )?(\d+) g/); return m ? (+m[1]||1)*m[2]/1000 : 0; };
+const perKg = (p,v) => kilos(p) ? `${money(v/kilos(p))}/${T("perKg")}` : "";
 const unit = (p,m) => m==="abo" && p.cat==="bundle" ? Math.round(p.price*(1-SHOP.aboDiscount)*100)/100 : p.price;
 
 // Verpackungsdesign: Standbodenbeutel (Kraft) mit Sorten-Etikett
@@ -569,8 +593,16 @@ function renderFilters(){
     `<button class="chip" data-cat="${k}" aria-pressed="${k===cat}">${esc(v[lang])}</button>`).join("");
 }
 const EN_SLUG = {kaninchen:"rabbit",hirsch:"deer",wildschwein:"wild-boar",ente:"duck",lamm:"lamb",lachs:"salmon",pute:"turkey",rinderherz:"beef-heart",hirschlunge:"deer-lung",lammlunge:"lamb-lung",rinderlunge:"beef-lung"};
+const phone = matchMedia("(max-width:640px)"), PHONE_FIRST = 6; // Handy: 4 Sets + 2 Sorten, dann Knopf
+let showAll = false;
 function renderGrid(){
-  const list = SHOP.products.filter(p => cat==="all" || p.cat===cat || (cat==="game" && ["hirsch","wildschwein","hirschlunge"].includes(p.id)));
+  let list = SHOP.products.filter(p => cat==="all" || p.cat===cat || (cat==="game" && ["hirsch","wildschwein","hirschlunge"].includes(p.id)));
+  let rest = 0;
+  if(phone.matches && cat==="all"){
+    list = [...list.filter(p=>p.cat==="bundle"), ...list.filter(p=>p.cat!=="bundle")];
+    if(!showAll){ rest = list.length - PHONE_FIRST; list = list.slice(0, PHONE_FIRST); }
+  }
+  $("#moreRow").hidden = rest < 1; $("#moreBtn").textContent = T("showAll")(rest);
   $("#grid").innerHTML = list.map(p => {
     const m = modes[p.id] || "once", t = p[lang];
     return `<article class="prod">
@@ -578,10 +610,14 @@ function renderGrid(){
       <div class="body">
         <h3>${p.cat==="bundle"?esc(t.n):`<a class="plink" href="${lang==="en"?"/en/flavours/"+EN_SLUG[p.id]+"/":"/sorten/"+p.id+"/"}">${esc(t.n)}</a>`}</h3><p class="meta">${esc(t.m)}</p>
         ${p.cat==="bundle" ? `<div class="mode" role="group"><button data-mode="once" data-id="${p.id}" aria-pressed="${m==="once"}">${esc(T("once"))}</button><button data-mode="abo" data-id="${p.id}" aria-pressed="${m==="abo"}">${esc(T("abo"))} −${SHOP.aboDiscount*100}%</button></div>` : `<p class="mono1">${esc(T("aboHint"))}</p>`}
-        <div class="row"><span class="price">${money(unit(p,m))}${m==="abo"?`<s>${money(p.price)}</s>`:p.was?`<s>${money(p.was)}</s>`:""}</span>
+        <div class="row"><span class="price">${money(unit(p,m))}${m==="abo"?`<s>${money(p.price)}</s>`:p.was?`<s>${money(p.was)}</s>`:""}<small class="kg">${perKg(p,unit(p,m))}</small></span>
         <button class="add" data-add="${p.id}">${esc(T("add"))}</button></div>
       </div></article>`;
   }).join("");
+}
+function renderPhotos(){
+  $("#fotos").hidden = !SHOP.photos.length;
+  $("#photos").innerHTML = SHOP.photos.map(f => `<figure><img src="${esc(f.src)}" alt="${esc(f[lang])}" loading="lazy"><figcaption>${esc(f[lang])}</figcaption></figure>`).join("");
 }
 function renderFaq(){
   $("#faqList").innerHTML = SHOP.faq.map(f => `<details><summary>${esc(f[lang][0])}</summary><p>${esc(f[lang][1])}</p></details>`).join("");
@@ -593,7 +629,7 @@ function renderCart(){
   const sub = cart.reduce((a,l)=>{const p=find(l.id);return p?a+unit(p,l.m)*l.q:a},0);
   $("#lines").innerHTML = cart.length ? cart.map((l,i) => {
     const p = find(l.id); if(!p) return "";
-    return `<div class="line"><div class="th">${art(p)}</div><div><b>${esc(p[lang].n)}</b><div class="small">${esc(T(l.m==="abo"?"abo":"once"))} · ${money(unit(p,l.m))}</div>
+    return `<div class="line"><div class="th">${art(p)}</div><div><b>${esc(p[lang].n)}</b><div class="small">${esc(T(l.m==="abo"?"abo":"once"))} · ${money(unit(p,l.m))} · ${perKg(p,unit(p,l.m))}</div>
       <div class="qty"><button data-q="${i}" data-d="-1" aria-label="weniger">−</button><span>${l.q}</span><button data-q="${i}" data-d="1" aria-label="mehr">+</button></div></div>
       <b>${money(unit(p,l.m)*l.q)}</b></div>`;
   }).join("") : `<p>${esc(T("empty"))}</p>`;
@@ -602,7 +638,7 @@ function renderCart(){
   $("#total").textContent = money(sub+ship);
   renderUpsell();
 }
-function recLine(p,btn){ return `<div class="rec"><div class="th">${art(p)}</div><div><b>${esc(p[lang].n)}</b><div class="small">${money(p.price)}</div></div>${btn}</div>`; }
+function recLine(p,btn){ return `<div class="rec"><div class="th">${art(p)}</div><div><b>${esc(p[lang].n)}</b><div class="small">${money(p.price)} · ${perKg(p,p.price)}</div></div>${btn}</div>`; }
 function renderQuiz(){
   const step = qa.length, Q = SHOP.quiz;
   document.querySelectorAll("#qprog i").forEach((i,k)=>i.classList.toggle("on",k<step));
@@ -632,11 +668,11 @@ function applyLang(){
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-t]").forEach(el => { const v = T(el.dataset.t); if(typeof v==="string") el.textContent = v; });
   $("#lang").textContent = lang==="de" ? "EN" : "DE";
-  $("#newsMail").placeholder = T("mail");
+  document.querySelectorAll("input[type=email]").forEach(i => { i.placeholder = T("mail"); i.setAttribute("aria-label", T("mail")); });
   store.set("mb-lang",lang);
   document.querySelectorAll('a[data-t="footFlav"]').forEach(a=>a.href=lang==="en"?"/en/flavours/":"/sorten/");
   document.querySelectorAll('a[data-t="footGuide"]').forEach(a=>a.href=lang==="en"?"/en/guide/":"/ratgeber/");
-  renderFilters(); renderGrid(); renderFaq(); renderCart(); renderQuiz(); renderWish();
+  renderFilters(); renderGrid(); renderPhotos(); renderFaq(); renderCart(); renderQuiz(); renderWish();
   dispatchEvent(new Event("mb:update"));
 }
 function applyLook(){
@@ -673,6 +709,8 @@ document.addEventListener("click", e => {
   else if(b.dataset.pal){ look.pal=+b.dataset.pal; applyLook(); }
   else if(b.hasAttribute("data-close")) close();
 });
+$("#moreBtn").onclick = () => { showAll = true; renderGrid(); $("#grid").children[PHONE_FIRST]?.querySelector("a,button")?.focus({preventScroll:true}); };
+phone.addEventListener("change", renderGrid);
 $("#scrim").onclick = close;
 addEventListener("keydown", e => { if(e.key==="Escape") close(); });
 $("#cartBtn").onclick = () => open("cart");
@@ -690,12 +728,16 @@ $("#dCopy").onclick = async () => {
   const txt = `Marke: ${look.name}\nHauptfarbe: ${p.main}\nAkzentfarbe: ${p.accent}\nTextfarbe auf Hauptfarbe: ${p.on}\nÜberschriften-Schrift: ${look.font}\nKopfbild: ${look.hero?"ja":"nein"}`;
   try{ await navigator.clipboard.writeText(txt); toast(T("copied")); }catch(err){ toast(txt.split("\n")[1]); }
 };
-$("#newsForm").onsubmit = async e => { e.preventDefault(); const btn=e.target.querySelector("button"), msg=$("#newsMsg");
-  if(!$("#newsOk").checked){ msg.textContent=T("newsErr"); $("#newsOk").focus(); return; }
+// Warteliste: gleiche Logik für Kopfbereich und Formular unten
+function waitlist(form, msg, hero){ form.onsubmit = async e => { e.preventDefault(); const f=form.elements, btn=form.querySelector("button");
+  if(!f.ok.checked){ msg.textContent=T("newsErr"); f.ok.focus(); return; }
   btn.disabled=true;
-  try{ const r=await fetch("/api/waitlist",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:$("#newsMail").value,consent:true,lang,country,website:$("#newsHp").value,ref:store.get("mb-ref","")})});
-    if(!r.ok) throw 0; const j=await r.json(); msg.textContent=T("newsOk"); e.target.reset(); $("#newsOk").checked=false; if(j.code){ store.set("mb-mycode",j.code); showRef(j); } }
-  catch(_){ msg.textContent=T("newsErr"); } finally{ btn.disabled=false; } };
+  try{ const r=await fetch("/api/waitlist",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:f.email.value,consent:true,lang,country,website:f.website.value,ref:store.get("mb-ref","")})});
+    if(!r.ok) throw 0; const j=await r.json(); msg.textContent=T("newsOk"); form.reset();
+    if(j.code){ store.set("mb-mycode",j.code); showRef(j); if(hero) msg.insertAdjacentHTML("beforeend",` <a href="#refBox">${esc(T("wlLink"))}</a>`); } }
+  catch(_){ msg.textContent=T("newsErr"); } finally{ btn.disabled=false; } }; }
+waitlist($("#newsForm"), $("#newsMsg"));
+waitlist($("#heroForm"), $("#heroForm .wlmsg"), true);
 $("#coLink").addEventListener("click", () => close());
 // Empfehlungs-Link: ?ref=abc123 merken, eigenen Link nach Anmeldung zeigen
 if(/^[a-z2-9]{6}$/.test(qp.get("ref")||"")) store.set("mb-ref", qp.get("ref"));
